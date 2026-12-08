@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <style>
     :root {
       --anbk-blue: #366da6;
@@ -1416,143 +1417,237 @@
     }
 
     /* ========================================================================
-       DASHBOARD GURU / PENGAWAS
+       DASHBOARD GURU / PENGAWAS (EXECUTIVE ANBK BLUE EDITION)
        ======================================================================== */
     .teacher-container {
-      max-width: 1060px;
+      max-width: 1160px;
       width: 100%;
       margin: 24px auto;
-      padding: 0 16px 48px;
+      padding: 0 18px 56px;
     }
 
-    .t-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-      margin-bottom: 16px;
-    }
-
-    details.t-accordion {
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      margin-bottom: 14px;
+    /* Teacher Login Card */
+    .t-login-shell {
+      max-width: 420px;
+      margin: 34px auto;
+      background: #ffffff;
+      border-radius: 18px;
       overflow: hidden;
+      box-shadow: 0 18px 42px rgba(15, 38, 68, 0.12);
+      border: 1px solid #dbe6f3;
     }
 
-    details.t-accordion > summary {
-      padding: 16px 20px;
-      font-weight: 700;
-      font-size: 14.5px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #1f2937;
+    .t-login-banner {
+      background: linear-gradient(135deg, #285687 0%, #366da6 60%, #2d629b 100%);
+      color: #ffffff;
+      padding: 26px 28px 22px;
+      text-align: center;
+      position: relative;
     }
 
-    details.t-accordion > summary::-webkit-details-marker { display: none; }
-    details.t-accordion > summary::after { content: "▾"; color: #6b7280; }
-    details.t-accordion[open] > summary::after { transform: rotate(180deg); }
-
-    .t-accordion-body {
-      padding: 16px 20px 20px;
-      border-top: 1px solid #e5e7eb;
-    }
-
-    .grid-2 {
+    .t-login-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      place-items: center;
+      margin: 0 auto 12px;
     }
 
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .t-table-wrap {
-      overflow-x: auto;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
+    .t-login-body {
+      padding: 26px 28px 28px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #e5e7eb;
-      text-align: left;
-      white-space: nowrap;
-    }
-
-    th { background: #f8fafc; font-weight: 700; color: #4b5563; }
-
-    .alert-box {
-      padding: 10px 14px;
-      border-radius: 9px;
-      font-size: 12.5px;
-      margin-bottom: 14px;
-    }
-
-    .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-
-    /* Overlay pelanggaran fullscreen */
-    .violation-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(5px);
-      z-index: 9999;
+    /* Executive Top Hero Header for Teacher Dashboard */
+    .t-hero-banner {
+      background: linear-gradient(135deg, #254f7c 0%, #32669c 55%, #2b5a8e 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-
-    /* Teacher Navigation Tabs & Multi-Class Checklist & Live Control */
-    .t-tabs-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      background: #e2e8f0;
-      padding: 5px;
-      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(37, 79, 124, 0.2);
     }
 
-    .t-tab-btn {
-      flex: 1;
-      min-width: 150px;
-      border: none;
-      background: transparent;
-      color: #475569;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 14px;
-      border-radius: 9px;
-      cursor: pointer;
+    .t-hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .t-hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .t-hero-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .t-hero-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .t-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.88);
+      flex-wrap: wrap;
+    }
+
+    .t-conn-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      color: #d1fae5;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .t-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .t-btn-glass {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
       transition: 0.2s;
     }
 
+    .t-btn-glass:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .t-btn-glass:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .t-btn-white {
+      background: #ffffff;
+      color: #254f7c;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+      transition: 0.2s;
+    }
+
+    .t-btn-white:hover:not(:disabled) {
+      background: #f0f7ff;
+      transform: translateY(-1px);
+    }
+
+    /* Segmented Navigation Bar */
+    .t-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      background: #ffffff;
+      padding: 7px;
+      border-radius: 15px;
+      border: 1px solid #dbe6f3;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (max-width: 820px) {
+      .t-tabs-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .t-tabs-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .t-tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
     .t-tab-btn:hover {
-      color: #0f172a;
+      background: #f8fafc;
+      color: #285687;
     }
 
     .t-tab-btn.active {
-      background: #ffffff;
-      color: #0d6efd;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(13, 110, 253, 0.1);
     }
 
     .t-tab-badge {
@@ -1560,129 +1655,381 @@
       color: #334155;
       font-size: 11px;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
+      transition: 0.2s;
     }
 
     .t-tab-btn.active .t-tab-badge {
-      background: #dbeafe;
-      color: #1d4ed8;
+      background: #0d6efd;
+      color: #ffffff;
     }
 
-    /* Multi-Class Checklist */
+    /* Modern Section Cards */
+    .t-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .t-section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .t-section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .t-step-pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .t-section-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+
+    .t-section-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .t-field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .t-input, .t-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 10px 13px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .t-input:focus, .t-select:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+    }
+
+    .t-btn-primary {
+      background: linear-gradient(180deg, #1d75f9 0%, #0b5ed7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(13, 110, 253, 0.24);
+      transition: 0.2s;
+    }
+
+    .t-btn-primary:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .t-btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .t-btn-success {
+      background: linear-gradient(180deg, #1ea362 0%, #15803d 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.24);
+      transition: 0.2s;
+    }
+
+    .t-btn-success:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .t-btn-success:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ========================================================================
+       ENHANCED VISUAL MULTI-CLASS CHECKLIST CARDS
+       ======================================================================== */
+    .class-checklist-shell {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
     .class-checklist-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
+    }
+
+    .selected-count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
     }
 
     .class-check-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-mini-link {
-      background: #f1f5f9;
+      background: #ffffff;
       border: 1px solid #cbd5e1;
       color: #334155;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       transition: 0.15s;
     }
 
     .btn-mini-link:hover {
-      background: #e2e8f0;
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
     }
 
     .class-checklist-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
-      gap: 8px;
-      background: #f8fafc;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 10px;
     }
 
     .class-check-item {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #1e293b;
+      border: 1.5px solid #dbe4f0;
+      border-radius: 12px;
+      padding: 11px 13px;
       cursor: pointer;
       user-select: none;
-      transition: 0.15s;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
 
     .class-check-item:hover {
-      border-color: #3b82f6;
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
     }
 
     .class-check-item.checked {
-      background: #eff6ff;
+      background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
       border-color: #0d6efd;
-      color: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(13, 110, 253, 0.14);
     }
 
     .class-check-item input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: #0d6efd;
-      cursor: pointer;
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
     }
 
-    /* Live Monitor KPI Cards */
+    .custom-check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .class-check-item.checked .custom-check-box {
+      background: #0d6efd;
+      border-color: #0d6efd;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .class-check-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .class-check-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .class-check-item.checked .class-check-name {
+      color: #1e3a8a;
+    }
+
+    .class-check-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .class-check-item.checked .class-check-sub {
+      color: #2563eb;
+      font-weight: 600;
+    }
+
+    /* ========================================================================
+       LIVE MONITOR KPI CARDS & TABLES
+       ======================================================================== */
     .live-kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .live-kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     .live-kpi-card {
-      background: #f8fafc;
+      background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-top: 3px solid #94a3b8;
+      border-radius: 13px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
+    .live-kpi-card.working { border-top-color: #0d6efd; }
+    .live-kpi-card.done { border-top-color: #16a34a; }
+    .live-kpi-card.idle { border-top-color: #f59e0b; }
+
     .live-kpi-label {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #64748b;
     }
 
     .live-kpi-val {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 800;
       color: #0f172a;
-      line-height: 1.2;
-      margin-top: 2px;
+      line-height: 1.15;
+      margin-top: 3px;
     }
 
     .live-kpi-card.working .live-kpi-val { color: #0d6efd; }
     .live-kpi-card.done .live-kpi-val { color: #16a34a; }
-    .live-kpi-card.idle .live-kpi-val { color: #64748b; }
+    .live-kpi-card.idle .live-kpi-val { color: #b45309; }
+
+    .kpi-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #475569;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .live-kpi-card.working .kpi-icon-circle { background: #eff6ff; color: #0d6efd; }
+    .live-kpi-card.done .kpi-icon-circle { background: #dcfce7; color: #16a34a; }
+    .live-kpi-card.idle .kpi-icon-circle { background: #fef3c7; color: #d97706; }
 
     .live-status-bar {
       display: flex;
@@ -1690,9 +2037,9 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .live-pill-indicator {
@@ -1725,8 +2072,45 @@
       animation: none;
     }
 
+    .t-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #475569;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tbody tr:hover {
+      background: #f8fbff;
+    }
+
+    tr.row-attention {
+      background: #fffbeb !important;
+    }
+
     .progress-track {
-      width: 130px;
+      width: 124px;
       height: 8px;
       background: #e2e8f0;
       border-radius: 999px;
@@ -1749,7 +2133,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
@@ -1759,10 +2143,6 @@
     .st-badge.done { background: #dcfce7; color: #15803d; }
     .st-badge.idle { background: #f1f5f9; color: #64748b; }
     .st-badge.alert { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
-
-    tr.row-attention {
-      background: #fffbeb;
-    }
 
     .filter-3-grid {
       display: grid;
@@ -1777,6 +2157,324 @@
       }
     }
 
+    .alert-box {
+      padding: 11px 15px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+
+    .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+
+    /* ========================================================================
+       TAB 4: INPUT BANK SOAL (IMPORT DOCX / PASTE / SATUAN)
+       ======================================================================== */
+    .target-sheet-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+    }
+
+    .target-sheet-code {
+      font-family: monospace;
+      font-weight: 800;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+
+    .paket-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .paket-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .paket-chip:hover {
+      border-color: #0d6efd;
+      color: #0d6efd;
+      background: #eff6ff;
+    }
+
+    .paket-chip.active {
+      background: #0d6efd;
+      border-color: #0d6efd;
+      color: #ffffff;
+    }
+
+    .new-subject-drawer {
+      background: #f8fafc;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .submode-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .submode-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.15s;
+    }
+
+    .submode-btn.active {
+      border-color: #0d6efd;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .docx-dropzone {
+      border: 2px dashed #93c5fd;
+      background: linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%);
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .docx-dropzone:hover, .docx-dropzone.dragover {
+      border-color: #0d6efd;
+      background: #dbeafe;
+    }
+
+    .raw-soal-textarea {
+      width: 100%;
+      min-height: 170px;
+      font-family: 'Poppins', monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+      outline: none;
+      resize: vertical;
+    }
+
+    .raw-soal-textarea:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+    }
+
+    .format-guide-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 12px;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .format-guide-box pre {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .preview-q-card {
+      background: #ffffff;
+      border: 1.5px solid #dbe4f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: 0.2s;
+    }
+
+    .preview-q-card.invalid {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .preview-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-q-textarea {
+      width: 100%;
+      min-height: 68px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .preview-q-textarea:focus {
+      border-color: #0d6efd;
+    }
+
+    .preview-img-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-img-strip img {
+      max-height: 110px;
+      max-width: 200px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
+
+    .preview-opts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .preview-opts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-opt-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      transition: 0.15s;
+    }
+
+    .preview-opt-item.is-key {
+      background: #dcfce7;
+      border-color: #22c55e;
+    }
+
+    .key-pill-radio {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: 0.15s;
+    }
+
+    .preview-opt-item.is-key .key-pill-radio {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .preview-opt-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #0f172a;
+      outline: none;
+      min-width: 0;
+    }
+
+    .save-bar-sticky {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-top: 14px;
+    }
+
+    /* Overlay pelanggaran fullscreen */
+    .violation-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(5px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
     .violation-card {
       background: #fff;
       border-radius: 16px;
@@ -2167,54 +2865,119 @@
   </section>
 
   <!-- ======================================================================
-       PORTAL GURU / PENGAWAS
+       PORTAL GURU / PENGAWAS (EXECUTIVE ANBK BLUE EDITION)
        ====================================================================== -->
   <section id="teacherPortal" class="teacher-container hidden">
-    <div id="tLoginCard" class="login-box-anbk" style="margin: 24px auto;">
-      <h2>Panel Guru & Pengawas</h2>
-      <p>Masuk untuk mengaktifkan sesi ujian, mengatur token, dan memantau nilai siswa.</p>
-      <div id="tLoginErr" class="alert-box alert-err hidden"></div>
-      <div class="underline-field">
-        <input id="tPassInput" type="password" class="underline-input" placeholder="Password Guru" onkeydown="if(event.key==='Enter') doTeacherLogin()" />
+    <!-- Login Guru -->
+    <div id="tLoginCard" class="t-login-shell anim-in">
+      <div class="t-login-banner">
+        <div class="t-login-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h2 style="font-size:18px; font-weight:700;">Portal Guru &amp; Pengawas</h2>
+        <p style="font-size:12px; opacity:0.88; margin-top:3px;">SDN Pluit 03 — Sistem Simulasi TKA</p>
       </div>
-      <button id="btnTLogin" class="btn-pill-blue" onclick="doTeacherLogin()">Masuk Panel Guru</button>
-      <div style="text-align:center;">
-        <button type="button" class="link-back-subtle" onclick="closeTeacherPortal()">← Kembali ke Halaman Siswa</button>
+
+      <div class="t-login-body">
+        <div id="tLoginErr" class="alert-box alert-err hidden"></div>
+        <label class="t-field-label" for="tPassInput">Password Akses Guru</label>
+        <input id="tPassInput" type="password" class="t-input" style="margin-bottom:16px;" placeholder="Masukkan password guru..." onkeydown="if(event.key==='Enter') doTeacherLogin()" />
+        <button id="btnTLogin" class="t-btn-primary" style="width:100%;" onclick="doTeacherLogin()">
+          Masuk ke Dashboard Guru
+        </button>
+        <div style="text-align:center; margin-top:14px;">
+          <button type="button" class="link-back-subtle" style="margin-top:0;" onclick="closeTeacherPortal()">← Kembali ke Halaman Siswa</button>
+        </div>
       </div>
     </div>
 
+    <!-- Dashboard Guru Terautentikasi -->
     <div id="tDashboard" class="hidden anim-in">
-      <div class="t-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-        <div>
-          <h2 style="font-size:17px; font-weight:700;">Panel Kontrol &amp; Monitoring Simulasi TKA</h2>
-          <p style="font-size:12px; color:#6b7280;">Terhubung ke Spreadsheet Simulasi_TKA_SDN_Pluit_03</p>
+      <!-- Executive Blue Header Banner -->
+      <div class="t-hero-banner">
+        <div class="t-hero-left">
+          <div class="t-hero-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 10.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="t-hero-title">Dashboard Pengawas &amp; Bank Soal</div>
+            <div class="t-hero-meta">
+              <span class="t-conn-pill">
+                <span style="width:7px; height:7px; border-radius:50%; background:#34d399;"></span>
+                Terhubung • Spreadsheet Aktif
+              </span>
+              <span>SDN Pluit 03</span>
+            </div>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="btnTSync" class="btn-token-refresh" onclick="syncTeacherPanel()">↻ Sinkron Semua</button>
-          <button class="btn-token-refresh" style="background:#6b7280;" onclick="closeTeacherPortal()">Halaman Siswa</button>
+
+        <div class="t-hero-actions">
+          <button id="btnTSync" class="t-btn-glass" onclick="syncTeacherPanel()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            Sinkron Semua
+          </button>
+          <button class="t-btn-white" onclick="closeTeacherPortal()">
+            Halaman Siswa
+          </button>
         </div>
       </div>
 
       <div id="tToast" class="alert-box alert-ok hidden"></div>
 
-      <!-- Navigasi Tab Dashboard Guru -->
+      <!-- 4 Segmented Navigation Tabs -->
       <div class="t-tabs-bar" role="tablist">
         <button type="button" id="tabBtnLive" class="t-tab-btn active" onclick="switchTeacherTab('live')">
-          Kontrol Peserta (Live)
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="2"></circle>
+            <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+          </svg>
+          Kontrol Peserta
           <span id="badgeLiveWorking" class="t-tab-badge">0</span>
         </button>
+
         <button type="button" id="tabBtnSessions" class="t-tab-btn" onclick="switchTeacherTab('sessions')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
           Buka &amp; Kelola Sesi
           <span id="badgeActiveSessions" class="t-tab-badge">0</span>
         </button>
+
+        <button type="button" id="tabBtnBank" class="t-tab-btn" onclick="switchTeacherTab('bank')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+          Input Bank Soal
+          <span id="badgeDraftQuestions" class="t-tab-badge">0</span>
+        </button>
+
         <button type="button" id="tabBtnResults" class="t-tab-btn" onclick="switchTeacherTab('results')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
           Rekap Nilai
           <span id="badgeTotalResults" class="t-tab-badge">0</span>
         </button>
       </div>
 
       <!-- ====================================================================
-           TAB 1: KONTROL PESERTA LIVE (TANPA MENAMPILKAN JAWABAN / SKOR)
+           TAB 1: KONTROL PESERTA LIVE (TANPA JAWABAN / SKOR)
            ==================================================================== -->
       <div id="tTabLive" class="t-card anim-in">
         <div class="live-status-bar">
@@ -2240,40 +3003,76 @@
         <!-- 4 Kartu Ringkasan Peserta -->
         <div class="live-kpi-grid">
           <div class="live-kpi-card">
-            <div class="live-kpi-label">Total Peserta Sesi Aktif</div>
-            <div id="kpiTotal" class="live-kpi-val">0</div>
+            <div>
+              <div class="live-kpi-label">Total Peserta Aktif</div>
+              <div id="kpiTotal" class="live-kpi-val">0</div>
+            </div>
+            <div class="kpi-icon-circle">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
           </div>
+
           <div class="live-kpi-card working">
-            <div class="live-kpi-label">Sedang Mengerjakan</div>
-            <div id="kpiWorking" class="live-kpi-val">0</div>
+            <div>
+              <div class="live-kpi-label">Sedang Mengerjakan</div>
+              <div id="kpiWorking" class="live-kpi-val">0</div>
+            </div>
+            <div class="kpi-icon-circle">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
           </div>
+
           <div class="live-kpi-card idle">
-            <div class="live-kpi-label">Belum Masuk</div>
-            <div id="kpiNotStarted" class="live-kpi-val">0</div>
+            <div>
+              <div class="live-kpi-label">Belum Masuk</div>
+              <div id="kpiNotStarted" class="live-kpi-val">0</div>
+            </div>
+            <div class="kpi-icon-circle">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
           </div>
+
           <div class="live-kpi-card done">
-            <div class="live-kpi-label">Sudah Selesai</div>
-            <div id="kpiDone" class="live-kpi-val">0</div>
+            <div>
+              <div class="live-kpi-label">Sudah Selesai</div>
+              <div id="kpiDone" class="live-kpi-val">0</div>
+            </div>
+            <div class="kpi-icon-circle">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
           </div>
         </div>
 
         <!-- Filter Kelas, Status & Cari Nama -->
         <div class="filter-3-grid">
-          <select id="liveFilterKelas" class="anbk-select-box" onchange="renderLiveMonitorTable()">
+          <select id="liveFilterKelas" class="t-select" onchange="renderLiveMonitorTable()">
             <option value="">Semua Kelas Aktif</option>
           </select>
-          <select id="liveFilterStatus" class="anbk-select-box" onchange="renderLiveMonitorTable()">
+          <select id="liveFilterStatus" class="t-select" onchange="renderLiveMonitorTable()">
             <option value="">Semua Status</option>
             <option value="ATTENTION">Perlu Perhatian (Waktu Menipis / Terputus)</option>
             <option value="MENGERJAKAN">Sedang Mengerjakan</option>
             <option value="BELUM_MASUK">Belum Masuk</option>
             <option value="SELESAI">Sudah Selesai</option>
           </select>
-          <input id="liveSearchNama" type="text" class="anbk-select-box" placeholder="Cari nama siswa..." oninput="renderLiveMonitorTable()" />
+          <input id="liveSearchNama" type="text" class="t-input" placeholder="Cari nama siswa..." oninput="renderLiveMonitorTable()" />
         </div>
 
         <div style="font-size:11.5px; color:#64748b; margin-bottom:10px;">
-          * Demi menjaga objektivitas pengawasan, pilihan jawaban dan skor tidak ditampilkan di menu kontrol ini.
+          * Pilihan jawaban dan skor tidak ditampilkan di tab kontrol ini demi menjaga objektivitas pengawasan.
         </div>
 
         <div class="t-table-wrap">
@@ -2301,55 +3100,67 @@
            ==================================================================== -->
       <div id="tTabSessions" class="hidden anim-in">
         <div class="t-card">
-          <h3 style="font-size:15.5px; font-weight:700; margin-bottom:4px;">+ Buka Sesi Ujian (Multi-Kelas)</h3>
-          <p style="font-size:12px; color:#6b7280; margin-bottom:16px;">
-            Centang satu atau beberapa kelas sekaligus untuk mengaktifkan ujian dengan 1 token yang sama.
-          </p>
+          <div class="t-section-head">
+            <div class="t-section-title-group">
+              <div class="t-step-pill">+</div>
+              <div>
+                <div class="t-section-title">Buka Sesi Ujian Baru (Multi-Kelas)</div>
+                <div class="t-section-sub">Pilih satu atau banyak kelas sekaligus untuk membuka ujian dengan 1 token yang sama</div>
+              </div>
+            </div>
+          </div>
 
-          <div style="margin-bottom:14px;">
+          <div class="class-checklist-shell">
             <div class="class-checklist-header">
-              <label class="info-row-label" style="margin:0;">
-                Pilih Kelas (<span id="tSelectedClassCount" style="color:#0d6efd;">0</span> kelas dipilih)
-              </label>
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+                <span class="t-field-label" style="margin:0;">Target Kelas Peserta</span>
+                <span class="selected-count-pill"><span id="tSelectedClassCount">0</span> kelas dipilih</span>
+              </div>
               <div class="class-check-actions">
-                <button type="button" class="btn-mini-link" onclick="setAllClassCheckboxes(true)">Pilih Semua</button>
-                <button type="button" class="btn-mini-link" onclick="setAllClassCheckboxes(false)">Hapus Semua</button>
+                <button type="button" class="btn-mini-link" onclick="setAllClassCheckboxes(true)">✓ Pilih Semua</button>
+                <button type="button" class="btn-mini-link" onclick="setAllClassCheckboxes(false)">✕ Reset</button>
               </div>
             </div>
             <div id="tKelasChecklistGrid" class="class-checklist-grid"></div>
           </div>
 
-          <div class="grid-2" style="margin-bottom:12px;">
+          <div class="grid-2" style="margin-bottom:14px;">
             <div>
-              <label class="info-row-label">Mata Pelajaran (Tab SOAL_)</label>
-              <select id="tSelMapel" class="anbk-select-box" onchange="onTeacherMapelChange()"></select>
+              <label class="t-field-label" for="tSelMapel">Mata Pelajaran</label>
+              <select id="tSelMapel" class="t-select" onchange="onTeacherMapelChange()"></select>
             </div>
             <div>
-              <label class="info-row-label">Kode Paket Soal</label>
-              <select id="tSelPaket" class="anbk-select-box"></select>
-            </div>
-          </div>
-
-          <div class="grid-2" style="margin-bottom:16px;">
-            <div>
-              <label class="info-row-label">Durasi (Menit)</label>
-              <input id="tInpDurasi" type="number" class="anbk-select-box" value="60" min="5" max="240" />
-            </div>
-            <div>
-              <label class="info-row-label">Token (Kosong = Acak 1 Token Seragam)</label>
-              <input id="tInpPin" type="text" maxlength="8" class="anbk-select-box" placeholder="Otomatis" />
+              <label class="t-field-label" for="tSelPaket">Kode Paket Soal</label>
+              <select id="tSelPaket" class="t-select"></select>
             </div>
           </div>
 
-          <button id="btnTCreate" class="btn-pill-blue" style="max-width:280px;" onclick="createNewSession()">
+          <div class="grid-2" style="margin-bottom:18px;">
+            <div>
+              <label class="t-field-label" for="tInpDurasi">Durasi Pengerjaan (Menit)</label>
+              <input id="tInpDurasi" type="number" class="t-input" value="60" min="5" max="240" />
+            </div>
+            <div>
+              <label class="t-field-label" for="tInpPin">Token Ujian (Kosong = Acak Otomatis)</label>
+              <input id="tInpPin" type="text" maxlength="8" class="t-input" placeholder="Contoh: TKA2026" />
+            </div>
+          </div>
+
+          <button id="btnTCreate" class="t-btn-primary" onclick="createNewSession()">
             Aktifkan Sesi Ujian
           </button>
         </div>
 
         <div class="t-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <h3 style="font-size:15.5px; font-weight:700;">Daftar Sesi Ujian (<span id="tCountSesi">0</span>)</h3>
-            <button id="btnCloseAllActive" type="button" class="btn-token-refresh hidden" style="background:#dc3545;" onclick="closeAllActiveSessions()">
+          <div class="t-section-head">
+            <div class="t-section-title-group">
+              <div class="t-step-pill">≡</div>
+              <div>
+                <div class="t-section-title">Daftar Sesi Ujian (<span id="tCountSesi">0</span>)</div>
+                <div class="t-section-sub">Kelola sesi aktif atau tutup sesi setelah ujian selesai</div>
+              </div>
+            </div>
+            <button id="btnCloseAllActive" type="button" class="btn-token-refresh hidden" style="background:#dc3545; padding:7px 14px;" onclick="closeAllActiveSessions()">
               Tutup Semua Sesi Aktif
             </button>
           </div>
@@ -2374,18 +3185,240 @@
       </div>
 
       <!-- ====================================================================
-           TAB 3: REKAP NILAI SISWA
+           TAB 3: INPUT BANK SOAL (IMPORT WORD .DOCX / PASTE / SATUAN)
+           ==================================================================== -->
+      <div id="tTabBank" class="hidden anim-in">
+        <!-- Kartu 1: Pilih Sheet Mapel Tujuan & Kode Paket -->
+        <div class="t-card">
+          <div class="t-section-head">
+            <div class="t-section-title-group">
+              <div class="t-step-pill">1</div>
+              <div>
+                <div class="t-section-title">Tentukan Sheet Mapel &amp; Kode Paket Tujuan</div>
+                <div class="t-section-sub">Soal baru otomatis ditambahkan di baris paling bawah tanpa menimpa soal lama</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+                <label class="t-field-label" style="margin:0;">Mata Pelajaran (Tab Sheet)</label>
+                <button type="button" class="btn-mini-link" style="color:#0d6efd; border-color:#93c5fd;" onclick="toggleNewSubjectDrawer()">
+                  + Buat Mapel Baru
+                </button>
+              </div>
+              <select id="impSelMapel" class="t-select" onchange="onImportMapelChange()"></select>
+
+              <div id="newSubjectDrawer" class="new-subject-drawer hidden">
+                <input id="inpNewSubjectName" type="text" class="t-input" style="flex:1; min-width:190px; padding:8px 12px;" placeholder="Contoh: Bahasa Indonesia atau IPAS" onkeydown="if(event.key==='Enter') createNewSubjectSheet()" />
+                <button id="btnCreateSubject" type="button" class="t-btn-primary" style="padding:8px 14px; font-size:12px;" onclick="createNewSubjectSheet()">
+                  Buat Tab
+                </button>
+                <button type="button" class="btn-mini-link" onclick="toggleNewSubjectDrawer(false)">Batal</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="t-field-label" for="impKodePaket">Kode Paket Soal (Contoh: TO-1, TO-2, TO-3)</label>
+              <input id="impKodePaket" type="text" class="t-input" value="TO-1" placeholder="Ketik kode paket, misal TO-1" oninput="updateImportTargetBanner()" />
+              <div id="impPaketChips" class="paket-chips-row"></div>
+            </div>
+          </div>
+
+          <div id="impTargetBanner" class="target-sheet-banner">
+            <div>Memuat informasi sheet tujuan...</div>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Masukkan Soal -->
+        <div class="t-card">
+          <div class="t-section-head">
+            <div class="t-section-title-group">
+              <div class="t-step-pill">2</div>
+              <div>
+                <div class="t-section-title">Masukkan Butir Soal</div>
+                <div class="t-section-sub">Import langsung dari Microsoft Word (.docx), paste teks, atau tambah satu per satu</div>
+              </div>
+            </div>
+            <button type="button" class="btn-mini-link" onclick="toggleFormatGuide()">
+              Panduan Format
+            </button>
+          </div>
+
+          <div class="submode-bar">
+            <button type="button" id="subBtnBulk" class="submode-btn active" onclick="switchImportSubmode('bulk')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Import Word (.docx) / Paste Massal
+            </button>
+            <button type="button" id="subBtnSingle" class="submode-btn" onclick="switchImportSubmode('single')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Tambah 1 Soal Manual (+ Gambar)
+            </button>
+          </div>
+
+          <div id="impFormatGuide" class="format-guide-box hidden">
+            <strong>Aturan Format Penulisan di Word (.docx) atau Teks Paste:</strong>
+            <ul style="margin: 6px 0 0 18px; line-height: 1.65;">
+              <li>Awali setiap nomor soal dengan angka dan titik (<code>1.</code>, <code>2.</code>, dst.) atau penomoran otomatis Word.</li>
+              <li>Tulis pilihan jawaban ke bawah dengan awalan <code>A.</code>, <code>B.</code>, <code>C.</code>, <code>D.</code></li>
+              <li>Tulis kunci jawaban di bawah tiap soal dengan format <code>Kunci: B</code> (atau tebalkan/<strong>Bold</strong> opsi jawaban yang benar di Word).</li>
+              <li>Setiap gambar otomatis dikompres ke ukuran ringan (<strong>200–300 KB</strong>), di-rename sesuai mapel &amp; nomor soal, lalu disimpan ke folder Google Drive <strong>Link_Gambar_Simulasi_TKA</strong>.</li>
+            </ul>
+            <pre>1. Ibu membeli 2,5 kg gula pasir dan 1 3/4 kg tepung terigu. Total berat belanjaan Ibu adalah ...
+A. 3,25 kg
+B. 4,25 kg
+C. 4,50 kg
+D. 4,75 kg
+Kunci: B</pre>
+          </div>
+
+          <!-- Submode A: Import .docx / Paste Massal -->
+          <div id="impBulkBox">
+            <div id="docxDropzone" class="docx-dropzone" onclick="document.getElementById('inpDocxFile').click()">
+              <input id="inpDocxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" onchange="handleDocxFileSelected(this.files[0])" />
+              <div style="width:44px; height:44px; border-radius:12px; background:#dbeafe; color:#1d4ed8; display:grid; place-items:center; margin:0 auto 10px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <polyline points="16 13 12 9 8 13"></polyline>
+                  <line x1="12" y1="9" x2="12" y2="17"></line>
+                </svg>
+              </div>
+              <div style="font-size:14px; font-weight:700; color:#1d4ed8; margin-bottom:4px;">
+                Klik untuk Pilih File Microsoft Word (.docx) atau Tarik File ke Sini
+              </div>
+              <div id="docxStatusText" style="font-size:12px; color:#64748b;">
+                Otomatis membaca soal, opsi A–D, kunci jawaban, serta mengompres &amp; mengunggah gambar ke Google Drive.
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label class="t-field-label" style="margin:0;">Atau Tempel (Paste) Teks Soal Langsung di Sini:</label>
+                <button type="button" class="btn-mini-link" onclick="fillSampleBulkText()">Isi Contoh Soal</button>
+              </div>
+              <textarea id="impRawText" class="raw-soal-textarea" placeholder="Tempel soal dari Word / Notepad di sini...&#10;&#10;1. Pertanyaan soal...&#10;A. Pilihan A&#10;B. Pilihan B&#10;C. Pilihan C&#10;D. Pilihan D&#10;Kunci: A"></textarea>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="t-btn-primary" onclick="parseBulkTextToDraft()">
+                Proses &amp; Pratinjau Soal
+              </button>
+              <button type="button" class="btn-mini-link" style="padding:9px 14px;" onclick="document.getElementById('impRawText').value=''">
+                Bersihkan Teks
+              </button>
+            </div>
+          </div>
+
+          <!-- Submode B: Input 1 Soal Manual (+ Gambar) -->
+          <div id="impSingleBox" class="hidden">
+            <div style="margin-bottom:12px;">
+              <label class="t-field-label">Pertanyaan Soal</label>
+              <textarea id="sngPertanyaan" class="preview-q-textarea" placeholder="Ketik teks pertanyaan di sini..."></textarea>
+            </div>
+
+            <div style="margin-bottom:14px;">
+              <label class="t-field-label">Gambar Soal (Opsional — Otomatis dikompres &amp; di-upload ke Google Drive)</label>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <input id="sngGambarFile" type="file" accept="image/*" class="t-input" style="max-width:350px; padding:8px 10px;" onchange="handleSingleImageUpload(this)" />
+                <span id="sngImgSizeBadge" class="st-badge working hidden">0 KB</span>
+                <button id="btnClearSngImg" type="button" class="btn-mini-link hidden" onclick="clearSingleImage()">Hapus Gambar</button>
+              </div>
+              <div id="sngImgPreviewWrap" class="hidden" style="margin-top:8px;">
+                <img id="sngImgPreview" src="" alt="Pratinjau Gambar" style="max-height:140px; border-radius:8px; border:1px solid #cbd5e1;" />
+              </div>
+            </div>
+
+            <div class="preview-opts-grid" style="margin-bottom:12px;">
+              <div class="preview-opt-item" id="sngOptRowA">
+                <button type="button" class="key-pill-radio" onclick="setSingleKey('A')">A</button>
+                <input id="sngOpsiA" type="text" class="preview-opt-input" placeholder="Teks Pilihan A" />
+              </div>
+              <div class="preview-opt-item" id="sngOptRowB">
+                <button type="button" class="key-pill-radio" onclick="setSingleKey('B')">B</button>
+                <input id="sngOpsiB" type="text" class="preview-opt-input" placeholder="Teks Pilihan B" />
+              </div>
+              <div class="preview-opt-item" id="sngOptRowC">
+                <button type="button" class="key-pill-radio" onclick="setSingleKey('C')">C</button>
+                <input id="sngOpsiC" type="text" class="preview-opt-input" placeholder="Teks Pilihan C" />
+              </div>
+              <div class="preview-opt-item" id="sngOptRowD">
+                <button type="button" class="key-pill-radio" onclick="setSingleKey('D')">D</button>
+                <input id="sngOpsiD" type="text" class="preview-opt-input" placeholder="Teks Pilihan D" />
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+              <div style="font-size:12px; color:#475569;">
+                Kunci terpilih: <strong id="sngKeyLabel" style="color:#16a34a;">Belum dipilih (klik huruf A/B/C/D di atas)</strong>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
+                <label class="t-field-label" style="margin:0;">Bobot:</label>
+                <input id="sngBobot" type="number" value="1" min="1" max="100" class="t-input" style="width:74px; padding:6px 10px;" />
+              </div>
+            </div>
+
+            <button type="button" class="t-btn-primary" onclick="addSingleQuestionToDraft()">
+              + Tambahkan ke Pratinjau
+            </button>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Daftar Pratinjau & Editor Sebelum Simpan ke Spreadsheet -->
+        <div id="impPreviewSection" class="t-card hidden anim-in">
+          <div class="t-section-head">
+            <div class="t-section-title-group">
+              <div class="t-step-pill">3</div>
+              <div>
+                <div class="t-section-title">Pratinjau &amp; Koreksi Sebelum Simpan (<span id="draftTotalCount">0</span> Soal)</div>
+                <div id="draftValidationSummary" class="t-section-sub">Periksa teks soal dan pastikan setiap soal sudah memiliki kunci jawaban (hijau).</div>
+              </div>
+            </div>
+            <button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="clearAllDraftQuestions()">
+              Hapus Semua Pratinjau
+            </button>
+          </div>
+
+          <div id="draftCardsContainer"></div>
+
+          <div class="save-bar-sticky">
+            <div id="saveTargetReminder" style="font-size:12.5px; color:#1e293b;">
+              Siap disimpan ke Spreadsheet
+            </div>
+            <button id="btnSaveDraftToSheet" type="button" class="t-btn-success" onclick="submitDraftQuestionsToSheet()">
+              Simpan ke Bank Soal
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 4: REKAP NILAI SISWA
            ==================================================================== -->
       <div id="tTabResults" class="t-card hidden anim-in">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <h3 style="font-size:15.5px; font-weight:700;">Rekap Nilai Siswa (<span id="tCountHasil">0</span>)</h3>
-          <button type="button" class="btn-token-refresh" style="background:#198754;" onclick="exportResultsCsv()">
+        <div class="t-section-head">
+          <div class="t-section-title-group">
+            <div class="t-step-pill">★</div>
+            <div>
+              <div class="t-section-title">Rekap Nilai Siswa (<span id="tCountHasil">0</span>)</div>
+              <div class="t-section-sub">Hasil ujian yang telah masuk otomatis dari peserta</div>
+            </div>
+          </div>
+          <button type="button" class="t-btn-success" style="padding:8px 16px; font-size:12px;" onclick="exportResultsCsv()">
             Unduh Rekap (CSV)
           </button>
         </div>
-        <div class="grid-2" style="margin-bottom:12px;">
-          <select id="tFilterKelas" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Kelas</option></select>
-          <select id="tFilterMapel" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Mapel</option></select>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <select id="tFilterKelas" class="t-select" onchange="renderTResults()"><option value="">Semua Kelas</option></select>
+          <select id="tFilterMapel" class="t-select" onchange="renderTResults()"><option value="">Semua Mapel</option></select>
         </div>
         <div class="t-table-wrap">
           <table>
@@ -3299,6 +4332,7 @@
       const map = {
         live: ["tTabLive", "tabBtnLive"],
         sessions: ["tTabSessions", "tabBtnSessions"],
+        bank: ["tTabBank", "tabBtnBank"],
         results: ["tTabResults", "tabBtnResults"]
       };
       Object.keys(map).forEach(k => {
@@ -3426,17 +4460,31 @@
     function renderTeacherUI() {
       const classes = teacherData.classes || [];
 
-      // Render Checklist Multi-Kelas
+      // Render Checklist Multi-Kelas (Visual Cards dengan jumlah siswa)
       const checkGrid = document.getElementById("tKelasChecklistGrid");
+      const countsMap = teacherData.studentCountsByClass || {};
       if (classes.length === 0) {
         checkGrid.innerHTML = `<div style="font-size:12px; color:#6b7280;">Belum ada data kelas di tab Data_Siswa.</div>`;
       } else {
-        checkGrid.innerHTML = classes.map(k => `
-          <label class="class-check-item" id="lbl_cls_${esc(k)}">
-            <input type="checkbox" name="tCheckKelas" value="${esc(k)}" onchange="updateSelectedClassesCount()" />
-            <span>Kelas ${esc(k)}</span>
-          </label>
-        `).join("");
+        checkGrid.innerHTML = classes.map(k => {
+          const displayLabel = /^kelas\s/i.test(k) ? k : `Kelas ${k}`;
+          const stCount = countsMap[k];
+          const subLabel = typeof stCount === "number" ? `${stCount} siswa` : "Siap dipilih";
+          return `
+            <label class="class-check-item" id="lbl_cls_${esc(k)}">
+              <input type="checkbox" name="tCheckKelas" value="${esc(k)}" onchange="updateSelectedClassesCount()" />
+              <span class="custom-check-box" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="class-check-meta">
+                <span class="class-check-name">${esc(displayLabel)}</span>
+                <span class="class-check-sub">${esc(subLabel)}</span>
+              </span>
+            </label>
+          `;
+        }).join("");
       }
       updateSelectedClassesCount();
 
@@ -3453,6 +4501,7 @@
         mapelKeys.map(m => `<option value="${esc(m)}">${esc(teacherData.catalog[m].label)}</option>`).join("");
 
       onTeacherMapelChange();
+      populateImportMapelSelect();
       renderTSessions();
       renderTResults();
       renderLiveMonitorTable();
@@ -3815,6 +4864,879 @@
     function formatNowTimeOnly() {
       const d = new Date();
       return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+    }
+
+
+    /* ========================================================================
+       INPUT BANK SOAL (IMPORT WORD .DOCX, PASTE MASSAL, SATUAN & EDITOR)
+       ======================================================================== */
+    let draftQuestions = [];
+    let singleTempKey = "";
+    let singleTempImageData = "";
+    let docxExtractedImages = {};
+    let docxImgCounter = 0;
+
+    function populateImportMapelSelect(preferredMapel) {
+      const sel = document.getElementById("impSelMapel");
+      if (!sel) return;
+      const prev = preferredMapel || sel.value;
+      const mapelKeys = Object.keys(teacherData.catalog || {});
+
+      if (mapelKeys.length === 0) {
+        sel.innerHTML = `<option value="">Belum ada tab SOAL_ (Klik + Buat Mapel Baru)</option>`;
+      } else {
+        sel.innerHTML = mapelKeys.map(m => {
+          const item = teacherData.catalog[m];
+          return `<option value="${esc(m)}">${esc(item.label)} (${esc(m)})</option>`;
+        }).join("");
+        if (prev && teacherData.catalog[prev]) {
+          sel.value = prev;
+        }
+      }
+      onImportMapelChange();
+    }
+
+    function onImportMapelChange() {
+      const mapel = document.getElementById("impSelMapel").value;
+      const info = (teacherData.catalog || {})[mapel];
+      const chipsDiv = document.getElementById("impPaketChips");
+      const inpPaket = document.getElementById("impKodePaket");
+
+      if (!info) {
+        chipsDiv.innerHTML = "";
+        updateImportTargetBanner();
+        return;
+      }
+
+      const list = info.paketList || [];
+      const nextNum = list.length + 1;
+      const suggestedNew = "TO-" + nextNum;
+
+      let chipsHtml = list.map(kode => {
+        const cnt = (info.countByPaket || {})[kode] || 0;
+        return `<button type="button" class="paket-chip" onclick="selectPaketChip('${esc(kode)}')">${esc(kode)} (${cnt} soal)</button>`;
+      }).join("");
+
+      chipsHtml += `<button type="button" class="paket-chip" style="border-style:dashed;" onclick="selectPaketChip('${esc(suggestedNew)}')">+ Paket Baru (${esc(suggestedNew)})</button>`;
+      chipsDiv.innerHTML = chipsHtml;
+
+      if (!inpPaket.value.trim()) {
+        inpPaket.value = list.length > 0 ? list[list.length - 1] : "TO-1";
+      }
+      updateImportTargetBanner();
+    }
+
+    function selectPaketChip(kode) {
+      document.getElementById("impKodePaket").value = kode;
+      updateImportTargetBanner();
+    }
+
+    function updateImportTargetBanner() {
+      const mapel = document.getElementById("impSelMapel").value;
+      const kode = (document.getElementById("impKodePaket").value || "").trim();
+      const banner = document.getElementById("impTargetBanner");
+      const info = (teacherData.catalog || {})[mapel];
+
+      // Highlight active chip
+      document.querySelectorAll("#impPaketChips .paket-chip").forEach(btn => {
+        btn.classList.toggle("active", kode && btn.textContent.indexOf(kode) === 0);
+      });
+
+      if (!mapel || !info) {
+        banner.innerHTML = `<div style="color:#b45309;">Silakan pilih atau buat tab mata pelajaran terlebih dahulu.</div>`;
+        renderDraftCards();
+        return;
+      }
+
+      const existingCount = (info.countByPaket || {})[kode] || 0;
+      const maxNo = (info.maxNoByPaket || {})[kode] || existingCount;
+      const nextNo = maxNo + 1;
+
+      if (!kode) {
+        banner.innerHTML = `<div>Tujuan Tab: <span class="target-sheet-code">${esc(mapel)}</span> • <span style="color:#b45309;">Isi Kode Paket terlebih dahulu (misal TO-1)</span></div>`;
+      } else if (existingCount > 0) {
+        banner.innerHTML = `
+          <div>
+            Tujuan Simpan: Tab <span class="target-sheet-code">${esc(mapel)}</span> • Paket <strong>${esc(kode)}</strong>
+            <div style="font-size:11.5px; color:#1e40af; margin-top:3px;">
+              Sudah ada <strong>${existingCount} soal</strong> di paket ini &rarr; soal baru akan otomatis turun ke baris bawah mulai <strong>No. ${nextNo}</strong>.
+            </div>
+          </div>
+        `;
+      } else {
+        banner.innerHTML = `
+          <div>
+            Tujuan Simpan: Tab <span class="target-sheet-code">${esc(mapel)}</span> • Paket <strong>${esc(kode)}</strong> (Paket Baru)
+            <div style="font-size:11.5px; color:#15803d; margin-top:3px;">
+              Akan ditambahkan ke baris paling bawah pada tab <strong>${esc(mapel)}</strong> mulai <strong>No. 1</strong>.
+            </div>
+          </div>
+        `;
+      }
+
+      renderDraftCards();
+    }
+
+    function toggleNewSubjectDrawer(forceState) {
+      const drawer = document.getElementById("newSubjectDrawer");
+      const shouldShow = typeof forceState === "boolean" ? forceState : drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden", !shouldShow);
+      if (shouldShow) {
+        document.getElementById("inpNewSubjectName").value = "";
+        document.getElementById("inpNewSubjectName").focus();
+      }
+    }
+
+    async function createNewSubjectSheet() {
+      const inp = document.getElementById("inpNewSubjectName");
+      const rawName = inp.value.trim();
+      if (!rawName) {
+        alert("Ketik nama mata pelajaran terlebih dahulu (contoh: Bahasa Indonesia atau IPAS).");
+        return;
+      }
+
+      const btn = document.getElementById("btnCreateSubject");
+      btn.disabled = true;
+      btn.textContent = "Membuat tab...";
+      try {
+        const res = await apiPost({
+          action: "teacher_create_subject",
+          password: teacherData.password,
+          subject_name: rawName
+        });
+        if (!res.ok) {
+          alert(res.error || "Gagal membuat tab mata pelajaran.");
+          return;
+        }
+        teacherData = Object.assign({ password: teacherData.password }, res);
+        toggleNewSubjectDrawer(false);
+        renderTeacherUI();
+        if (res.createdSubject && res.createdSubject.mapel) {
+          populateImportMapelSelect(res.createdSubject.mapel);
+          showTToast(`Tab mata pelajaran baru "${res.createdSubject.mapel}" berhasil dibuat dan siap diisi soal.`);
+        }
+      } catch (err) {
+        alert("Gagal membuat tab mapel: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat Tab Mapel";
+      }
+    }
+
+    function switchImportSubmode(mode) {
+      document.getElementById("impBulkBox").classList.toggle("hidden", mode !== "bulk");
+      document.getElementById("impSingleBox").classList.toggle("hidden", mode !== "single");
+      document.getElementById("subBtnBulk").classList.toggle("active", mode === "bulk");
+      document.getElementById("subBtnSingle").classList.toggle("active", mode === "single");
+    }
+
+    function toggleFormatGuide() {
+      document.getElementById("impFormatGuide").classList.toggle("hidden");
+    }
+
+    function fillSampleBulkText() {
+      document.getElementById("impRawText").value =
+        "1. Ibu membeli 2,5 kg gula pasir dan 1 3/4 kg tepung terigu di warung. Total berat seluruh belanjaan Ibu adalah ...\n" +
+        "A. 3,25 kg\n" +
+        "B. 4,25 kg\n" +
+        "C. 4,50 kg\n" +
+        "D. 4,75 kg\n" +
+        "Kunci: B\n\n" +
+        "2. Perhatikan kalimat berikut!\n" +
+        "\"Meskipun hujan turun sangat deras, para relawan tetap bersemangat menyalurkan bantuan.\"\n" +
+        "Sinonim kata menyalurkan pada kalimat tersebut adalah ...\n" +
+        "A. menimbun\n" +
+        "B. mendistribusikan\n" +
+        "C. mengumpulkan\n" +
+        "D. meminjamkan\n" +
+        "Kunci: B";
+    }
+
+    // Drag & drop support for .docx dropzone
+    window.addEventListener("DOMContentLoaded", () => {
+      const dz = document.getElementById("docxDropzone");
+      if (!dz) return;
+      dz.addEventListener("dragover", e => {
+        e.preventDefault();
+        dz.classList.add("dragover");
+      });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", e => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleDocxFileSelected(e.dataTransfer.files[0]);
+        }
+      });
+    });
+
+    async function handleDocxFileSelected(file) {
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith(".docx")) {
+        alert("Mohon pilih file Microsoft Word berformat .docx");
+        return;
+      }
+      if (typeof mammoth === "undefined") {
+        alert("Library pembaca Word sedang dimuat, silakan coba beberapa detik lagi.");
+        return;
+      }
+
+      const statusEl = document.getElementById("docxStatusText");
+      statusEl.innerHTML = `<strong style="color:#0d6efd;">Membaca dokumen "${esc(file.name)}" &amp; mengekstrak gambar...</strong>`;
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        docxExtractedImages = {};
+        docxImgCounter = 0;
+
+        const options = {
+          convertImage: mammoth.images.imgElement(async function(image) {
+            const base64Raw = await image.read("base64");
+            const contentType = image.contentType || "image/png";
+            const rawDataUrl = `data:${contentType};base64,${base64Raw}`;
+            const compressedDataUrl = await compressDataUrlImage(rawDataUrl, 1000, 0.84);
+            docxImgCounter++;
+            const token = `[[IMG_${docxImgCounter}]]`;
+            docxExtractedImages[token] = compressedDataUrl;
+            return { src: token };
+          })
+        };
+
+        const result = await mammoth.convertToHtml({ arrayBuffer: arrayBuffer }, options);
+        const structuredLines = convertDocxHtmlToStructuredText(result.value);
+        document.getElementById("impRawText").value = structuredLines;
+
+        const parsed = parseQuestionsFromStructuredText(structuredLines, docxExtractedImages);
+        if (parsed.length === 0) {
+          statusEl.innerHTML = `<span style="color:#dc2626;">File terbaca, namun pola nomor soal belum terdeteksi. Cek teks di kotak bawah lalu sesuaikan formatnya.</span>`;
+          return;
+        }
+
+        draftQuestions = draftQuestions.concat(parsed);
+        renderDraftCards();
+        statusEl.innerHTML = `<span style="color:#16a34a; font-weight:700;">Berhasil membaca ${parsed.length} soal dan ${docxImgCounter} gambar dari "${esc(file.name)}".</span>`;
+        document.getElementById("impPreviewSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color:#dc2626;">Gagal membaca file .docx: ${esc(err.message)}</span>`;
+      } finally {
+        document.getElementById("inpDocxFile").value = "";
+      }
+    }
+
+    function convertDocxHtmlToStructuredText(htmlStr) {
+      const container = document.createElement("div");
+      container.innerHTML = htmlStr;
+
+      // Ganti tag <img> menjadi token baris baru [[IMG_x]]
+      container.querySelectorAll("img").forEach(img => {
+        const token = img.getAttribute("src") || "";
+        const span = document.createElement("span");
+        span.textContent = "\n" + token + "\n";
+        img.replaceWith(span);
+      });
+
+      // Tandai opsi yang ditebalkan (Bold) di Word dengan [[BOLD]] sebagai petunjuk kunci otomatis
+      container.querySelectorAll("p, li").forEach(el => {
+        const txt = (el.textContent || "").trim();
+        if (/^[A-Da-d][\.\)]\s*/.test(txt)) {
+          const strongs = el.querySelectorAll("strong, b");
+          let boldLen = 0;
+          strongs.forEach(s => { boldLen += (s.textContent || "").trim().length; });
+          if (boldLen > 0 && boldLen >= txt.length * 0.65) {
+            el.insertAdjacentText("beforeend", " [[BOLD_OPT]]");
+          }
+        }
+      });
+
+      // Ubah list <ol> bawaan Word menjadi nomor urut eksplisit jika belum bernomor
+      let autoQNum = 0;
+      container.querySelectorAll(":scope > ol").forEach(ol => {
+        const topLis = Array.from(ol.children).filter(c => c.tagName === "LI");
+        topLis.forEach(li => {
+          autoQNum++;
+          // Cek apakah ada nested <ol> di dalam <li> untuk opsi A-D
+          const nestedOl = li.querySelector("ol");
+          let nestedLines = "";
+          if (nestedOl) {
+            const subLis = Array.from(nestedOl.children).filter(c => c.tagName === "LI");
+            const letters = ["A", "B", "C", "D"];
+            nestedLines = "\n" + subLis.map((sli, idx) => {
+              const l = letters[idx] || "A";
+              return `${l}. ${(sli.textContent || "").trim()}`;
+            }).join("\n");
+            nestedOl.remove();
+          }
+          const qText = (li.textContent || "").trim();
+          const prefix = /^\d+[\.\)]/.test(qText) ? "" : `${autoQNum}. `;
+          const p = document.createElement("p");
+          p.textContent = prefix + qText + nestedLines;
+          ol.parentNode.insertBefore(p, ol);
+        });
+        ol.remove();
+      });
+
+      const lines = [];
+      container.querySelectorAll("p, li, tr").forEach(block => {
+        if (block.tagName === "TR") {
+          const cells = Array.from(block.querySelectorAll("td, th")).map(c => (c.textContent || "").trim()).filter(Boolean);
+          if (cells.length > 0) lines.push(cells.join(" | "));
+          return;
+        }
+        const rawText = (block.textContent || "").replace(/\r/g, "");
+        rawText.split("\n").forEach(ln => {
+          const clean = ln.trim();
+          if (clean) lines.push(clean);
+        });
+      });
+
+      return lines.join("\n");
+    }
+
+    function parseBulkTextToDraft() {
+      const raw = (document.getElementById("impRawText").value || "").trim();
+      if (!raw) {
+        alert("Tempelkan teks soal atau upload file .docx terlebih dahulu.");
+        return;
+      }
+      const parsed = parseQuestionsFromStructuredText(raw, docxExtractedImages);
+      if (parsed.length === 0) {
+        alert("Format soal tidak dikenali. Pastikan tiap soal diawali nomor (contoh: 1. Pertanyaan...) dan pilihan A. B. C. D.");
+        return;
+      }
+      draftQuestions = draftQuestions.concat(parsed);
+      renderDraftCards();
+      document.getElementById("impPreviewSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function parseQuestionsFromStructuredText(rawText, imgMap) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const questions = [];
+      let curr = null;
+      let activeField = "pertanyaan"; // "pertanyaan" | "A" | "B" | "C" | "D"
+
+      const finalizeCurrent = () => {
+        if (!curr) return;
+        curr.pertanyaan = curr.pertanyaan.trim();
+        curr.opsi_a = curr.opsi_a.trim();
+        curr.opsi_b = curr.opsi_b.trim();
+        curr.opsi_c = curr.opsi_c.trim();
+        curr.opsi_d = curr.opsi_d.trim();
+        if (!curr.kunci && curr.boldHint) {
+          curr.kunci = curr.boldHint;
+        }
+        if (curr.pertanyaan || curr.gambar_soal) {
+          questions.push(curr);
+        }
+        curr = null;
+      };
+
+      const extractTokensFromLine = (lineStr, targetField) => {
+        let cleaned = lineStr;
+        if (cleaned.includes("[[BOLD_OPT]]")) {
+          cleaned = cleaned.replace("[[BOLD_OPT]]", "").trim();
+          if (curr && ["A", "B", "C", "D"].includes(targetField)) {
+            curr.boldHint = targetField;
+          }
+        }
+        const imgMatches = cleaned.match(/\[\[IMG_\d+\]\]/g);
+        if (imgMatches && curr) {
+          imgMatches.forEach(tok => {
+            const dataUrl = (imgMap && imgMap[tok]) || "";
+            if (dataUrl) {
+              if (targetField === "A" && !curr.gambar_a) curr.gambar_a = dataUrl;
+              else if (targetField === "B" && !curr.gambar_b) curr.gambar_b = dataUrl;
+              else if (targetField === "C" && !curr.gambar_c) curr.gambar_c = dataUrl;
+              else if (targetField === "D" && !curr.gambar_d) curr.gambar_d = dataUrl;
+              else if (!curr.gambar_soal) curr.gambar_soal = dataUrl;
+            }
+            cleaned = cleaned.replace(tok, "").trim();
+          });
+        }
+        return cleaned;
+      };
+
+      lines.forEach(line => {
+        // 1. Deteksi baris Kunci Jawaban: "Kunci: B", "Kunci Jawaban = B", "Jawaban: B"
+        const keyMatch = line.match(/^(?:kunci(?:\s*jawaban)?|jawaban)\s*[:=\-]?\s*([A-Da-d])\b/i);
+        if (keyMatch && curr) {
+          curr.kunci = keyMatch[1].toUpperCase();
+          return;
+        }
+
+        // 2. Deteksi baris Bobot opsional: "Bobot: 2"
+        const bobotMatch = line.match(/^bobot\s*[:=\-]?\s*(\d+)/i);
+        if (bobotMatch && curr) {
+          curr.bobot = Math.max(1, Number(bobotMatch[1]) || 1);
+          return;
+        }
+
+        // 3. Deteksi awal nomor soal baru: "1. ..." atau "1) ..."
+        const qStartMatch = line.match(/^(\d{1,3})\s*[\.\)]\s*(.*)$/);
+        if (qStartMatch) {
+          finalizeCurrent();
+          curr = {
+            pertanyaan: "",
+            gambar_soal: "",
+            opsi_a: "",
+            opsi_b: "",
+            opsi_c: "",
+            opsi_d: "",
+            kunci: "",
+            bobot: 1,
+            gambar_a: "",
+            gambar_b: "",
+            gambar_c: "",
+            gambar_d: "",
+            boldHint: ""
+          };
+          activeField = "pertanyaan";
+          const rest = extractTokensFromLine(qStartMatch[2], "pertanyaan");
+          if (rest) curr.pertanyaan = rest;
+          return;
+        }
+
+        if (!curr) return;
+
+        // 4. Deteksi opsi pilihan ganda: "A. ...", "a) ...", "B. ...", dst.
+        const optMatch = line.match(/^([A-Da-d])\s*[\.\)]\s*(.*)$/);
+        if (optMatch) {
+          const letter = optMatch[1].toUpperCase();
+          activeField = letter;
+          const optText = extractTokensFromLine(optMatch[2], letter);
+          if (letter === "A") curr.opsi_a = optText;
+          else if (letter === "B") curr.opsi_b = optText;
+          else if (letter === "C") curr.opsi_c = optText;
+          else if (letter === "D") curr.opsi_d = optText;
+          return;
+        }
+
+        // 5. Baris lanjutan dari pertanyaan atau opsi aktif
+        const contText = extractTokensFromLine(line, activeField);
+        if (!contText) return;
+        if (activeField === "pertanyaan") {
+          curr.pertanyaan += (curr.pertanyaan ? "\n" : "") + contText;
+        } else if (activeField === "A") {
+          curr.opsi_a += (curr.opsi_a ? " " : "") + contText;
+        } else if (activeField === "B") {
+          curr.opsi_b += (curr.opsi_b ? " " : "") + contText;
+        } else if (activeField === "C") {
+          curr.opsi_c += (curr.opsi_c ? " " : "") + contText;
+        } else if (activeField === "D") {
+          curr.opsi_d += (curr.opsi_d ? " " : "") + contText;
+        }
+      });
+
+      finalizeCurrent();
+      return questions;
+    }
+
+    // Input Satuan Helpers
+    function setSingleKey(letter) {
+      singleTempKey = letter;
+      ["A", "B", "C", "D"].forEach(k => {
+        const row = document.getElementById("sngOptRow" + k);
+        if (row) row.classList.toggle("is-key", k === letter);
+      });
+      document.getElementById("sngKeyLabel").textContent = "Pilihan " + letter;
+    }
+
+    async function handleSingleImageUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const badge = document.getElementById("sngImgSizeBadge");
+      if (badge) {
+        badge.textContent = "Mengompres...";
+        badge.classList.remove("hidden");
+      }
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        singleTempImageData = await compressDataUrlImage(e.target.result, 1280, 0.85);
+        document.getElementById("sngImgPreview").src = singleTempImageData;
+        document.getElementById("sngImgPreviewWrap").classList.remove("hidden");
+        document.getElementById("btnClearSngImg").classList.remove("hidden");
+        if (badge) {
+          badge.textContent = "Terkompresi • " + formatDataUrlKb(singleTempImageData);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearSingleImage() {
+      singleTempImageData = "";
+      document.getElementById("sngGambarFile").value = "";
+      document.getElementById("sngImgPreviewWrap").classList.add("hidden");
+      document.getElementById("btnClearSngImg").classList.add("hidden");
+      const badge = document.getElementById("sngImgSizeBadge");
+      if (badge) badge.classList.add("hidden");
+    }
+
+    function addSingleQuestionToDraft() {
+      const pertanyaan = document.getElementById("sngPertanyaan").value.trim();
+      const opsiA = document.getElementById("sngOpsiA").value.trim();
+      const opsiB = document.getElementById("sngOpsiB").value.trim();
+      const opsiC = document.getElementById("sngOpsiC").value.trim();
+      const opsiD = document.getElementById("sngOpsiD").value.trim();
+      const bobot = Math.max(1, Number(document.getElementById("sngBobot").value) || 1);
+
+      if (!pertanyaan && !singleTempImageData) {
+        alert("Isi teks pertanyaan atau unggah gambar soal terlebih dahulu.");
+        return;
+      }
+      if (!opsiA || !opsiB || !opsiC || !opsiD) {
+        alert("Lengkapi keempat pilihan jawaban (A, B, C, dan D).");
+        return;
+      }
+      if (!singleTempKey) {
+        alert("Klik salah satu huruf (A, B, C, atau D) untuk menandai kunci jawaban.");
+        return;
+      }
+
+      draftQuestions.push({
+        pertanyaan: pertanyaan,
+        gambar_soal: singleTempImageData,
+        opsi_a: opsiA,
+        opsi_b: opsiB,
+        opsi_c: opsiC,
+        opsi_d: opsiD,
+        kunci: singleTempKey,
+        bobot: bobot,
+        gambar_a: "",
+        gambar_b: "",
+        gambar_c: "",
+        gambar_d: ""
+      });
+
+      // Reset form satuan
+      document.getElementById("sngPertanyaan").value = "";
+      document.getElementById("sngOpsiA").value = "";
+      document.getElementById("sngOpsiB").value = "";
+      document.getElementById("sngOpsiC").value = "";
+      document.getElementById("sngOpsiD").value = "";
+      document.getElementById("sngBobot").value = "1";
+      clearSingleImage();
+      setSingleKey("");
+      document.getElementById("sngKeyLabel").textContent = "Belum dipilih (klik huruf A/B/C/D di atas)";
+
+      renderDraftCards();
+      document.getElementById("impPreviewSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Preview & Live Editor
+    function validateSingleDraft(q) {
+      const errors = [];
+      if (!q.pertanyaan && !q.gambar_soal) errors.push("Teks soal kosong");
+      if (!q.opsi_a || !q.opsi_b || !q.opsi_c || !q.opsi_d) errors.push("Opsi A–D belum lengkap");
+      if (!["A", "B", "C", "D"].includes(String(q.kunci || "").toUpperCase())) errors.push("Kunci belum dipilih");
+      return errors;
+    }
+
+    function renderDraftCards() {
+      const section = document.getElementById("impPreviewSection");
+      const badge = document.getElementById("badgeDraftQuestions");
+      if (badge) badge.textContent = draftQuestions.length;
+
+      if (draftQuestions.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+
+      section.classList.remove("hidden");
+      document.getElementById("draftTotalCount").textContent = draftQuestions.length;
+
+      const mapel = document.getElementById("impSelMapel").value;
+      const kode = (document.getElementById("impKodePaket").value || "").trim() || "TO-1";
+      const info = (teacherData.catalog || {})[mapel];
+      const baseNo = (info && info.maxNoByPaket && info.maxNoByPaket[kode]) ? info.maxNoByPaket[kode] : 0;
+
+      let invalidCount = 0;
+      const container = document.getElementById("draftCardsContainer");
+
+      container.innerHTML = draftQuestions.map((q, idx) => {
+        const errs = validateSingleDraft(q);
+        const isInvalid = errs.length > 0;
+        if (isInvalid) invalidCount++;
+        const targetNo = baseNo + idx + 1;
+
+        const statusTag = isInvalid
+          ? `<span class="st-badge alert">${esc(errs.join(" • "))}</span>`
+          : `<span class="st-badge done">Siap Simpan</span>`;
+
+        const imgBlock = q.gambar_soal
+          ? `<div class="preview-img-strip">
+               <img src="${esc(q.gambar_soal)}" alt="Gambar Soal ${targetNo}" />
+               <div style="display:flex; flex-direction:column; gap:6px;">
+                 <span style="font-size:11.5px; color:#334155; font-weight:600;">Gambar terlampir (${formatDataUrlKb(q.gambar_soal)} • auto-upload Drive)</span>
+                 <div style="display:flex; gap:6px;">
+                   <button type="button" class="btn-mini-link" onclick="replaceDraftImage(${idx})">Ganti Gambar</button>
+                   <button type="button" class="btn-mini-link" style="color:#dc2626;" onclick="removeDraftImage(${idx})">Hapus Gambar</button>
+                 </div>
+               </div>
+             </div>`
+          : `<div style="margin-bottom:8px;">
+               <button type="button" class="btn-mini-link" onclick="replaceDraftImage(${idx})">+ Sisipkan Gambar Soal</button>
+             </div>`;
+
+        const renderOptInput = (letter, fieldName, val) => {
+          const isKey = String(q.kunci || "").toUpperCase() === letter;
+          return `
+            <div class="preview-opt-item ${isKey ? "is-key" : ""}">
+              <button type="button" class="key-pill-radio" title="Jadikan ${letter} sebagai kunci" onclick="updateDraftKey(${idx}, '${letter}')">${letter}</button>
+              <input type="text" class="preview-opt-input" value="${esc(val)}" placeholder="Isi pilihan ${letter}..." oninput="updateDraftField(${idx}, '${fieldName}', this.value)" />
+            </div>
+          `;
+        };
+
+        return `
+          <div class="preview-q-card ${isInvalid ? "invalid" : ""}">
+            <div class="preview-q-header">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="background:#1e3a8a; color:#fff; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:7px;">
+                  Akan masuk No. ${targetNo} (${esc(kode)})
+                </span>
+                ${statusTag}
+              </div>
+              <button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="deleteDraftQuestion(${idx})">
+                Hapus Soal
+              </button>
+            </div>
+
+            <textarea class="preview-q-textarea" placeholder="Teks pertanyaan..." oninput="updateDraftField(${idx}, 'pertanyaan', this.value)">${esc(q.pertanyaan)}</textarea>
+            ${imgBlock}
+
+            <div class="preview-opts-grid">
+              ${renderOptInput("A", "opsi_a", q.opsi_a)}
+              ${renderOptInput("B", "opsi_b", q.opsi_b)}
+              ${renderOptInput("C", "opsi_c", q.opsi_c)}
+              ${renderOptInput("D", "opsi_d", q.opsi_d)}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const summaryEl = document.getElementById("draftValidationSummary");
+      const reminderEl = document.getElementById("saveTargetReminder");
+      const btnSave = document.getElementById("btnSaveDraftToSheet");
+
+      if (invalidCount > 0) {
+        summaryEl.innerHTML = `<span style="color:#dc2626; font-weight:700;">Ada ${invalidCount} soal yang belum lengkap (cek bingkai merah di bawah).</span>`;
+        reminderEl.innerHTML = `<span style="color:#dc2626; font-weight:600;">Lengkapi ${invalidCount} soal yang ditandai merah sebelum menyimpan.</span>`;
+        btnSave.disabled = true;
+      } else {
+        summaryEl.innerHTML = `<span style="color:#16a34a; font-weight:600;">Semua ${draftQuestions.length} soal sudah valid dan siap disimpan.</span>`;
+        reminderEl.innerHTML = `Tujuan: Tab <strong>${esc(mapel || "-")}</strong> • Paket <strong>${esc(kode)}</strong> (No. ${baseNo + 1} s.d. ${baseNo + draftQuestions.length})`;
+        btnSave.disabled = !mapel || !kode;
+      }
+    }
+
+    function updateDraftField(idx, field, val) {
+      if (!draftQuestions[idx]) return;
+      draftQuestions[idx][field] = val;
+      // Update validation status lightly without losing input focus
+      const card = document.querySelectorAll("#draftCardsContainer .preview-q-card")[idx];
+      if (card) {
+        const errs = validateSingleDraft(draftQuestions[idx]);
+        card.classList.toggle("invalid", errs.length > 0);
+      }
+      refreshDraftSaveBarOnly();
+    }
+
+    function refreshDraftSaveBarOnly() {
+      const mapel = document.getElementById("impSelMapel").value;
+      const kode = (document.getElementById("impKodePaket").value || "").trim() || "TO-1";
+      const info = (teacherData.catalog || {})[mapel];
+      const baseNo = (info && info.maxNoByPaket && info.maxNoByPaket[kode]) ? info.maxNoByPaket[kode] : 0;
+      let invalidCount = 0;
+      draftQuestions.forEach(q => { if (validateSingleDraft(q).length > 0) invalidCount++; });
+
+      const btnSave = document.getElementById("btnSaveDraftToSheet");
+      const reminderEl = document.getElementById("saveTargetReminder");
+      if (invalidCount > 0) {
+        reminderEl.innerHTML = `<span style="color:#dc2626; font-weight:600;">Masih ada ${invalidCount} soal yang perlu dilengkapi.</span>`;
+        btnSave.disabled = true;
+      } else {
+        reminderEl.innerHTML = `Tujuan: Tab <strong>${esc(mapel || "-")}</strong> • Paket <strong>${esc(kode)}</strong> (No. ${baseNo + 1} s.d. ${baseNo + draftQuestions.length})`;
+        btnSave.disabled = !mapel || !kode;
+      }
+    }
+
+    function updateDraftKey(idx, letter) {
+      if (!draftQuestions[idx]) return;
+      draftQuestions[idx].kunci = letter;
+      renderDraftCards();
+    }
+
+    function replaceDraftImage(idx) {
+      const picker = document.createElement("input");
+      picker.type = "file";
+      picker.accept = "image/*";
+      picker.onchange = () => {
+        const file = picker.files && picker.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async e => {
+          draftQuestions[idx].gambar_soal = await compressDataUrlImage(e.target.result, 1000, 0.84);
+          renderDraftCards();
+        };
+        reader.readAsDataURL(file);
+      };
+      picker.click();
+    }
+
+    function removeDraftImage(idx) {
+      if (!draftQuestions[idx]) return;
+      draftQuestions[idx].gambar_soal = "";
+      renderDraftCards();
+    }
+
+    function deleteDraftQuestion(idx) {
+      draftQuestions.splice(idx, 1);
+      renderDraftCards();
+    }
+
+    function clearAllDraftQuestions() {
+      if (draftQuestions.length === 0) return;
+      if (!confirm("Hapus semua soal di daftar pratinjau ini?")) return;
+      draftQuestions = [];
+      renderDraftCards();
+    }
+
+    async function submitDraftQuestionsToSheet() {
+      const mapel = document.getElementById("impSelMapel").value;
+      const kodePaket = (document.getElementById("impKodePaket").value || "").trim();
+
+      if (!mapel) {
+        alert("Pilih atau buat tab Mata Pelajaran terlebih dahulu.");
+        return;
+      }
+      if (!kodePaket) {
+        alert("Isi Kode Paket terlebih dahulu (misal TO-1 atau TO-2).");
+        return;
+      }
+      if (draftQuestions.length === 0) return;
+
+      const btn = document.getElementById("btnSaveDraftToSheet");
+      btn.disabled = true;
+
+      // Kirim bertahap per 8 soal agar aman jika banyak gambar di-upload ke Drive
+      const CHUNK_SIZE = 8;
+      let totalInserted = 0;
+      let totalImages = 0;
+      let firstNo = null;
+      let lastNo = null;
+      let latestRes = null;
+
+      try {
+        for (let i = 0; i < draftQuestions.length; i += CHUNK_SIZE) {
+          const chunk = draftQuestions.slice(i, i + CHUNK_SIZE);
+          btn.textContent = `Menyimpan soal ${i + 1}–${Math.min(draftQuestions.length, i + CHUNK_SIZE)} dari ${draftQuestions.length}...`;
+
+          const res = await apiPost({
+            action: "teacher_import_questions",
+            password: teacherData.password,
+            mapel: mapel,
+            kode_paket: kodePaket,
+            questions: chunk
+          });
+
+          if (!res.ok) {
+            throw new Error(res.error || "Gagal menyimpan sebagian soal.");
+          }
+
+          latestRes = res;
+          if (res.importSummary) {
+            totalInserted += res.importSummary.inserted_count || chunk.length;
+            totalImages += res.importSummary.uploaded_images || 0;
+            if (firstNo === null) firstNo = res.importSummary.start_no;
+            lastNo = res.importSummary.end_no;
+          }
+        }
+
+        if (latestRes) {
+          teacherData = Object.assign({ password: teacherData.password }, latestRes);
+        }
+
+        draftQuestions = [];
+        document.getElementById("impRawText").value = "";
+        document.getElementById("docxStatusText").textContent = "Mendukung ekstraksi teks soal, pilihan ganda A–D, kunci jawaban, dan gambar otomatis.";
+        renderTeacherUI();
+        populateImportMapelSelect(mapel);
+        renderDraftCards();
+
+        const imgNote = totalImages > 0 ? ` (${totalImages} gambar otomatis di-upload ke Google Drive)` : "";
+        showTToast(
+          `Berhasil menyimpan ${totalInserted} soal ke tab "${mapel}" paket "${kodePaket}" (No. ${firstNo} s.d. ${lastNo})${imgNote}.`
+        );
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        alert("Terjadi gangguan saat menyimpan: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan ke Bank Soal";
+      }
+    }
+
+    function estimateDataUrlBytes(dataUrl) {
+      if (!dataUrl || typeof dataUrl !== "string") return 0;
+      const commaIdx = dataUrl.indexOf(",");
+      if (commaIdx === -1) return 0;
+      const b64Len = dataUrl.length - commaIdx - 1;
+      return Math.round(b64Len * 0.75);
+    }
+
+    function formatDataUrlKb(dataUrl) {
+      const bytes = estimateDataUrlBytes(dataUrl);
+      if (bytes <= 0) return "Link Eksternal";
+      const kb = Math.max(1, Math.round(bytes / 1024));
+      return kb + " KB";
+    }
+
+    /**
+     * Kompresi adaptif agar ukuran setiap gambar berada di kisaran 200-300 KB (maks 280 KB)
+     * sehingga hemat kuota Google Drive namun teks/diagram soal tetap tajam terbaca.
+     */
+    function compressDataUrlImage(dataUrl, maxWidth, initialQuality) {
+      const TARGET_MAX_BYTES = 280 * 1024; // 280 KB (aman di bawah 300 KB)
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          let currMaxW = maxWidth || 1280;
+          let q = initialQuality || 0.85;
+          let bestOutput = dataUrl;
+
+          for (let attempt = 0; attempt < 8; attempt++) {
+            let w = img.width;
+            let h = img.height;
+            if (w > currMaxW) {
+              h = Math.round((h * currMaxW) / w);
+              w = currMaxW;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            bestOutput = canvas.toDataURL("image/jpeg", q);
+            const sizeBytes = estimateDataUrlBytes(bestOutput);
+
+            if (sizeBytes <= TARGET_MAX_BYTES) {
+              break;
+            }
+
+            if (q > 0.52) {
+              q = Math.max(0.48, +(q - 0.1).toFixed(2));
+            } else {
+              currMaxW = Math.max(640, Math.round(currMaxW * 0.82));
+            }
+          }
+
+          resolve(bestOutput);
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
     }
 
     /* ========================================================================
