@@ -174,6 +174,32 @@
       place-items: center;
     }
 
+    .web-back-btn {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+      z-index: 5;
+    }
+
+    .web-back-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
     .teacher-nav-btn {
       position: absolute;
       right: 20px;
@@ -194,6 +220,34 @@
 
     .teacher-nav-btn:hover {
       background: rgba(255, 255, 255, 0.28);
+    }
+
+    @media (max-width: 640px) {
+      .anbk-header-landing {
+        justify-content: space-between;
+        padding: 10px 12px;
+        height: auto;
+        min-height: 68px;
+        gap: 8px;
+      }
+      .anbk-header-landing .web-back-btn,
+      .anbk-header-landing .teacher-nav-btn {
+        position: static;
+        transform: none;
+        padding: 5px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .anbk-header-landing .header-title {
+        font-size: 13.5px;
+      }
+      .anbk-header-landing .header-sub {
+        font-size: 10px;
+      }
+      .anbk-header-landing .emblem-circle {
+        width: 36px;
+        height: 36px;
+      }
     }
 
     /* ========================================================================
@@ -218,6 +272,22 @@
       text-align: center;
     }
 
+    @keyframes gradCapBounce {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 8px 18px rgba(54, 109, 166, 0.32);
+      }
+      50% {
+        transform: translateY(-8px) scale(1.035);
+        box-shadow: 0 18px 28px rgba(54, 109, 166, 0.22);
+      }
+    }
+
+    @keyframes gradCapTilt {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(3deg); }
+    }
+
     .landing-grad-circle {
       width: 68px;
       height: 68px;
@@ -228,6 +298,12 @@
       place-items: center;
       margin: 0 auto 16px;
       box-shadow: 0 8px 18px rgba(54, 109, 166, 0.32);
+      animation: gradCapBounce 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
+    }
+
+    .landing-grad-circle svg {
+      animation: gradCapTilt 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .landing-card h1 {
@@ -534,7 +610,7 @@
     }
 
     /* ========================================================================
-       STEP 4: KONFIRMASI TES
+       STEP 4: KONFIRMASI TES (DENGAN ANIMASI STANDBY / IDLE)
        ======================================================================== */
     .confirm-test-card {
       background: #ffffff;
@@ -543,6 +619,78 @@
       max-width: 420px;
       padding: 28px 28px 26px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes idleShimmerBar {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
+
+    .idle-top-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #e0ecff;
+      overflow: hidden;
+    }
+
+    .idle-top-bar {
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #0d6efd, #38bdf8, transparent);
+      animation: idleShimmerBar 2.2s ease-in-out infinite;
+    }
+
+    @keyframes standbyBeacon {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .standby-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f0f7ff;
+      border: 1px solid #cfe2ff;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 16px;
+      font-size: 11.5px;
+      color: #1e40af;
+    }
+
+    .standby-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+    }
+
+    .standby-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+      animation: standbyBeacon 1.8s infinite;
+    }
+
+    .standby-clock {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #0d6efd;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
     }
 
     .confirm-test-card h2 {
@@ -1380,6 +1528,10 @@
 
   <!-- HEADER UTAMA -->
   <header id="appHeader" class="anbk-header anbk-header-landing">
+    <a id="btnBackToWeb" href="https://sdnpluit03.com/" class="web-back-btn">
+      &larr; Web Utama
+    </a>
+
     <div class="header-brand">
       <div class="emblem-circle">
         <img id="schoolLogoImg" src="logo.png" alt="Logo SDN Pluit 03" onerror="handleLogoFallback(this)" />
@@ -1556,10 +1708,20 @@
   </section>
 
   <!-- ======================================================================
-       STEP 4: KONFIRMASI TES
+       STEP 4: KONFIRMASI TES (IDLE / STANDBY SEBELUM ABA-ABA GURU)
        ====================================================================== -->
   <section id="step4ConfirmTest" class="center-stage hidden anim-in">
     <div class="confirm-test-card">
+      <div class="idle-top-track"><div class="idle-top-bar"></div></div>
+
+      <div class="standby-banner">
+        <div class="standby-left">
+          <span class="standby-dot"></span>
+          <span>Siap • Tunggu aba-aba guru</span>
+        </div>
+        <div id="s4LiveClock" class="standby-clock">00:00:00</div>
+      </div>
+
       <h2>Konfirmasi Tes</h2>
 
       <div class="info-row-line">
@@ -1934,6 +2096,7 @@
 
     let examState = null;
     let timerInterval = null;
+    let standbyClockInterval = null;
     let retrySubmitInterval = null;
     let lastViolationAt = 0;
     let isSubmitting = false;
@@ -1989,6 +2152,7 @@
       const header = document.getElementById("appHeader");
       const userBadge = document.getElementById("headerUserBadge");
       const btnGuru = document.getElementById("btnModeGuru");
+      const btnWeb = document.getElementById("btnBackToWeb");
 
       document.body.classList.remove("page-landing", "exam-active");
 
@@ -1997,18 +2161,22 @@
         header.classList.add("anbk-header-landing");
         userBadge.classList.add("hidden");
         btnGuru.classList.remove("hidden");
+        if (btnWeb) btnWeb.classList.remove("hidden");
       } else if (mode === "teacher") {
         header.classList.remove("anbk-header-landing");
         userBadge.classList.add("hidden");
         btnGuru.classList.add("hidden");
+        if (btnWeb) btnWeb.classList.add("hidden");
       } else if (mode === "login") {
         header.classList.remove("anbk-header-landing");
         userBadge.classList.add("hidden");
         btnGuru.classList.add("hidden");
+        if (btnWeb) btnWeb.classList.add("hidden");
       } else {
         header.classList.remove("anbk-header-landing");
         userBadge.classList.remove("hidden");
         btnGuru.classList.add("hidden");
+        if (btnWeb) btnWeb.classList.add("hidden");
         if (mode === "exam") document.body.classList.add("exam-active");
       }
     }
@@ -2261,6 +2429,7 @@
         document.getElementById("s4WaktuTes").textContent = formatNowIndonesian();
         document.getElementById("s4AlokasiWaktu").textContent = `${res.session.durasi_menit} Menit`;
 
+        startStep4StandbyClock();
         showOnlyScreen("step4ConfirmTest", "confirm");
       } catch (err) {
         errBox.textContent = "Gangguan koneksi saat memverifikasi token: " + err.message;
@@ -2271,11 +2440,30 @@
       }
     }
 
+    function startStep4StandbyClock() {
+      if (standbyClockInterval) clearInterval(standbyClockInterval);
+      const el = document.getElementById("s4LiveClock");
+      const update = () => {
+        if (!el) return;
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        el.textContent = `${hh}:${mm}:${ss} WIB`;
+      };
+      update();
+      standbyClockInterval = setInterval(update, 1000);
+    }
+
     /* ========================================================================
        STEP 4 -> STEP 5: MULAI UJIAN (AUTO FULLSCREEN + TIMER + ANTI-TAB)
        ======================================================================== */
     function launchExamFromStep4() {
       if (!examState) return;
+      if (standbyClockInterval) {
+        clearInterval(standbyClockInterval);
+        standbyClockInterval = null;
+      }
       requestAppFullscreen();
       examState.endTime = Date.now() + examState.durationMs;
       saveExamState();
