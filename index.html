@@ -6,29 +6,22 @@
   <title>Simulasi TKA — SDN Pluit 03</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-muted: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --primary: #0f4c81;
-      --primary-hover: #0a3860;
-      --primary-soft: #eff6ff;
-      --accent: #0d9488;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --radius: 14px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
-      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      --anbk-blue: #366da6;
+      --anbk-blue-dark: #285687;
+      --anbk-blue-btn: #3b76b2;
+      --anbk-action-blue: #0d6efd;
+      --anbk-action-blue-hover: #0b5ed7;
+      --anbk-bg-light: #eff3f8;
+      --anbk-red: #e56b6f;
+      --anbk-red-solid: #dc3545;
+      --anbk-yellow: #f5b400;
+      --anbk-green: #198754;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --border-light: #e5e7eb;
     }
 
     * {
@@ -38,252 +31,1276 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--anbk-bg-light);
+      color: var(--text-dark);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body.page-landing {
+      background-color: #3a71a8;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
     }
 
     body.exam-active {
       user-select: none;
       -webkit-user-select: none;
-      background: #f1f5f9;
-    }
-
-    /* Subtle animations */
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.55; }
-    }
-
-    .animate-in {
-      animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      background: #e9eef5;
     }
 
     .hidden { display: none !important; }
 
-    /* Top Bar */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      padding: 12px 20px;
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .topbar-inner {
-      max-width: 1040px;
+    .anim-in {
+      animation: fadeInScale 0.24s ease forwards;
+    }
+
+    /* ========================================================================
+       HEADER KHAS PUSMENDIK / ANBK
+       ======================================================================== */
+    .anbk-header {
+      background: linear-gradient(135deg, #2d629b 0%, #3a73ad 45%, #2b5a8e 100%);
+      color: #fff;
+      height: 68px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 35, 65, 0.16);
+      flex-shrink: 0;
+    }
+
+    /* Aksen poligon geometris di kiri header seperti screenshot 2-8 */
+    .anbk-header::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: -20px;
+      width: 240px;
+      height: 130px;
+      background: linear-gradient(125deg, rgba(64, 132, 204, 0.45) 0%, rgba(28, 72, 122, 0.15) 100%);
+      clip-path: polygon(0 0, 100% 0, 58% 100%, 0% 100%);
+      pointer-events: none;
+    }
+
+    .anbk-header-landing {
+      background: rgba(34, 76, 122, 0.45);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      justify-content: center;
+      height: 74px;
+    }
+
+    .anbk-header-landing::before { display: none; }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .emblem-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .header-sub {
+      font-size: 11.5px;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    .header-right-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .user-label-text {
+      text-align: right;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .user-label-sub {
+      font-size: 10.5px;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    .grad-cap-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.22);
+      display: grid;
+      place-items: center;
+    }
+
+    .teacher-nav-btn {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      z-index: 5;
+    }
+
+    .teacher-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ========================================================================
+       STEP 1: HALAMAN AWAL SIMULASI TKA (Persis 1.png)
+       ======================================================================== */
+    .landing-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .landing-card {
+      background: #ffffff;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 470px;
+      padding: 34px 32px 32px;
+      box-shadow: 0 18px 40px rgba(15, 38, 68, 0.24);
+      text-align: center;
+    }
+
+    .landing-grad-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #437db8, #33679c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 18px rgba(54, 109, 166, 0.32);
+    }
+
+    .landing-card h1 {
+      font-size: 21px;
+      font-weight: 700;
+      color: #2b2f36;
+      margin-bottom: 6px;
+    }
+
+    .landing-card p.desc {
+      font-size: 13px;
+      color: #7c8594;
+      margin-bottom: 22px;
+    }
+
+    .field-block {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .field-label-icon {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2c3545;
+      margin-bottom: 7px;
+    }
+
+    .field-label-icon svg {
+      color: #366da6;
+      flex-shrink: 0;
+    }
+
+    .anbk-select-box {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #1f2937;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      outline: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .anbk-select-box:focus {
+      border-color: #366da6;
+      box-shadow: 0 0 0 3px rgba(54, 109, 166, 0.14);
+    }
+
+    .btn-mulai-simulasi {
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(180deg, #437db8 0%, #376da3 100%);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(54, 109, 166, 0.32);
+      transition: 0.2s;
+    }
+
+    .btn-mulai-simulasi:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-mulai-simulasi:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .footer-pill {
+      background: #ffffff;
+      color: #4b5563;
+      font-size: 11.5px;
+      padding: 9px 24px;
+      border-radius: 999px;
+      margin-top: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ========================================================================
+       STEP 2: LOGIN PESERTA (Persis 2.png — Pilihan Kelas & Nama Siswa)
+       ======================================================================== */
+    .center-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .login-box-anbk {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 410px;
+      padding: 32px 30px 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    .login-box-anbk h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 4px;
+    }
+
+    .login-box-anbk p {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .underline-field {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .underline-field svg {
+      color: #1f2937;
+      flex-shrink: 0;
+    }
+
+    .underline-input, .underline-select {
+      flex: 1;
+      border: none;
+      border-bottom: 1.5px solid #d1d5db;
+      padding: 8px 4px;
+      font-family: inherit;
+      font-size: 13px;
+      color: #1f2937;
+      background: transparent;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .underline-input:focus, .underline-select:focus {
+      border-bottom-color: var(--anbk-action-blue);
+    }
+
+    .btn-pill-blue {
+      width: 100%;
+      background: var(--anbk-action-blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 6px;
+    }
+
+    .btn-pill-blue:hover:not(:disabled) {
+      background: var(--anbk-action-blue-hover);
+    }
+
+    .btn-pill-blue:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .link-back-subtle {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #6b7280;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .link-back-subtle:hover { color: var(--anbk-blue); text-decoration: underline; }
+
+    /* ========================================================================
+       STEP 3: KONFIRMASI DATA PESERTA + TOKEN POJOK KIRI ATAS (Persis 3.png)
+       ======================================================================== */
+    .step3-wrapper {
+      width: 100%;
+      max-width: 1240px;
       margin: 0 auto;
+      padding: 18px 20px 32px;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .step3-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .token-banner-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .token-banner-text {
+      font-size: 13.5px;
+      color: #374151;
+    }
+
+    .token-banner-code {
+      font-weight: 800;
+      font-size: 15px;
+      color: #111827;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-token-refresh {
+      background: var(--anbk-action-blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-token-refresh:hover { background: var(--anbk-action-blue-hover); }
+
+    .confirm-participant-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 26px 26px 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .confirm-participant-card h2 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #1f2937;
+      margin-bottom: 18px;
+    }
+
+    .info-row-line {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px 0 9px;
+      margin-bottom: 10px;
+    }
+
+    .info-row-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 2px;
+    }
+
+    .info-row-label.blue {
+      color: var(--anbk-action-blue);
+    }
+
+    .info-row-val {
+      font-size: 13px;
+      color: #1f2937;
+      font-weight: 500;
+    }
+
+    .token-entry-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111827;
+      padding: 4px 0 2px;
+      background: transparent;
+    }
+
+    /* ========================================================================
+       STEP 4: KONFIRMASI TES (Persis 4.png)
+       ======================================================================== */
+    .confirm-test-card {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 28px 26px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    .confirm-test-card h2 {
+      font-size: 19px;
+      font-weight: 500;
+      color: #1f2937;
+      margin-bottom: 18px;
+    }
+
+    /* ========================================================================
+       STEP 5: HALAMAN SOAL UJIAN ANBK (Persis 5.png & 6.png)
+       ======================================================================== */
+    .exam-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 16px 20px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .exam-sheet-container {
+      background: #ffffff;
+      border-radius: 14px 14px 10px 10px;
+      margin-top: -12px;
+      position: relative;
+      z-index: 3;
+      padding: 18px 24px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exam-top-controls {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .soal-nomor-heading {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 4px;
+    }
+
+    .font-size-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    .font-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      color: #4b5563;
+      cursor: pointer;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+
+    .font-btn.active {
+      color: var(--anbk-action-blue);
+      text-decoration: underline;
+    }
+
+    .exam-right-pills {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn-info {
+      background: var(--anbk-action-blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    .pill-timer {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #374151;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pill-timer.warning {
+      border-color: #f59e0b;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-timer.danger {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .pill-btn-daftar {
+      background: var(--anbk-action-blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .mapel-subtitle-right {
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    /* Kotak Soal Utama */
+    .question-box-frame {
+      border: 1px solid #d1d5db;
+      border-top: 4px solid #e5e7eb;
+      background: #ffffff;
+      flex: 1;
+      min-height: 410px;
+      padding: 24px 28px;
+      position: relative;
+    }
+
+    .question-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .question-split-grid.single-col {
+      grid-template-columns: 1fr;
+      max-width: 860px;
+    }
+
+    @media (max-width: 820px) {
+      .question-split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stimulus-pane {
+      padding-right: 16px;
+    }
+
+    .stimulus-pane img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .answer-pane.with-divider {
+      border-left: 3px dotted #d1d5db;
+      padding-left: 28px;
+      min-height: 340px;
+    }
+
+    @media (max-width: 820px) {
+      .answer-pane.with-divider {
+        border-left: none;
+        border-top: 2px dotted #d1d5db;
+        padding-left: 0;
+        padding-top: 18px;
+        min-height: auto;
+      }
+    }
+
+    .q-body-text {
+      font-size: var(--q-font-size, 15px);
+      line-height: 1.75;
+      color: #111827;
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+
+    /* Radio Button Pilihan Ganda ala Pusmendik */
+    .anbk-options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .anbk-option-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: 0.15s;
+    }
+
+    .anbk-option-row:hover {
+      background: #f8fafc;
+    }
+
+    .anbk-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.8px solid #9ca3af;
+      margin-top: 3px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #fff;
+      transition: 0.15s;
+    }
+
+    .anbk-option-row.selected .anbk-radio {
+      border-color: var(--anbk-action-blue);
+      border-width: 5px;
+    }
+
+    .anbk-opt-label {
+      font-size: var(--q-font-size, 15px);
+      color: #1f2937;
+      line-height: 1.55;
+    }
+
+    .anbk-opt-img {
+      max-width: 220px;
+      max-height: 140px;
+      border-radius: 6px;
+      border: 1px solid #e5e7eb;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Bar Navigasi Bawah (Persis 5.png) */
+    .exam-bottom-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      padding-top: 16px;
+      flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--primary);
+    .btn-nav-prev {
+      background: var(--anbk-red);
       color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      display: grid;
-      place-items: center;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .net-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
+      border: none;
       border-radius: 999px;
-      background: var(--success-soft);
-      color: var(--success);
-      transition: var(--transition);
-    }
-
-    .net-pill.offline {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .net-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    /* Container & Cards */
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
-
-    .container-narrow {
-      max-width: 480px;
-      margin: 12px auto 0;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      padding: 22px;
-      transition: var(--transition);
-    }
-
-    .card + .card {
-      margin-top: 16px;
-    }
-
-    /* Buttons */
-    .btn {
+      padding: 9px 22px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid transparent;
       cursor: pointer;
-      transition: var(--transition);
-      text-decoration: none;
+      min-width: 175px;
+      justify-content: center;
+      transition: 0.2s;
     }
 
-    .btn:disabled {
-      opacity: 0.55;
+    .btn-nav-prev:disabled {
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--primary);
+    .btn-nav-ragu {
+      background: var(--anbk-yellow);
       color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-success:hover:not(:disabled) {
-      filter: brightness(0.93);
-    }
-
-    .btn-warning {
-      background: var(--warning-soft);
-      color: #92400e;
-      border-color: #fde68a;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-muted);
-      border-color: var(--border);
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--surface-muted);
-      color: var(--text);
-    }
-
-    .btn-sm {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 26px;
+      font-family: inherit;
       font-size: 12.5px;
-      padding: 7px 12px;
-      border-radius: 8px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 175px;
+      justify-content: center;
+      transition: 0.2s;
     }
 
-    .btn-block {
+    .ragu-checkbox-box {
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 2px;
+      display: grid;
+      place-items: center;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .btn-nav-next {
+      background: var(--anbk-action-blue);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 175px;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .btn-nav-finish {
+      background: var(--anbk-red-solid);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 175px;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    /* ========================================================================
+       MODAL DAFTAR SOAL (Persis 6.png)
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .daftar-soal-modal {
+      background: #ffffff;
+      border-radius: 12px;
       width: 100%;
+      max-width: 470px;
+      padding: 20px 22px 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+      animation: fadeInScale 0.2s ease;
     }
 
-    /* Forms */
-    .form-group {
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header-row h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .modal-close-x {
+      background: none;
+      border: none;
+      font-size: 18px;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .anbk-num-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .anbk-num-tile {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid #374151;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #1f2937;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      position: relative;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .anbk-num-tile.answered {
+      background: #1f2937;
+      color: #ffffff;
+      border-color: #1f2937;
+    }
+
+    .anbk-num-tile.doubt {
+      background: var(--anbk-yellow);
+      color: #1f2937;
+      border-color: #d97706;
+    }
+
+    .anbk-num-tile.current {
+      background: var(--anbk-action-blue);
+      color: #ffffff;
+      border-color: var(--anbk-action-blue);
+    }
+
+    .tile-ans-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #374151;
+      font-size: 9px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ========================================================================
+       STEP 6: KONFIRMASI SELESAI TES (Persis 7.png)
+       ======================================================================== */
+    .finish-confirm-card {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      padding: 30px 28px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+    }
+
+    .finish-confirm-card h2 {
+      font-size: 20px;
+      font-weight: 500;
+      color: #1f2937;
       margin-bottom: 14px;
     }
 
-    .form-label {
-      display: block;
+    .finish-confirm-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #374151;
+      margin-bottom: 22px;
+    }
+
+    .inline-tag-red {
+      background: var(--anbk-red-solid);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .inline-tag-green {
+      background: var(--anbk-green);
+      color: #fff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .finish-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-selesai-red {
+      background: var(--anbk-red);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-selesai-red:hover { background: var(--anbk-red-solid); }
+
+    .btn-kembali-green {
+      background: var(--anbk-green);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ========================================================================
+       STEP 7: REVIU HASIL SIMULASI (Persis 8.png & 9.png)
+       ======================================================================== */
+    .review-page-bg {
+      background-color: #3a71a8;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+      flex: 1;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .review-card-main {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 1220px;
+      padding: 32px 28px 26px;
+      box-shadow: 0 18px 40px rgba(15, 38, 68, 0.22);
+    }
+
+    .review-top-center {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .review-icon-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #17829b;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+    }
+
+    .review-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    .review-mapel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #eef4fb;
+      border: 1px solid #cfe0f5;
+      color: #2c5f96;
       font-size: 13px;
       font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
-    .form-control {
-      width: 100%;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .score-summary-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .score-chip {
+      padding: 8px 18px;
       border-radius: 10px;
-      padding: 10px 12px;
-      transition: var(--transition);
-      outline: none;
-    }
-
-    .form-control:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
-    }
-
-    .pin-input {
-      letter-spacing: 0.28em;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 18px;
+    }
+
+    .score-chip.nilai { background: #dbeafe; color: #1e40af; }
+    .score-chip.benar { background: #dcfce7; color: #166534; }
+    .score-chip.salah { background: #fee2e2; color: #991b1b; }
+
+    .review-table-head {
+      background: #376da3;
+      color: #fff;
+      border-radius: 10px 10px 0 0;
+      display: grid;
+      grid-template-columns: 64px 1fr 1.6fr;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      align-items: center;
+    }
+
+    .review-table-row {
+      display: grid;
+      grid-template-columns: 64px 1fr 1.6fr;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e5e7eb;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 720px) {
+      .review-table-head, .review-table-row {
+        grid-template-columns: 44px 1fr;
+      }
+      .review-table-head div:nth-child(3) { display: none; }
+    }
+
+    .rev-no {
+      font-weight: 700;
+      color: #366da6;
       text-align: center;
+    }
+
+    .rev-ans-box {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border-left: 3px solid #38bdf8;
+      background: #f0f9ff;
+      color: #1f2937;
+    }
+
+    .rev-ans-box.wrong {
+      border-left-color: #f87171;
+      background: #fef2f2;
+    }
+
+    .rev-key-box {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border-left: 3px solid #22c55e;
+      background: #f0fdf4;
+      color: #1f2937;
+    }
+
+    .review-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .total-soal-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f1f6fc;
+      border: 1px solid #dbe7f5;
+      border-radius: 12px;
+      padding: 12px 20px;
+      min-width: 260px;
+    }
+
+    .total-soal-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #3b76b2;
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+
+    .btn-keluar-red {
+      background: #c82333;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ========================================================================
+       DASHBOARD GURU / PENGAWAS (Minimalis & Expandable)
+       ======================================================================== */
+    .teacher-container {
+      max-width: 1060px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .t-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    details.t-accordion {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.t-accordion > summary {
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #1f2937;
+    }
+
+    details.t-accordion > summary::-webkit-details-marker { display: none; }
+    details.t-accordion > summary::after { content: "▾"; color: #6b7280; }
+    details.t-accordion[open] > summary::after { transform: rotate(180deg); }
+
+    .t-accordion-body {
+      padding: 16px 20px 20px;
+      border-top: 1px solid #e5e7eb;
     }
 
     .grid-2 {
@@ -292,318 +1309,45 @@
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    /* Alert banners */
-    .alert {
-      padding: 12px 14px;
+    .t-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e5e7eb;
       border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      border: 1px solid transparent;
     }
 
-    .alert-info {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #bfdbfe;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
     }
 
-    .alert-danger {
-      background: var(--danger-soft);
-      color: #991b1b;
-      border-color: #fecaca;
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      white-space: nowrap;
     }
 
-    .alert-warning {
-      background: var(--warning-soft);
-      color: #92400e;
-      border-color: #fde68a;
-    }
+    th { background: #f8fafc; font-weight: 700; color: #4b5563; }
 
-    .alert-success {
-      background: var(--success-soft);
-      color: #166534;
-      border-color: #bbf7d0;
-    }
-
-    /* Expandable Accordion Sections (Minimalist Teacher UI) */
-    details.accordion {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      transition: var(--transition);
-    }
-
-    details.accordion + details.accordion {
-      margin-top: 14px;
-    }
-
-    details.accordion > summary {
-      list-style: none;
-      padding: 16px 20px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-      background: var(--surface);
-    }
-
-    details.accordion > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.accordion > summary::after {
-      content: "▾";
-      font-size: 14px;
-      color: var(--text-muted);
-      transition: transform 0.2s ease;
-    }
-
-    details.accordion[open] > summary::after {
-      transform: rotate(180deg);
-    }
-
-    .accordion-body {
-      padding: 0 20px 20px;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      animation: fadeSlideIn 0.2s ease;
-    }
-
-    /* Exam Workspace */
-    .exam-header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .exam-meta {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .exam-meta-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .exam-meta-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .timer-box {
-      font-variant-numeric: tabular-nums;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 6px 14px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid #bfdbfe;
-    }
-
-    .timer-box.low {
-      background: var(--warning-soft);
-      color: #b45309;
-      border-color: #fde68a;
-    }
-
-    .timer-box.critical {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: #fecaca;
-      animation: pulseSoft 1s infinite;
-    }
-
-    .exam-layout {
-      max-width: 1080px;
-      margin: 18px auto;
-      padding: 0 16px 40px;
-      display: grid;
-      grid-template-columns: 1fr 270px;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .exam-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .question-badge-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .q-number-pill {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 5px 12px;
-      border-radius: 8px;
-    }
-
-    .question-text {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--text);
-      white-space: pre-line;
-      margin-bottom: 16px;
-    }
-
-    .question-img {
-      max-width: 100%;
-      max-height: 320px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      display: block;
-      cursor: zoom-in;
-      background: #fff;
-    }
-
-    /* Options */
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .option-card:hover {
-      border-color: #94a3b8;
-      background: #f8fafc;
-    }
-
-    .option-card.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .option-key {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-muted);
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: var(--transition);
-    }
-
-    .option-card.selected .option-key {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .option-content {
-      flex: 1;
-      font-size: 15px;
-      padding-top: 3px;
-    }
-
-    .option-img {
-      max-width: 220px;
-      max-height: 150px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      margin-top: 8px;
-      display: block;
-    }
-
-    .exam-footer-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    /* Number Grid */
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .nav-num-btn {
-      aspect-ratio: 1;
+    .alert-box {
+      padding: 10px 14px;
       border-radius: 9px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: var(--transition);
-      color: var(--text);
+      font-size: 12.5px;
+      margin-bottom: 14px;
     }
 
-    .nav-num-btn.answered {
-      background: var(--success-soft);
-      border-color: #86efac;
-      color: #166534;
-    }
+    .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
 
-    .nav-num-btn.doubt {
-      background: var(--warning-soft);
-      border-color: #fcd34d;
-      color: #92400e;
-    }
-
-    .nav-num-btn.current {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 2.5px rgba(15, 76, 129, 0.22);
-    }
-
-    /* Overlay Modals */
-    .overlay-backdrop {
+    /* Overlay pelanggaran fullscreen */
+    .violation-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.86);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(5px);
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -611,329 +1355,451 @@
       padding: 20px;
     }
 
-    .overlay-card {
-      background: var(--surface);
+    .violation-card {
+      background: #fff;
       border-radius: 16px;
-      max-width: 440px;
+      max-width: 420px;
       width: 100%;
       padding: 26px;
       text-align: center;
-      box-shadow: var(--shadow-md);
-      animation: fadeSlideIn 0.22s ease;
     }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      background: var(--surface-muted);
-      font-weight: 700;
-      color: var(--text-muted);
-      font-size: 12px;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .badge-active { background: var(--success-soft); color: var(--success); }
-    .badge-closed { background: var(--surface-muted); color: var(--text-muted); }
-    .badge-pin { background: var(--primary-soft); color: var(--primary); font-family: monospace; font-size: 13px; }
   </style>
 </head>
-<body>
+<body class="page-landing">
 
-  <!-- TOPBAR (Disembunyikan saat mode ujian aktif) -->
-  <header id="mainTopbar" class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">03</div>
-        <div>
-          <div class="brand-title">Simulasi TKA — SDN Pluit 03</div>
-          <div class="brand-sub">tryout.sdnpluit03.com</div>
-        </div>
+  <!-- HEADER UTAMA -->
+  <header id="appHeader" class="anbk-header anbk-header-landing">
+    <div class="header-brand">
+      <div class="emblem-circle" aria-hidden="true">
+        <!-- Ikon Pendidikan / Sekolah -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z" fill="#2d629b"/>
+          <path d="M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" fill="#3b76b2"/>
+        </svg>
       </div>
-      <div class="topbar-actions">
-        <span id="netStatusPublic" class="net-pill">
-          <span class="net-dot"></span>
-          <span id="netTextPublic">Online</span>
-        </span>
-        <button id="btnToggleMode" class="btn btn-ghost btn-sm" onclick="toggleTeacherView()">
-          Mode Guru
-        </button>
+      <div>
+        <div class="header-title">SDN PLUIT 03</div>
+        <div class="header-sub">APLIKASI CBT — Simulasi TKA</div>
       </div>
     </div>
+
+    <!-- Identitas Siswa Kanan Atas (Tampil di Step 3 s.d. 7 persis ANBK) -->
+    <div id="headerUserBadge" class="header-right-user hidden">
+      <div class="user-label-text">
+        <div id="headerUserText">6A - PESERTA TKA</div>
+        <div id="headerUserSub" class="user-label-sub"></div>
+      </div>
+      <div class="grad-cap-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 10.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+        </svg>
+      </div>
+    </div>
+
+    <button id="btnModeGuru" class="teacher-nav-btn" onclick="openTeacherPortal()">
+      Mode Guru
+    </button>
   </header>
 
-  <!-- VIEW 1: LOGIN SISWA -->
-  <main id="viewStudentLogin" class="container">
-    <div class="container-narrow animate-in">
-      <div class="card">
-        <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;">Masuk Ruang Ujian</h2>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">
-          Pilih kelas, nama kamu, lalu masukkan PIN dari guru pengawas.
-        </p>
-
-        <div id="configWarning" class="alert alert-warning hidden">
-          URL Google Apps Script belum diisi pada <code>index.html</code>. Silakan tempel URL deployment <code>/exec</code> terlebih dahulu.
-        </div>
-
-        <div id="loginError" class="alert alert-danger hidden"></div>
-
-        <div class="form-group">
-          <label class="form-label" for="selKelas">Kelas</label>
-          <select id="selKelas" class="form-control" onchange="onSelectKelas()">
-            <option value="">Memuat data kelas...</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="selSiswa">Nama Siswa</label>
-          <select id="selSiswa" class="form-control" disabled>
-            <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="selSesi">Sesi / Mata Pelajaran Aktif</label>
-          <select id="selSesi" class="form-control" disabled>
-            <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="inpPin">PIN Ujian</label>
-          <input id="inpPin" type="text" inputmode="numeric" maxlength="8" class="form-control pin-input" placeholder="••••" autocomplete="off" />
-        </div>
-
-        <button id="btnStartExam" class="btn btn-primary btn-block" onclick="startExamFlow()">
-          Mulai Ujian (Layar Penuh)
-        </button>
-
-        <div style="margin-top: 14px; font-size: 12px; color: var(--text-muted); text-align: center;">
-          Otomatis masuk mode layar penuh. Keluar layar atau pindah tab maksimal 3 kali.
-        </div>
+  <!-- ======================================================================
+       STEP 1: HALAMAN AWAL PILIH KELAS, MAPEL & PAKET SOAL (Persis 1.png)
+       ====================================================================== -->
+  <main id="step1Landing" class="landing-main anim-in">
+    <div class="landing-card">
+      <div class="landing-grad-circle">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 10.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+        </svg>
       </div>
+
+      <h1>Simulasi TKA</h1>
+      <p class="desc">Pilih kelas, mata pelajaran, dan paket soal untuk memulai simulasi</p>
+
+      <div id="step1Error" class="alert-box alert-err hidden" style="text-align:left;"></div>
+
+      <div class="field-block">
+        <label class="field-label-icon" for="s1Kelas">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 12.18L4.74 10.9 3 11.7l9 4.1 9-4.1-1.74-.8L12 14.18z"/></svg>
+          Kelas:
+        </label>
+        <select id="s1Kelas" class="anbk-select-box" onchange="onStep1KelasChange()">
+          <option value="">Memuat daftar kelas...</option>
+        </select>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label-icon" for="s1Mapel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+          Mata Pelajaran:
+        </label>
+        <select id="s1Mapel" class="anbk-select-box" onchange="onStep1MapelChange()" disabled>
+          <option value="">-- Pilih Kelas Terlebih Dahulu --</option>
+        </select>
+      </div>
+
+      <div class="field-block">
+        <label class="field-label-icon" for="s1Paket">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+          Paket Soal:
+        </label>
+        <select id="s1Paket" class="anbk-select-box" disabled>
+          <option value="">-- Pilih Mata Pelajaran --</option>
+        </select>
+      </div>
+
+      <button id="btnStep1Next" class="btn-mulai-simulasi" onclick="goStep2FromStep1()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Mulai Simulasi
+      </button>
+    </div>
+
+    <div class="footer-pill">
+      Simulasi TKA — SDN Pluit 03 (tryout.sdnpluit03.com)
     </div>
   </main>
 
-  <!-- VIEW 2: RUANG UJIAN AKTIF -->
-  <section id="viewExam" class="hidden">
-    <div class="exam-header">
-      <div class="exam-meta">
-        <div class="exam-meta-title" id="examHeaderTitle">Numerasi 6 (TO-1)</div>
-        <div class="exam-meta-sub" id="examHeaderStudent">6A • Ahmad Fauzan</div>
+  <!-- ======================================================================
+       STEP 2: LOGIN PESERTA — PILIH NAMA SISWA (Persis 2.png)
+       ====================================================================== -->
+  <section id="step2Login" class="center-stage hidden anim-in">
+    <div class="login-box-anbk">
+      <h2>Selamat Datang</h2>
+      <p id="s2Subtitle">Silakan pilih nama peserta sesuai kelas yang telah dipilih</p>
+
+      <div id="step2Error" class="alert-box alert-err hidden"></div>
+
+      <div class="underline-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+        </svg>
+        <input id="s2KelasInfo" type="text" class="underline-input" readonly style="font-weight: 600; color: #366da6;" />
       </div>
 
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <span id="netStatusExam" class="net-pill">
-          <span class="net-dot"></span>
-          <span id="netTextExam">Online</span>
-        </span>
-        <div id="examTimer" class="timer-box">60:00</div>
-      </div>
-    </div>
-
-    <!-- Banner antrean kirim jika Wi-Fi mati saat submit -->
-    <div id="submitQueueBanner" class="container hidden" style="padding-bottom: 0;">
-      <div class="alert alert-warning" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-        <div>
-          <strong>Menunggu Koneksi Internet...</strong> Jawabanmu sudah terkunci aman di perangkat ini dan otomatis dikirim ulang setiap 5 detik.
-        </div>
-        <button class="btn btn-warning btn-sm" onclick="submitExamNow(false)">Kirim Ulang Sekarang</button>
-      </div>
-    </div>
-
-    <div class="exam-layout">
-      <!-- Kolom Kiri: Kartu Soal -->
-      <div class="card animate-in" id="questionCard">
-        <div class="question-badge-row">
-          <span class="q-number-pill" id="qBadge">Soal 1 dari 10</span>
-          <span style="font-size: 12px; color: var(--text-muted);" id="violationBadge">Pelanggaran: 0 / 3</span>
-        </div>
-
-        <div id="qText" class="question-text"></div>
-        <img id="qImg" class="question-img hidden" alt="Gambar Soal" onclick="openImageZoom(this.src)" />
-
-        <div id="optionsContainer" class="options-list"></div>
-
-        <div class="exam-footer-nav">
-          <button id="btnPrev" class="btn btn-ghost" onclick="goToQuestion(examState.currentIndex - 1)">
-            ← Sebelumnya
-          </button>
-
-          <button id="btnDoubt" class="btn btn-warning" onclick="toggleDoubt()">
-            Ragu-ragu
-          </button>
-
-          <button id="btnNext" class="btn btn-primary" onclick="goToQuestion(examState.currentIndex + 1)">
-            Selanjutnya →
-          </button>
-
-          <button id="btnFinish" class="btn btn-success hidden" onclick="confirmFinishExam()">
-            Selesai & Kumpulkan
-          </button>
-        </div>
+      <div class="underline-field">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+        </svg>
+        <select id="s2NamaSiswa" class="underline-select">
+          <option value="">-- Pilih Nama Peserta --</option>
+        </select>
       </div>
 
-      <!-- Kolom Kanan: Navigasi Nomor Soal (Expandable di layar kecil) -->
-      <details class="accordion" open>
-        <summary>Daftar Nomor Soal</summary>
-        <div class="accordion-body">
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted);">
-            <span id="answeredSummary">Terjawab: 0 / 0</span>
-            <span>Hijau: Isi • Kuning: Ragu</span>
-          </div>
-          <div id="navGrid" class="nav-grid"></div>
-          <button class="btn btn-success btn-block btn-sm" style="margin-top: 16px;" onclick="confirmFinishExam()">
-            Kumpulkan Jawaban
-          </button>
-        </div>
-      </details>
-    </div>
-  </section>
+      <button class="btn-pill-blue" onclick="goStep3FromStep2()">
+        Login
+      </button>
 
-  <!-- VIEW 3: HASIL UJIAN SISWA -->
-  <section id="viewResult" class="container hidden">
-    <div class="container-narrow animate-in">
-      <div class="card" style="text-align: center;">
-        <div style="width: 52px; height: 52px; border-radius: 50%; background: var(--success-soft); color: var(--success); display: grid; place-items: center; margin: 0 auto 12px; font-size: 24px; font-weight: 800;">
-          ✓
-        </div>
-        <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">Ujian Berhasil Dikumpulkan</h2>
-        <p id="resSubtitle" style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;"></p>
-
-        <div style="background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-bottom: 16px;">
-          <div style="font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em;">Nilai Akhir</div>
-          <div id="resScore" style="font-size: 40px; font-weight: 800; color: var(--primary); line-height: 1.15;">0</div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom: 18px; text-align: center;">
-          <div style="background: var(--success-soft); padding: 10px; border-radius: 10px;">
-            <div style="font-size: 12px; color: #166534;">Jawaban Benar</div>
-            <div id="resBenar" style="font-size: 18px; font-weight: 800; color: #166534;">0</div>
-          </div>
-          <div style="background: var(--danger-soft); padding: 10px; border-radius: 10px;">
-            <div style="font-size: 12px; color: #991b1b;">Jawaban Salah</div>
-            <div id="resSalah" style="font-size: 18px; font-weight: 800; color: #991b1b;">0</div>
-          </div>
-        </div>
-
-        <button class="btn btn-primary btn-block" onclick="resetToHome()">
-          Selesai & Kembali ke Awal
+      <div style="text-align: center;">
+        <button type="button" class="link-back-subtle" onclick="backToStep1()">
+          ← Kembali pilih kelas / mata pelajaran
         </button>
       </div>
     </div>
   </section>
 
-  <!-- VIEW 4: MODE GURU / PENGAWAS -->
-  <section id="viewTeacher" class="container hidden">
-    <!-- Login Guru -->
-    <div id="teacherLoginBox" class="container-narrow animate-in">
-      <div class="card">
-        <h2 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;">Dashboard Guru & Pengawas</h2>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-          Masuk untuk membuka sesi ujian, mengatur PIN, dan memantau nilai siswa.
-        </p>
-        <div id="teacherLoginError" class="alert alert-danger hidden"></div>
-        <div class="form-group">
-          <label class="form-label" for="inpTeacherPass">Password Guru</label>
-          <input id="inpTeacherPass" type="password" class="form-control" placeholder="Masukkan password guru" onkeydown="if(event.key==='Enter') loginTeacher()" />
+  <!-- ======================================================================
+       STEP 3: KONFIRMASI DATA PESERTA + TOKEN DI KIRI ATAS (Persis 3.png)
+       ====================================================================== -->
+  <section id="step3ConfirmData" class="hidden anim-in" style="flex:1;">
+    <div class="step3-wrapper">
+      <!-- Kotak Token Pojok Kiri Atas persis screenshot 3.png -->
+      <div class="token-banner-card">
+        <div class="token-banner-text">
+          Token : <span id="s3TokenDisplay" class="token-banner-code">------</span>
         </div>
-        <button id="btnTeacherLogin" class="btn btn-primary btn-block" onclick="loginTeacher()">
-          Masuk Dashboard Guru
+        <button id="btnRefreshToken" type="button" class="btn-token-refresh" onclick="refreshTokenBanner()">
+          Refresh
+        </button>
+      </div>
+
+      <!-- Kartu Kanan: Konfirmasi Data Peserta (Tanpa TTL) -->
+      <div class="confirm-participant-card">
+        <h2>Konfirmasi data Peserta</h2>
+
+        <div id="step3Error" class="alert-box alert-err hidden"></div>
+
+        <div class="info-row-line">
+          <div class="info-row-label">Kelas / NISN</div>
+          <div id="s3KelasNisn" class="info-row-val">-</div>
+        </div>
+
+        <div class="info-row-line">
+          <div class="info-row-label">Nama Peserta</div>
+          <div id="s3NamaPeserta" class="info-row-val">-</div>
+        </div>
+
+        <div class="info-row-line">
+          <div class="info-row-label">Mata Ujian</div>
+          <div id="s3MataUjian" class="info-row-val">-</div>
+        </div>
+
+        <div class="info-row-line">
+          <div class="info-row-label blue">Token</div>
+          <input id="s3TokenInput" type="text" class="token-entry-input" placeholder="Ketikkan token di sini" autocomplete="off" onkeydown="if(event.key==='Enter') goStep4FromStep3()" />
+        </div>
+
+        <button id="btnStep3Submit" class="btn-pill-blue" style="margin-top: 14px;" onclick="goStep4FromStep3()">
+          Submit
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STEP 4: KONFIRMASI TES (Persis 4.png)
+       ====================================================================== -->
+  <section id="step4ConfirmTest" class="center-stage hidden anim-in">
+    <div class="confirm-test-card">
+      <h2>Konfirmasi Tes</h2>
+
+      <div class="info-row-line">
+        <div class="info-row-label">Nama Tes</div>
+        <div id="s4NamaTes" class="info-row-val">-</div>
+      </div>
+
+      <div class="info-row-line">
+        <div class="info-row-label">Status Tes</div>
+        <div class="info-row-val">Tes Baru</div>
+      </div>
+
+      <div class="info-row-line">
+        <div class="info-row-label">Waktu Tes</div>
+        <div id="s4WaktuTes" class="info-row-val">-</div>
+      </div>
+
+      <div class="info-row-line">
+        <div class="info-row-label">Alokasi Waktu Tes</div>
+        <div id="s4AlokasiWaktu" class="info-row-val">60 Menit</div>
+      </div>
+
+      <button class="btn-pill-blue" style="margin-top: 14px;" onclick="launchExamFromStep4()">
+        Mulai
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STEP 5: RUANG UJIAN ANBK (Persis 5.png & 6.png)
+       ====================================================================== -->
+  <section id="step5Exam" class="exam-shell hidden">
+    <!-- Banner antrean offline jika internet sekolah terputus saat submit -->
+    <div id="offlineQueueAlert" class="alert-box alert-err hidden" style="margin-top: 10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <span><strong>Koneksi Terputus!</strong> Jawaban tersimpan aman di perangkat dan otomatis dikirim ulang setiap 5 detik.</span>
+      <button class="btn-token-refresh" onclick="submitExamToServer(false)">Kirim Ulang</button>
+    </div>
+
+    <div class="exam-sheet-container anim-in">
+      <!-- Baris Kontrol Atas Soal -->
+      <div class="exam-top-controls">
+        <div>
+          <div class="soal-nomor-heading">Soal nomor <span id="exNumDisplay">1</span></div>
+          <div class="font-size-bar">
+            <span>Ukuran font soal:</span>
+            <button type="button" class="font-btn" style="font-size:11px;" onclick="setQuestionFontSize(13, this)">A</button>
+            <button type="button" class="font-btn active" style="font-size:14px;" onclick="setQuestionFontSize(15.5, this)">A</button>
+            <button type="button" class="font-btn" style="font-size:17px;" onclick="setQuestionFontSize(18.5, this)">A</button>
+          </div>
+        </div>
+
+        <div class="exam-right-pills">
+          <div class="pills-row">
+            <button type="button" class="pill-btn-info" onclick="openInfoSoalModal()">
+              INFORMASI SOAL
+            </button>
+            <div id="exTimerPill" class="pill-timer">
+              Sisa Waktu : <span id="exTimerText">01:00:00</span>
+            </div>
+            <button type="button" class="pill-btn-daftar" onclick="openDaftarSoalModal()">
+              Daftar Soal
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+            </button>
+          </div>
+          <div id="exMapelLabel" class="mapel-subtitle-right">Numerasi 6 (TO-1)</div>
+        </div>
+      </div>
+
+      <!-- Bingkai Soal Utama -->
+      <div class="question-box-frame">
+        <div id="exSplitGrid" class="question-split-grid single-col">
+          <!-- Kolom Kiri (Muncul jika ada Gambar Soal sebagai stimulus) -->
+          <div id="exStimulusPane" class="stimulus-pane hidden">
+            <img id="exStimulusImg" src="" alt="Gambar Stimulus Soal" onclick="openZoomImage(this.src)" />
+            <div style="font-size: 11px; color: #6b7280; margin-top: 6px;">Klik gambar untuk memperbesar</div>
+          </div>
+
+          <!-- Kolom Kanan (Pertanyaan & Radio Button Pilihan Ganda) -->
+          <div id="exAnswerPane" class="answer-pane">
+            <div id="exQuestionText" class="q-body-text"></div>
+            <div id="exOptionsList" class="anbk-options"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Navigasi Bawah (Persis 5.png) -->
+      <div class="exam-bottom-bar">
+        <button id="btnExPrev" type="button" class="btn-nav-prev" onclick="navigateQuestion(examState.currentIndex - 1)">
+          <span>◀</span> Soal sebelumnya
+        </button>
+
+        <button id="btnExRagu" type="button" class="btn-nav-ragu" onclick="toggleCurrentDoubt()">
+          <span id="raguCheckMark" class="ragu-checkbox-box"></span>
+          Ragu-ragu
+        </button>
+
+        <button id="btnExNext" type="button" class="btn-nav-next" onclick="navigateQuestion(examState.currentIndex + 1)">
+          Soal berikutnya <span>▶</span>
+        </button>
+
+        <button id="btnExFinish" type="button" class="btn-nav-finish hidden" onclick="goStep6ConfirmFinish()">
+          Selesai Tes <span>✓</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STEP 6: KONFIRMASI TES SELESAI (Persis 7.png)
+       ====================================================================== -->
+  <section id="step6ConfirmFinish" class="center-stage hidden anim-in">
+    <div class="finish-confirm-card">
+      <h2>Konfirmasi Tes</h2>
+      <p>
+        Terimakasih telah berpartisipasi dalam tes ini.<br />
+        Silahkan tekan tombol <span class="inline-tag-red">SELESAI TES</span> untuk mengakhiri tes. Atau tekan tombol <span class="inline-tag-green">KEMBALI</span> untuk kembali ke halaman tes.
+      </p>
+      <div id="step6UnansweredNote" style="font-size: 12px; color: #b45309; margin-bottom: 16px; font-weight: 600;"></div>
+      <div class="finish-btn-row">
+        <button id="btnConfirmSelesaiTes" type="button" class="btn-selesai-red" onclick="submitExamToServer(false)">
+          SELESAI TES
+        </button>
+        <button type="button" class="btn-kembali-green" onclick="returnFromStep6ToExam()">
+          KEMBALI
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       STEP 7: REVIU HASIL SIMULASI (Persis 8.png & 9.png)
+       ====================================================================== -->
+  <section id="step7Review" class="review-page-bg hidden">
+    <div class="review-card-main anim-in">
+      <div class="review-top-center">
+        <div class="review-icon-circle">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div class="review-title">Reviu Hasil Simulasi</div>
+        <div id="revMapelPill" class="review-mapel-pill">Numerasi 6 (TO-1)</div>
+
+        <div class="score-summary-strip">
+          <div class="score-chip nilai">Nilai Akhir: <span id="revSkor">0</span></div>
+          <div class="score-chip benar">Benar: <span id="revBenar">0</span></div>
+          <div class="score-chip salah">Salah: <span id="revSalah">0</span></div>
+        </div>
+      </div>
+
+      <!-- Tabel Reviu Jawaban Anda vs Kunci Jawaban -->
+      <div class="review-table-head">
+        <div style="text-align:center;">No.</div>
+        <div>Jawaban Anda</div>
+        <div>Kunci Jawaban</div>
+      </div>
+      <div id="revTableBody"></div>
+
+      <!-- Footer Bawah Kartu Reviu (Persis 9.png) -->
+      <div class="review-bottom-bar">
+        <div class="total-soal-box">
+          <div class="total-soal-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+          </div>
+          <div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #1f2937;">Total Soal</div>
+            <div id="revTotalSoalText" style="font-size: 12px; color: #6b7280;">0 Pertanyaan</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-keluar-red" onclick="exitReviewToHome()">
+          Keluar
         </button>
       </div>
     </div>
 
-    <!-- Panel Guru Terautentikasi -->
-    <div id="teacherPanel" class="hidden animate-in">
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+    <div class="footer-pill">
+      Simulasi TKA — SDN Pluit 03
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PORTAL GURU / PENGAWAS
+       ====================================================================== -->
+  <section id="teacherPortal" class="teacher-container hidden">
+    <div id="tLoginCard" class="login-box-anbk" style="margin: 24px auto;">
+      <h2>Panel Guru & Pengawas</h2>
+      <p>Masuk untuk mengaktifkan sesi ujian, mengatur token, dan memantau nilai siswa.</p>
+      <div id="tLoginErr" class="alert-box alert-err hidden"></div>
+      <div class="underline-field">
+        <input id="tPassInput" type="password" class="underline-input" placeholder="Password Guru" onkeydown="if(event.key==='Enter') doTeacherLogin()" />
+      </div>
+      <button id="btnTLogin" class="btn-pill-blue" onclick="doTeacherLogin()">Masuk Panel Guru</button>
+      <div style="text-align:center;">
+        <button type="button" class="link-back-subtle" onclick="closeTeacherPortal()">← Kembali ke Halaman Siswa</button>
+      </div>
+    </div>
+
+    <div id="tDashboard" class="hidden anim-in">
+      <div class="t-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <h2 style="font-size: 18px; font-weight: 800;">Panel Kontrol Simulasi TKA</h2>
-          <p style="font-size: 12.5px; color: var(--text-muted);">Kelola sesi ujian aktif dan pantau skor otomatis dari Spreadsheet.</p>
+          <h2 style="font-size:17px; font-weight:700;">Kontrol Sesi & Rekap Simulasi TKA</h2>
+          <p style="font-size:12px; color:#6b7280;">Otomatis terhubung ke Spreadsheet Simulasi_TKA_SDN_Pluit_03</p>
         </div>
-        <div style="display: flex; gap: 8px;">
-          <button id="btnRefreshTeacher" class="btn btn-ghost btn-sm" onclick="refreshTeacherData()">
-            ↻ Sinkron Soal & Nilai
-          </button>
-          <button class="btn btn-ghost btn-sm" onclick="logoutTeacher()">
-            Keluar Guru
-          </button>
+        <div style="display:flex; gap:8px;">
+          <button id="btnTSync" class="btn-token-refresh" onclick="syncTeacherPanel()">↻ Sinkron Data</button>
+          <button class="btn-token-refresh" style="background:#6b7280;" onclick="closeTeacherPortal()">Halaman Siswa</button>
         </div>
       </div>
 
-      <div id="teacherToast" class="alert alert-success hidden"></div>
+      <div id="tToast" class="alert-box alert-ok hidden"></div>
 
-      <!-- Accordion 1: Buka Sesi Ujian Baru -->
-      <details class="accordion" open>
+      <details class="t-accordion" open>
         <summary>+ Buka Sesi Ujian Baru</summary>
-        <div class="accordion-body">
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Kelas</label>
-              <select id="tKelas" class="form-control"></select>
+        <div class="t-accordion-body">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="info-row-label">Kelas</label>
+              <select id="tSelKelas" class="anbk-select-box"></select>
             </div>
-            <div class="form-group">
-              <label class="form-label">Mata Pelajaran (Tab SOAL_)</label>
-              <select id="tMapel" class="form-control" onchange="onTeacherSelectMapel()"></select>
+            <div>
+              <label class="info-row-label">Mata Pelajaran (Tab SOAL_)</label>
+              <select id="tSelMapel" class="anbk-select-box" onchange="onTeacherMapelChange()"></select>
             </div>
           </div>
-
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Kode Paket Soal</label>
-              <select id="tPaket" class="form-control"></select>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div>
+              <label class="info-row-label">Kode Paket Soal</label>
+              <select id="tSelPaket" class="anbk-select-box"></select>
             </div>
             <div class="grid-2">
-              <div class="form-group">
-                <label class="form-label">Durasi (Menit)</label>
-                <input id="tDurasi" type="number" class="form-control" value="60" min="5" max="240" />
+              <div>
+                <label class="info-row-label">Durasi (Menit)</label>
+                <input id="tInpDurasi" type="number" class="anbk-select-box" value="60" min="5" max="240" />
               </div>
-              <div class="form-group">
-                <label class="form-label">PIN (Opsional)</label>
-                <input id="tPin" type="text" maxlength="8" class="form-control" placeholder="Otomatis" />
+              <div>
+                <label class="info-row-label">Token (Kosong = Acak)</label>
+                <input id="tInpPin" type="text" maxlength="8" class="anbk-select-box" placeholder="Otomatis" />
               </div>
             </div>
           </div>
-
-          <button id="btnCreateSession" class="btn btn-primary" onclick="createExamSession()">
-            Aktifkan Sesi & Buat PIN
+          <button id="btnTCreate" class="btn-pill-blue" style="max-width:240px;" onclick="createNewSession()">
+            Aktifkan Sesi Ujian
           </button>
         </div>
       </details>
 
-      <!-- Accordion 2: Daftar Sesi Ujian -->
-      <details class="accordion" open>
-        <summary>Daftar Sesi Ujian (<span id="sessionCountBadge">0</span>)</summary>
-        <div class="accordion-body">
-          <div class="table-wrap">
+      <details class="t-accordion" open>
+        <summary>Daftar Sesi Ujian (<span id="tCountSesi">0</span>)</summary>
+        <div class="t-accordion-body">
+          <div class="t-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -942,30 +1808,25 @@
                   <th>Mapel</th>
                   <th>Paket</th>
                   <th>Durasi</th>
-                  <th>PIN</th>
+                  <th>Token</th>
                   <th>Status</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
-              <tbody id="tbodySessions"></tbody>
+              <tbody id="tBodySesi"></tbody>
             </table>
           </div>
         </div>
       </details>
 
-      <!-- Accordion 3: Rekap Hasil Nilai Siswa -->
-      <details class="accordion" open>
-        <summary>Rekap Hasil Nilai Siswa (<span id="resultCountBadge">0</span>)</summary>
-        <div class="accordion-body">
-          <div class="grid-2" style="margin-bottom: 10px;">
-            <select id="filterResKelas" class="form-control" onchange="renderTeacherResults()">
-              <option value="">Semua Kelas</option>
-            </select>
-            <select id="filterResMapel" class="form-control" onchange="renderTeacherResults()">
-              <option value="">Semua Mapel</option>
-            </select>
+      <details class="t-accordion" open>
+        <summary>Rekap Nilai Siswa (<span id="tCountHasil">0</span>)</summary>
+        <div class="t-accordion-body">
+          <div class="grid-2" style="margin-bottom:10px;">
+            <select id="tFilterKelas" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Kelas</option></select>
+            <select id="tFilterMapel" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Mapel</option></select>
           </div>
-          <div class="table-wrap">
+          <div class="t-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -974,12 +1835,12 @@
                   <th>Nama Siswa</th>
                   <th>Mapel</th>
                   <th>Paket</th>
-                  <th>Benar/Salah</th>
+                  <th>Benar / Salah</th>
                   <th>Skor</th>
                   <th>Pelanggaran</th>
                 </tr>
               </thead>
-              <tbody id="tbodyResults"></tbody>
+              <tbody id="tBodyHasil"></tbody>
             </table>
           </div>
         </div>
@@ -987,45 +1848,77 @@
     </div>
   </section>
 
-  <!-- OVERLAY PERINGATAN FULLSCREEN / PINDAH TAB -->
-  <div id="violationOverlay" class="overlay-backdrop hidden">
-    <div class="overlay-card">
-      <div style="width: 48px; height: 48px; border-radius: 50%; background: var(--danger-soft); color: var(--danger); display: grid; place-items: center; margin: 0 auto 12px; font-size: 22px; font-weight: 800;">
-        !
+  <!-- MODAL DAFTAR SOAL (Persis 6.png) -->
+  <div id="daftarSoalModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDaftarSoalModal()">
+    <div class="daftar-soal-modal">
+      <div class="modal-header-row">
+        <h3>Daftar Soal</h3>
+        <button type="button" class="modal-close-x" onclick="closeDaftarSoalModal()">×</button>
       </div>
-      <h3 style="font-size: 18px; font-weight: 800; color: var(--danger); margin-bottom: 6px;">
-        Peringatan Pelanggaran (<span id="overlayViolationCount">1</span>/3)
+      <div id="anbkNumGrid" class="anbk-num-grid"></div>
+      <div style="margin-top:16px; display:flex; justify-content:center; gap:14px; font-size:11px; color:#4b5563; flex-wrap:wrap;">
+        <span>🟦 Sedang dikerjakan</span>
+        <span>⬛ Sudah dijawab</span>
+        <span>🟨 Ragu-ragu</span>
+        <span>⬜ Belum dijawab</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INFORMASI SOAL -->
+  <div id="infoSoalModal" class="modal-backdrop hidden" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="daftar-soal-modal">
+      <div class="modal-header-row">
+        <h3>Informasi Soal</h3>
+        <button type="button" class="modal-close-x" onclick="document.getElementById('infoSoalModal').classList.add('hidden')">×</button>
+      </div>
+      <div id="infoSoalContent" style="font-size:13px; line-height:1.8; color:#374151;"></div>
+    </div>
+  </div>
+
+  <!-- OVERLAY PERINGATAN FULLSCREEN / PINDAH TAB -->
+  <div id="violationOverlay" class="violation-backdrop hidden">
+    <div class="violation-card">
+      <h3 style="color:#dc2626; font-size:18px; margin-bottom:8px;">
+        Peringatan Pelanggaran (<span id="violNum">1</span>/3)
       </h3>
-      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">
-        Kamu terdeteksi keluar dari mode layar penuh atau berpindah tab/aplikasi. Jika mencapai <strong>3 kali pelanggaran</strong>, ujian akan otomatis dikumpulkan.
+      <p style="font-size:13px; color:#4b5563; margin-bottom:18px; line-height:1.6;">
+        Kamu terdeteksi keluar dari mode layar penuh atau berpindah tab/aplikasi. Jika mencapai <strong>3 kali pelanggaran</strong>, tes akan otomatis diselesaikan.
       </p>
-      <button class="btn btn-danger btn-block" onclick="resumeFullscreenExam()">
-        Kembali ke Ujian (Layar Penuh)
+      <button type="button" class="btn-pill-blue" style="background:#dc2626;" onclick="resumeExamFullscreen()">
+        Kembali ke Layar Ujian
       </button>
     </div>
   </div>
 
-  <!-- OVERLAY ZOOM GAMBAR SOAL -->
-  <div id="zoomOverlay" class="overlay-backdrop hidden" onclick="this.classList.add('hidden')">
-    <img id="zoomImg" src="" alt="Perbesar Gambar" style="max-width: 94vw; max-height: 90vh; border-radius: 12px; background: #fff;" />
+  <!-- OVERLAY ZOOM GAMBAR -->
+  <div id="zoomModal" class="modal-backdrop hidden" onclick="this.classList.add('hidden')">
+    <img id="zoomImgTarget" src="" alt="Perbesar Gambar" style="max-width:94vw; max-height:90vh; border-radius:10px; background:#fff;" />
   </div>
 
   <script>
     /**
      * ========================================================================
-     * KONFIGURASI UTAMA: Tempel URL Web App Google Apps Script (/exec) di bawah
+     * TEMPEL URL WEB APP APPS SCRIPT (/exec) DI DALAM TANDA KUTIP DI BAWAH
      * ========================================================================
      */
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsHqSeIzXkkLgtgvGKH1oaOewZ4z4xSzqIIsfwOqhZ4-DzCizkcV-wjVCW0ZbqjoSx/exec";
 
-    const STORAGE_KEY_EXAM = "sdnpluit03_tka_active_exam_v1";
-    const STORAGE_KEY_TEACHER = "sdnpluit03_tka_teacher_pass_v1";
+    const STORAGE_KEY_EXAM = "sdnpluit03_anbk_exam_state_v2";
+    const STORAGE_KEY_TEACHER = "sdnpluit03_anbk_teacher_pass_v2";
     const MAX_VIOLATIONS = 3;
 
-    let initData = {
-      siswaByClass: {},
-      catalog: {},
-      activeSessions: []
+    let initData = { siswaByClass: {}, catalog: {}, activeSessions: [] };
+    let draftSelection = {
+      kelas: "",
+      mapel: "",
+      mapel_label: "",
+      kode_paket: "",
+      id_sesi: "",
+      durasi_menit: 60,
+      pin: "",
+      nisn: "",
+      nama: ""
     };
 
     let examState = null;
@@ -1034,38 +1927,22 @@
     let lastViolationAt = 0;
     let isSubmitting = false;
 
-    let teacherData = {
-      password: "",
-      classes: [],
-      catalog: {},
-      sessions: [],
-      results: []
-    };
+    let teacherData = { password: "", classes: [], catalog: {}, sessions: [], results: [] };
 
     /* ========================================================================
-     * INISIALISASI & STATUS KONEKSI
-     * ======================================================================== */
+       INIT & ROUTING TAMPILAN
+       ======================================================================== */
     window.addEventListener("DOMContentLoaded", () => {
-      updateOnlineStatus();
       window.addEventListener("online", () => {
-        updateOnlineStatus();
-        if (examState && examState.pendingSubmit) {
-          submitExamNow(false);
-        }
+        if (examState && examState.pendingSubmit) submitExamToServer(false);
       });
-      window.addEventListener("offline", updateOnlineStatus);
 
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_URL")) {
-        document.getElementById("configWarning").classList.remove("hidden");
-      }
-
-      // Cek apakah ada ujian yang sedang berjalan di localStorage (tahan refresh/mati lampu)
       const savedExam = localStorage.getItem(STORAGE_KEY_EXAM);
       if (savedExam) {
         try {
           examState = JSON.parse(savedExam);
           if (examState && examState.questions && examState.questions.length > 0) {
-            enterExamWorkspace(false);
+            enterStep5Exam(false);
             return;
           }
         } catch (_) {
@@ -1073,31 +1950,57 @@
         }
       }
 
-      loadInitialPublicData();
+      loadPublicInit(false);
     });
 
-    function updateOnlineStatus() {
-      const online = navigator.onLine;
-      [
-        ["netStatusPublic", "netTextPublic"],
-        ["netStatusExam", "netTextExam"]
-      ].forEach(([pillId, textId]) => {
-        const pill = document.getElementById(pillId);
-        const txt = document.getElementById(textId);
-        if (!pill || !txt) return;
-        if (online) {
-          pill.classList.remove("offline");
-          txt.textContent = "Online";
-        } else {
-          pill.classList.add("offline");
-          txt.textContent = "Offline (Tersimpan Lokal)";
-        }
+    function showOnlyScreen(screenId, mode) {
+      const allIds = [
+        "step1Landing",
+        "step2Login",
+        "step3ConfirmData",
+        "step4ConfirmTest",
+        "step5Exam",
+        "step6ConfirmFinish",
+        "step7Review",
+        "teacherPortal"
+      ];
+      allIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden", id !== screenId);
       });
+
+      const header = document.getElementById("appHeader");
+      const userBadge = document.getElementById("headerUserBadge");
+      const btnGuru = document.getElementById("btnModeGuru");
+
+      document.body.classList.remove("page-landing", "exam-active");
+
+      if (mode === "landing") {
+        document.body.classList.add("page-landing");
+        header.classList.add("anbk-header-landing");
+        userBadge.classList.add("hidden");
+        btnGuru.classList.remove("hidden");
+      } else if (mode === "teacher") {
+        header.classList.remove("anbk-header-landing");
+        userBadge.classList.add("hidden");
+        btnGuru.classList.add("hidden");
+      } else if (mode === "login") {
+        header.classList.remove("anbk-header-landing");
+        userBadge.classList.add("hidden");
+        btnGuru.classList.add("hidden");
+      } else {
+        // Step 3, 4, 5, 6, 7: Header ANBK dengan identitas peserta di kanan atas
+        header.classList.remove("anbk-header-landing");
+        userBadge.classList.remove("hidden");
+        btnGuru.classList.add("hidden");
+        if (mode === "exam") document.body.classList.add("exam-active");
+      }
     }
 
-    async function apiGet(action) {
+    async function apiGet(action, nocache) {
       const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
-      const res = await fetch(`${APPS_SCRIPT_URL}${sep}action=${encodeURIComponent(action)}`);
+      const nc = nocache ? "&nocache=1" : "";
+      const res = await fetch(`${APPS_SCRIPT_URL}${sep}action=${encodeURIComponent(action)}${nc}`);
       return res.json();
     }
 
@@ -1110,188 +2013,290 @@
       return res.json();
     }
 
-    async function loadInitialPublicData() {
-      const selKelas = document.getElementById("selKelas");
+    /* ========================================================================
+       STEP 1: PILIH KELAS, MATA PELAJARAN & PAKET SOAL
+       ======================================================================== */
+    async function loadPublicInit(nocache) {
+      showOnlyScreen("step1Landing", "landing");
+      const s1Kelas = document.getElementById("s1Kelas");
+      const errBox = document.getElementById("step1Error");
+      errBox.classList.add("hidden");
+
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_URL")) {
-        selKelas.innerHTML = `<option value="">-- Belum terhubung ke Apps Script --</option>`;
+        s1Kelas.innerHTML = `<option value="">-- URL Apps Script belum diatur --</option>`;
+        errBox.textContent = "Tempel URL Web App Apps Script (/exec) pada variabel APPS_SCRIPT_URL di index.html.";
+        errBox.classList.remove("hidden");
         return;
       }
 
       try {
-        const data = await apiGet("init");
+        const data = await apiGet("init", nocache);
         if (!data.ok) throw new Error(data.error || "Gagal memuat data.");
         initData = data;
 
-        const classes = Object.keys(initData.siswaByClass || {});
-        if (classes.length === 0) {
-          selKelas.innerHTML = `<option value="">-- Data siswa kosong --</option>`;
+        const allClasses = Object.keys(initData.siswaByClass || {});
+        if (allClasses.length === 0) {
+          s1Kelas.innerHTML = `<option value="">-- Data_Siswa masih kosong --</option>`;
           return;
         }
 
-        selKelas.innerHTML = `<option value="">-- Pilih Kelas --</option>` +
-          classes.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
+        s1Kelas.innerHTML = `<option value="">-- Pilih Kelas --</option>` +
+          allClasses.map(k => `<option value="${esc(k)}">Kelas ${esc(k)}</option>`).join("");
       } catch (err) {
-        selKelas.innerHTML = `<option value="">Gagal memuat data (Cek koneksi)</option>`;
-        showLoginError("Tidak dapat terhubung ke server ujian: " + err.message);
+        s1Kelas.innerHTML = `<option value="">Gagal memuat data</option>`;
+        errBox.textContent = "Gagal terhubung ke server: " + err.message;
+        errBox.classList.remove("hidden");
       }
     }
 
-    function onSelectKelas() {
-      const kelas = document.getElementById("selKelas").value;
-      const selSiswa = document.getElementById("selSiswa");
-      const selSesi = document.getElementById("selSesi");
-      hideLoginError();
+    function onStep1KelasChange() {
+      const kelas = document.getElementById("s1Kelas").value;
+      const s1Mapel = document.getElementById("s1Mapel");
+      const s1Paket = document.getElementById("s1Paket");
+      document.getElementById("step1Error").classList.add("hidden");
 
       if (!kelas) {
-        selSiswa.disabled = true;
-        selSesi.disabled = true;
-        selSiswa.innerHTML = `<option value="">-- Pilih Kelas Terlebih Dahulu --</option>`;
-        selSesi.innerHTML = `<option value="">-- Pilih Kelas Terlebih Dahulu --</option>`;
+        s1Mapel.disabled = true;
+        s1Paket.disabled = true;
+        s1Mapel.innerHTML = `<option value="">-- Pilih Kelas Terlebih Dahulu --</option>`;
+        s1Paket.innerHTML = `<option value="">-- Pilih Mata Pelajaran --</option>`;
         return;
       }
 
-      const students = initData.siswaByClass[kelas] || [];
-      selSiswa.disabled = false;
-      selSiswa.innerHTML = `<option value="">-- Pilih Nama Kamu --</option>` +
-        students.map(s => `<option value="${escapeHtml(s.nisn)}|${escapeHtml(s.nama)}">${escapeHtml(s.nama)}</option>`).join("");
-
-      const sessions = (initData.activeSessions || []).filter(s => s.kelas === kelas);
-      selSesi.disabled = false;
-      if (sessions.length === 0) {
-        selSesi.innerHTML = `<option value="">Belum ada sesi ujian aktif untuk kelas ${escapeHtml(kelas)}</option>`;
-      } else {
-        selSesi.innerHTML = sessions.map(s =>
-          `<option value="${escapeHtml(s.id_sesi)}">${escapeHtml(s.mapel_label)} — Paket ${escapeHtml(s.kode_paket)} (${s.durasi_menit} menit)</option>`
-        ).join("");
+      const activeForClass = (initData.activeSessions || []).filter(s => s.kelas === kelas);
+      if (activeForClass.length === 0) {
+        s1Mapel.disabled = true;
+        s1Paket.disabled = true;
+        s1Mapel.innerHTML = `<option value="">Belum ada sesi aktif di Kelas ${esc(kelas)}</option>`;
+        s1Paket.innerHTML = `<option value="">-</option>`;
+        return;
       }
+
+      // Ambil daftar unik mapel yang sedang aktif untuk kelas ini
+      const seenMapel = {};
+      const mapelOpts = [];
+      activeForClass.forEach(s => {
+        if (!seenMapel[s.mapel]) {
+          seenMapel[s.mapel] = true;
+          mapelOpts.push({ mapel: s.mapel, label: s.mapel_label });
+        }
+      });
+
+      s1Mapel.disabled = false;
+      s1Mapel.innerHTML = mapelOpts.map(m => `<option value="${esc(m.mapel)}">${esc(m.label)}</option>`).join("");
+      onStep1MapelChange();
     }
 
-    function showLoginError(msg) {
-      const box = document.getElementById("loginError");
-      box.textContent = msg;
-      box.classList.remove("hidden");
+    function onStep1MapelChange() {
+      const kelas = document.getElementById("s1Kelas").value;
+      const mapel = document.getElementById("s1Mapel").value;
+      const s1Paket = document.getElementById("s1Paket");
+
+      const sessions = (initData.activeSessions || []).filter(s => s.kelas === kelas && s.mapel === mapel);
+      if (sessions.length === 0) {
+        s1Paket.disabled = true;
+        s1Paket.innerHTML = `<option value="">Tidak ada paket aktif</option>`;
+        return;
+      }
+
+      s1Paket.disabled = false;
+      s1Paket.innerHTML = sessions.map(s =>
+        `<option value="${esc(s.id_sesi)}">${esc(s.kode_paket)} (${s.durasi_menit} Menit)</option>`
+      ).join("");
     }
 
-    function hideLoginError() {
-      document.getElementById("loginError").classList.add("hidden");
+    function goStep2FromStep1() {
+      const kelas = document.getElementById("s1Kelas").value;
+      const idSesi = document.getElementById("s1Paket").value;
+      const errBox = document.getElementById("step1Error");
+      errBox.classList.add("hidden");
+
+      if (!kelas || !idSesi) {
+        errBox.textContent = "Pilih Kelas, Mata Pelajaran, dan Paket Soal yang aktif terlebih dahulu.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const sesi = (initData.activeSessions || []).find(s => s.id_sesi === idSesi);
+      if (!sesi) {
+        errBox.textContent = "Sesi ujian tidak ditemukan. Silakan muat ulang halaman.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      draftSelection = {
+        kelas: sesi.kelas,
+        mapel: sesi.mapel,
+        mapel_label: sesi.mapel_label,
+        kode_paket: sesi.kode_paket,
+        id_sesi: sesi.id_sesi,
+        durasi_menit: sesi.durasi_menit,
+        pin: sesi.pin,
+        nisn: "",
+        nama: ""
+      };
+
+      // Siapkan Step 2
+      document.getElementById("s2KelasInfo").value = `Kelas ${sesi.kelas} — ${sesi.mapel_label} (${sesi.kode_paket})`;
+      const students = initData.siswaByClass[sesi.kelas] || [];
+      const s2Nama = document.getElementById("s2NamaSiswa");
+      s2Nama.innerHTML = `<option value="">-- Pilih Nama Peserta --</option>` +
+        students.map(st => `<option value="${esc(st.nisn)}|${esc(st.nama)}">${esc(st.nama)}</option>`).join("");
+
+      document.getElementById("step2Error").classList.add("hidden");
+      showOnlyScreen("step2Login", "login");
+    }
+
+    function backToStep1() {
+      showOnlyScreen("step1Landing", "landing");
     }
 
     /* ========================================================================
-     * MULAI UJIAN, ACAK SOAL & FULLSCREEN
-     * ======================================================================== */
-    async function startExamFlow() {
-      hideLoginError();
-      const kelas = document.getElementById("selKelas").value;
-      const siswaVal = document.getElementById("selSiswa").value;
-      const idSesi = document.getElementById("selSesi").value;
-      const pin = document.getElementById("inpPin").value.trim();
+       STEP 2 -> STEP 3: KONFIRMASI DATA PESERTA & TOKEN
+       ======================================================================== */
+    function goStep3FromStep2() {
+      const val = document.getElementById("s2NamaSiswa").value;
+      const errBox = document.getElementById("step2Error");
+      errBox.classList.add("hidden");
 
-      if (!kelas || !siswaVal || !idSesi || !pin) {
-        showLoginError("Lengkapi Kelas, Nama Siswa, Sesi Ujian, dan PIN terlebih dahulu.");
+      if (!val) {
+        errBox.textContent = "Silakan pilih nama kamu terlebih dahulu.";
+        errBox.classList.remove("hidden");
         return;
       }
 
-      const [nisn, nama] = siswaVal.split("|");
-      const btn = document.getElementById("btnStartExam");
-      btn.disabled = true;
-      btn.textContent = "Memuat Soal Ujian...";
+      const [nisn, nama] = val.split("|");
+      draftSelection.nisn = nisn;
+      draftSelection.nama = nama;
 
-      // Minta fullscreen langsung pada event klik pengguna
-      requestAppFullscreen();
+      document.getElementById("headerUserText").textContent = `${draftSelection.kelas} - ${nama.toUpperCase()}`;
+      document.getElementById("headerUserSub").textContent = "";
+
+      document.getElementById("s3TokenDisplay").textContent = draftSelection.pin || "-";
+      document.getElementById("s3KelasNisn").textContent = `${draftSelection.kelas}${nisn ? " / " + nisn : ""}`;
+      document.getElementById("s3NamaPeserta").textContent = nama;
+      document.getElementById("s3MataUjian").textContent = `${draftSelection.mapel_label} (${draftSelection.kode_paket})`;
+      document.getElementById("s3TokenInput").value = "";
+      document.getElementById("step3Error").classList.add("hidden");
+
+      showOnlyScreen("step3ConfirmData", "confirm");
+    }
+
+    async function refreshTokenBanner() {
+      const btn = document.getElementById("btnRefreshToken");
+      btn.disabled = true;
+      btn.textContent = "...";
+      try {
+        const data = await apiGet("init", true);
+        if (data.ok) {
+          initData = data;
+          const updated = (data.activeSessions || []).find(s => s.id_sesi === draftSelection.id_sesi);
+          if (updated) {
+            draftSelection.pin = updated.pin;
+            document.getElementById("s3TokenDisplay").textContent = updated.pin;
+          }
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Refresh";
+      }
+    }
+
+    /* ========================================================================
+       STEP 3 -> STEP 4: VALIDASI TOKEN & TARIK SOAL -> KONFIRMASI TES
+       ======================================================================== */
+    async function goStep4FromStep3() {
+      const tokenTyped = document.getElementById("s3TokenInput").value.trim().toUpperCase();
+      const errBox = document.getElementById("step3Error");
+      errBox.classList.add("hidden");
+
+      if (!tokenTyped) {
+        errBox.textContent = "Ketikkan token yang tampil di pojok kiri atas.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const btn = document.getElementById("btnStep3Submit");
+      btn.disabled = true;
+      btn.textContent = "Memverifikasi...";
 
       try {
         const res = await apiPost({
           action: "start_exam",
-          kelas,
-          nisn,
-          nama,
-          id_sesi: idSesi,
-          pin
+          kelas: draftSelection.kelas,
+          nisn: draftSelection.nisn,
+          nama: draftSelection.nama,
+          id_sesi: draftSelection.id_sesi,
+          pin: tokenTyped
         });
 
         if (!res.ok) {
-          exitAppFullscreen();
-          showLoginError(res.error || "Gagal masuk sesi ujian.");
+          errBox.textContent = res.error || "Token tidak valid.";
+          errBox.classList.remove("hidden");
           return;
         }
 
-        // Acak urutan soal (Fisher-Yates) khusus untuk siswa ini
-        const shuffled = shuffleArray(res.questions);
-        const now = Date.now();
-        const durationMs = (Number(res.session.durasi_menit) || 60) * 60 * 1000;
+        // Acak urutan soal unik per siswa (Fisher-Yates)
+        const shuffledQuestions = shuffleArray(res.questions);
 
         examState = {
           session: res.session,
-          questions: shuffled,
-          answers: {},       // { [no_asli]: "A"|"B"|"C"|"D" }
-          doubts: {},        // { [no_asli]: true }
+          questions: shuffledQuestions,
+          answers: {},
+          doubts: {},
           currentIndex: 0,
-          endTime: now + durationMs,
+          durationMs: (Number(res.session.durasi_menit) || 60) * 60 * 1000,
+          endTime: null,
           violations: 0,
           pendingSubmit: false
         };
 
-        saveExamState();
-        enterExamWorkspace(true);
+        // Tampilkan Step 4: Konfirmasi Tes (persis 4.png)
+        document.getElementById("s4NamaTes").textContent = `${res.session.mapel_label} (${res.session.kode_paket})`;
+        document.getElementById("s4WaktuTes").textContent = formatNowIndonesian();
+        document.getElementById("s4AlokasiWaktu").textContent = `${res.session.durasi_menit} Menit`;
+
+        showOnlyScreen("step4ConfirmTest", "confirm");
       } catch (err) {
-        exitAppFullscreen();
-        showLoginError("Koneksi bermasalah saat mengambil soal: " + err.message);
+        errBox.textContent = "Gangguan koneksi saat memverifikasi token: " + err.message;
+        errBox.classList.remove("hidden");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Mulai Ujian (Layar Penuh)";
+        btn.textContent = "Submit";
       }
     }
 
-    function enterExamWorkspace(freshStart) {
-      document.body.classList.add("exam-active");
-      document.getElementById("mainTopbar").classList.add("hidden");
-      document.getElementById("viewStudentLogin").classList.add("hidden");
-      document.getElementById("viewTeacher").classList.add("hidden");
-      document.getElementById("viewResult").classList.add("hidden");
-      document.getElementById("viewExam").classList.remove("hidden");
+    /* ========================================================================
+       STEP 4 -> STEP 5: MULAI UJIAN (AUTO FULLSCREEN + TIMER + ANTI-TAB)
+       ======================================================================== */
+    function launchExamFromStep4() {
+      if (!examState) return;
+      requestAppFullscreen();
+      examState.endTime = Date.now() + examState.durationMs;
+      saveExamState();
+      enterStep5Exam(true);
+    }
 
+    function enterStep5Exam(freshStart) {
+      showOnlyScreen("step5Exam", "exam");
       const s = examState.session;
-      document.getElementById("examHeaderTitle").textContent = `${s.mapel_label} (${s.kode_paket})`;
-      document.getElementById("examHeaderStudent").textContent = `Kelas ${s.kelas} • ${s.nama}`;
+      document.getElementById("headerUserText").textContent = `${s.kelas} - ${s.nama}`;
+      document.getElementById("headerUserSub").textContent = "";
+      document.getElementById("exMapelLabel").textContent = `${s.mapel_label} (${s.kode_paket})`;
 
       attachExamSecurityListeners();
-      renderNavGrid();
-      goToQuestion(examState.currentIndex || 0);
-      startExamTimer();
+      navigateQuestion(examState.currentIndex || 0);
+      startExamCountdown();
 
       if (examState.pendingSubmit) {
-        submitExamNow(false);
+        submitExamToServer(false);
       } else if (!freshStart && !isInFullscreen()) {
-        // Jika baru refresh di tengah ujian, minta kembali ke layar penuh
-        document.getElementById("overlayViolationCount").textContent = examState.violations;
+        document.getElementById("violNum").textContent = examState.violations || 1;
         document.getElementById("violationOverlay").classList.remove("hidden");
       }
     }
 
-    function renderNavGrid() {
-      const grid = document.getElementById("navGrid");
-      const total = examState.questions.length;
-      let answeredCount = 0;
-
-      grid.innerHTML = examState.questions.map((q, idx) => {
-        const hasAns = !!examState.answers[q.no];
-        const isDoubt = !!examState.doubts[q.no];
-        const isCurr = idx === examState.currentIndex;
-        if (hasAns) answeredCount++;
-
-        let cls = "nav-num-btn";
-        if (isDoubt) cls += " doubt";
-        else if (hasAns) cls += " answered";
-        if (isCurr) cls += " current";
-
-        return `<button type="button" class="${cls}" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
-      }).join("");
-
-      document.getElementById("answeredSummary").textContent = `Terjawab: ${answeredCount} / ${total}`;
-      document.getElementById("violationBadge").textContent = `Pelanggaran: ${examState.violations} / ${MAX_VIOLATIONS}`;
-    }
-
-    function goToQuestion(index) {
+    function navigateQuestion(index) {
       const total = examState.questions.length;
       if (index < 0 || index >= total) return;
 
@@ -1299,86 +2304,152 @@
       saveExamState();
 
       const q = examState.questions[index];
-      document.getElementById("qBadge").textContent = `Soal ${index + 1} dari ${total}`;
-      document.getElementById("qText").textContent = q.pertanyaan;
+      document.getElementById("exNumDisplay").textContent = index + 1;
 
-      const qImg = document.getElementById("qImg");
+      const splitGrid = document.getElementById("exSplitGrid");
+      const stimPane = document.getElementById("exStimulusPane");
+      const stimImg = document.getElementById("exStimulusImg");
+      const ansPane = document.getElementById("exAnswerPane");
+
       if (q.gambar_soal) {
-        qImg.src = q.gambar_soal;
-        qImg.onerror = () => applyDriveImgFallback(qImg);
-        qImg.classList.remove("hidden");
+        splitGrid.classList.remove("single-col");
+        stimPane.classList.remove("hidden");
+        ansPane.classList.add("with-divider");
+        stimImg.src = q.gambar_soal;
+        stimImg.onerror = () => applyDriveImgFallback(stimImg);
       } else {
-        qImg.classList.add("hidden");
-        qImg.removeAttribute("src");
+        splitGrid.classList.add("single-col");
+        stimPane.classList.add("hidden");
+        ansPane.classList.remove("with-divider");
+        stimImg.removeAttribute("src");
       }
+
+      document.getElementById("exQuestionText").textContent = q.pertanyaan;
 
       const selectedOpt = examState.answers[q.no] || "";
       const keys = ["A", "B", "C", "D"];
-      const container = document.getElementById("optionsContainer");
-
-      container.innerHTML = keys.map(k => {
+      document.getElementById("exOptionsList").innerHTML = keys.map(k => {
         const opt = q.opsi[k] || { text: "", img: "" };
         if (!opt.text && !opt.img) return "";
-        const isSelected = selectedOpt === k;
-        const imgHtml = opt.img
-          ? `<img src="${escapeHtml(opt.img)}" class="option-img" alt="Opsi ${k}" onerror="applyDriveImgFallback(this)" />`
+        const isSel = selectedOpt === k;
+        const imgTag = opt.img
+          ? `<img src="${esc(opt.img)}" class="anbk-opt-img" alt="Opsi ${k}" onerror="applyDriveImgFallback(this)" />`
           : "";
 
         return `
-          <div class="option-card ${isSelected ? "selected" : ""}" onclick="selectOption('${k}')">
-            <div class="option-key">${k}</div>
-            <div class="option-content">
-              <div>${escapeHtml(opt.text)}</div>
-              ${imgHtml}
+          <div class="anbk-option-row ${isSel ? "selected" : ""}" onclick="chooseAnswer('${k}')">
+            <div class="anbk-radio"></div>
+            <div class="anbk-opt-label">
+              <div>${esc(opt.text)}</div>
+              ${imgTag}
             </div>
           </div>
         `;
       }).join("");
 
-      document.getElementById("btnPrev").disabled = index === 0;
-      const isLast = index === total - 1;
-      document.getElementById("btnNext").classList.toggle("hidden", isLast);
-      document.getElementById("btnFinish").classList.toggle("hidden", !isLast);
+      // Update status tombol Ragu-ragu
+      const isDoubt = !!examState.doubts[q.no];
+      document.getElementById("raguCheckMark").textContent = isDoubt ? "✓" : "";
 
-      renderNavGrid();
+      // Update tombol Sebelumnya / Berikutnya / Selesai Tes
+      document.getElementById("btnExPrev").disabled = index === 0;
+      const isLast = index === total - 1;
+      document.getElementById("btnExNext").classList.toggle("hidden", isLast);
+      document.getElementById("btnExFinish").classList.toggle("hidden", !isLast);
     }
 
-    function selectOption(letter) {
+    function chooseAnswer(letter) {
       const q = examState.questions[examState.currentIndex];
       examState.answers[q.no] = letter;
       saveExamState();
-      goToQuestion(examState.currentIndex);
+      navigateQuestion(examState.currentIndex);
     }
 
-    function toggleDoubt() {
+    function toggleCurrentDoubt() {
       const q = examState.questions[examState.currentIndex];
-      if (examState.doubts[q.no]) {
-        delete examState.doubts[q.no];
-      } else {
-        examState.doubts[q.no] = true;
-      }
+      if (examState.doubts[q.no]) delete examState.doubts[q.no];
+      else examState.doubts[q.no] = true;
       saveExamState();
-      renderNavGrid();
+      navigateQuestion(examState.currentIndex);
     }
 
-    function startExamTimer() {
+    function setQuestionFontSize(px, btnEl) {
+      document.documentElement.style.setProperty("--q-font-size", px + "px");
+      document.querySelectorAll(".font-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function openDaftarSoalModal() {
+      const grid = document.getElementById("anbkNumGrid");
+      grid.innerHTML = examState.questions.map((q, idx) => {
+        const ans = examState.answers[q.no] || "";
+        const isDoubt = !!examState.doubts[q.no];
+        const isCurr = idx === examState.currentIndex;
+
+        let cls = "anbk-num-tile";
+        if (isCurr) cls += " current";
+        else if (isDoubt) cls += " doubt";
+        else if (ans) cls += " answered";
+
+        const badge = ans ? `<span class="tile-ans-badge">${esc(ans)}</span>` : "";
+        return `
+          <button type="button" class="${cls}" onclick="jumpFromDaftarSoal(${idx})">
+            ${idx + 1}
+            ${badge}
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("daftarSoalModal").classList.remove("hidden");
+    }
+
+    function closeDaftarSoalModal() {
+      document.getElementById("daftarSoalModal").classList.add("hidden");
+    }
+
+    function jumpFromDaftarSoal(idx) {
+      closeDaftarSoalModal();
+      navigateQuestion(idx);
+    }
+
+    function openInfoSoalModal() {
+      const total = examState.questions.length;
+      const answered = Object.keys(examState.answers).length;
+      const doubtCount = Object.keys(examState.doubts).length;
+      const unanswered = total - answered;
+
+      document.getElementById("infoSoalContent").innerHTML = `
+        <div><strong>Mata Pelajaran:</strong> ${esc(examState.session.mapel_label)} (${esc(examState.session.kode_paket)})</div>
+        <div><strong>Total Soal:</strong> ${total} butir</div>
+        <div><strong>Sudah Dijawab:</strong> ${answered} soal</div>
+        <div><strong>Belum Dijawab:</strong> ${unanswered} soal</div>
+        <div><strong>Ditandai Ragu-ragu:</strong> ${doubtCount} soal</div>
+        <div><strong>Pelanggaran Keluar Layar:</strong> ${examState.violations || 0} / ${MAX_VIOLATIONS}</div>
+      `;
+      document.getElementById("infoSoalModal").classList.remove("hidden");
+    }
+
+    function startExamCountdown() {
       if (timerInterval) clearInterval(timerInterval);
-      const timerEl = document.getElementById("examTimer");
+      const pill = document.getElementById("exTimerPill");
+      const txt = document.getElementById("exTimerText");
 
       const tick = () => {
-        if (!examState) return;
-        const remainingSec = Math.max(0, Math.floor((examState.endTime - Date.now()) / 1000));
-        const mins = Math.floor(remainingSec / 60);
-        const secs = remainingSec % 60;
-        timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        if (!examState || !examState.endTime) return;
+        const remSec = Math.max(0, Math.floor((examState.endTime - Date.now()) / 1000));
+        const hrs = Math.floor(remSec / 3600);
+        const mins = Math.floor((remSec % 3600) / 60);
+        const secs = remSec % 60;
 
-        timerEl.classList.remove("low", "critical");
-        if (remainingSec <= 60) timerEl.classList.add("critical");
-        else if (remainingSec <= 300) timerEl.classList.add("low");
+        txt.textContent = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 
-        if (remainingSec <= 0) {
+        pill.classList.remove("warning", "danger");
+        if (remSec <= 60) pill.classList.add("danger");
+        else if (remSec <= 300) pill.classList.add("warning");
+
+        if (remSec <= 0) {
           clearInterval(timerInterval);
-          submitExamNow(true);
+          submitExamToServer(true);
         }
       };
 
@@ -1387,104 +2458,102 @@
     }
 
     /* ========================================================================
-     * PENGAMAN FULLSCREEN & ANTI-PINDAH TAB
-     * ======================================================================== */
+       FULLSCREEN & ANTI-PINDAH TAB
+       ======================================================================== */
     function requestAppFullscreen() {
       const el = document.documentElement;
-      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-      if (req) {
-        req.call(el).catch(() => {});
-      }
+      const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      if (fn) fn.call(el).catch(() => {});
     }
 
     function exitAppFullscreen() {
-      const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
-      if (exit && isInFullscreen()) {
-        exit.call(document).catch(() => {});
-      }
+      const fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if (fn && isInFullscreen()) fn.call(document).catch(() => {});
     }
 
     function isInFullscreen() {
       return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
     }
 
+    let securityListenersAttached = false;
     function attachExamSecurityListeners() {
-      document.addEventListener("fullscreenchange", onSecurityBreachCheck);
-      document.addEventListener("webkitfullscreenchange", onSecurityBreachCheck);
+      if (securityListenersAttached) return;
+      securityListenersAttached = true;
+
+      document.addEventListener("fullscreenchange", () => {
+        if (examState && !examState.pendingSubmit && !isInFullscreen()) registerViolation();
+      });
+      document.addEventListener("webkitfullscreenchange", () => {
+        if (examState && !examState.pendingSubmit && !isInFullscreen()) registerViolation();
+      });
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) recordViolation();
+        if (examState && !examState.pendingSubmit && document.hidden) registerViolation();
       });
       window.addEventListener("blur", () => {
-        recordViolation();
+        if (examState && !examState.pendingSubmit) registerViolation();
       });
     }
 
-    function onSecurityBreachCheck() {
-      if (!examState || examState.pendingSubmit) return;
-      if (!isInFullscreen()) {
-        recordViolation();
-      }
-    }
-
-    function recordViolation() {
-      if (!examState || examState.pendingSubmit) return;
+    function registerViolation() {
       const now = Date.now();
-      if (now - lastViolationAt < 1200) return; // Debounce agar event ganda tidak terhitung 2x
+      if (now - lastViolationAt < 1300) return;
       lastViolationAt = now;
 
       examState.violations = (examState.violations || 0) + 1;
       saveExamState();
-      renderNavGrid();
-      playAlertBeep();
+      playBeep();
 
       if (examState.violations >= MAX_VIOLATIONS) {
         document.getElementById("violationOverlay").classList.add("hidden");
-        submitExamNow(true);
+        submitExamToServer(true);
         return;
       }
 
-      document.getElementById("overlayViolationCount").textContent = examState.violations;
+      document.getElementById("violNum").textContent = examState.violations;
       document.getElementById("violationOverlay").classList.remove("hidden");
     }
 
-    function resumeFullscreenExam() {
+    function resumeExamFullscreen() {
       requestAppFullscreen();
       document.getElementById("violationOverlay").classList.add("hidden");
     }
 
-    function playAlertBeep() {
+    function playBeep() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = 680;
-        gain.gain.value = 0.15;
+        osc.frequency.value = 660;
+        gain.gain.value = 0.14;
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        setTimeout(() => { osc.stop(); ctx.close(); }, 260);
+        setTimeout(() => { osc.stop(); ctx.close(); }, 240);
       } catch (_) {}
     }
 
     /* ========================================================================
-     * PENGUMPULAN JAWABAN & ANTREAN AUTO-RETRY SAAT OFFLINE
-     * ======================================================================== */
-    function confirmFinishExam() {
+       STEP 6 & STEP 7: KONFIRMASI SELESAI -> SUBMIT -> REVIU HASIL SIMULASI
+       ======================================================================== */
+    function goStep6ConfirmFinish() {
       const total = examState.questions.length;
       const answered = Object.keys(examState.answers).length;
       const unanswered = total - answered;
+      const noteEl = document.getElementById("step6UnansweredNote");
 
-      const msg = unanswered > 0
-        ? `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin mengumpulkan ujian sekarang?`
-        : "Semua soal sudah dijawab. Yakin ingin mengumpulkan ujian sekarang?";
+      noteEl.textContent = unanswered > 0
+        ? `Perhatian: Masih ada ${unanswered} soal yang belum dijawab.`
+        : "";
 
-      if (confirm(msg)) {
-        submitExamNow(false);
-      }
+      showOnlyScreen("step6ConfirmFinish", "exam");
     }
 
-    async function submitExamNow(isAuto) {
+    function returnFromStep6ToExam() {
+      showOnlyScreen("step5Exam", "exam");
+      if (!isInFullscreen()) requestAppFullscreen();
+    }
+
+    async function submitExamToServer(isAuto) {
       if (!examState || isSubmitting) return;
       isSubmitting = true;
       examState.pendingSubmit = true;
@@ -1493,14 +2562,15 @@
       if (timerInterval) clearInterval(timerInterval);
       document.getElementById("violationOverlay").classList.add("hidden");
 
-      const btnFinish = document.getElementById("btnFinish");
-      if (btnFinish) {
-        btnFinish.disabled = true;
-        btnFinish.textContent = "Mengirim Jawaban...";
+      const btnSelesai = document.getElementById("btnConfirmSelesaiTes");
+      if (btnSelesai) {
+        btnSelesai.disabled = true;
+        btnSelesai.textContent = "MENGIRIM...";
       }
 
       try {
         const s = examState.session;
+        const orderNos = examState.questions.map(q => q.no);
         const res = await apiPost({
           action: "submit_exam",
           id_sesi: s.id_sesi,
@@ -1510,12 +2580,12 @@
           mapel: s.mapel,
           kode_paket: s.kode_paket,
           answers: examState.answers,
+          order: orderNos,
           pelanggaran: examState.violations || 0
         });
 
         if (!res.ok) throw new Error(res.error || "Server sibuk.");
 
-        // Sukses tersimpan di Google Sheets! Bersihkan localStorage
         if (retrySubmitInterval) clearInterval(retrySubmitInterval);
         const sessionSnapshot = Object.assign({}, examState.session);
         localStorage.removeItem(STORAGE_KEY_EXAM);
@@ -1523,198 +2593,167 @@
         isSubmitting = false;
 
         exitAppFullscreen();
-        showResultScreen(sessionSnapshot, res.result);
+        renderStep7Review(sessionSnapshot, res.result);
       } catch (err) {
         isSubmitting = false;
-        if (btnFinish) {
-          btnFinish.disabled = false;
-          btnFinish.textContent = "Kirim Ulang Jawaban";
+        if (btnSelesai) {
+          btnSelesai.disabled = false;
+          btnSelesai.textContent = "SELESAI TES";
         }
-        document.getElementById("submitQueueBanner").classList.remove("hidden");
+        showOnlyScreen("step5Exam", "exam");
+        document.getElementById("offlineQueueAlert").classList.remove("hidden");
 
         if (!retrySubmitInterval) {
           retrySubmitInterval = setInterval(() => {
             if (navigator.onLine && examState && examState.pendingSubmit) {
-              submitExamNow(isAuto);
+              submitExamToServer(isAuto);
             }
           }, 5000);
         }
       }
     }
 
-    function showResultScreen(session, result) {
-      document.body.classList.remove("exam-active");
-      document.getElementById("viewExam").classList.add("hidden");
-      document.getElementById("submitQueueBanner").classList.add("hidden");
-      document.getElementById("mainTopbar").classList.remove("hidden");
-      document.getElementById("viewResult").classList.remove("hidden");
+    function renderStep7Review(session, result) {
+      showOnlyScreen("step7Review", "review");
+      document.getElementById("headerUserText").textContent = `${session.kelas} - ${session.nama}`;
+      document.getElementById("headerUserSub").textContent = "Reviu Hasil Simulasi";
 
-      document.getElementById("resSubtitle").textContent =
-        `${session.nama} (${session.kelas}) • ${session.mapel_label} (${session.kode_paket})`;
-      document.getElementById("resScore").textContent = result.skor;
-      document.getElementById("resBenar").textContent = result.benar;
-      document.getElementById("resSalah").textContent = result.salah;
+      document.getElementById("revMapelPill").textContent = `${session.mapel_label} (${session.kode_paket})`;
+      document.getElementById("revSkor").textContent = result.skor;
+      document.getElementById("revBenar").textContent = result.benar;
+      document.getElementById("revSalah").textContent = result.salah;
+      document.getElementById("revTotalSoalText").textContent = `${result.total} Pertanyaan`;
+
+      const list = result.review || [];
+      document.getElementById("revTableBody").innerHTML = list.map(item => `
+        <div class="review-table-row">
+          <div class="rev-no">${item.nomor_tampil}</div>
+          <div class="rev-ans-box ${item.is_correct ? "" : "wrong"}">${esc(item.jawaban_teks)}</div>
+          <div class="rev-key-box">${esc(item.kunci_teks)}</div>
+        </div>
+      `).join("");
     }
 
-    function resetToHome() {
-      document.getElementById("viewResult").classList.add("hidden");
-      document.getElementById("viewStudentLogin").classList.remove("hidden");
-      document.getElementById("inpPin").value = "";
-      loadInitialPublicData();
+    function exitReviewToHome() {
+      loadPublicInit(true);
     }
 
     function saveExamState() {
-      if (examState) {
-        localStorage.setItem(STORAGE_KEY_EXAM, JSON.stringify(examState));
-      }
+      if (examState) localStorage.setItem(STORAGE_KEY_EXAM, JSON.stringify(examState));
     }
 
     /* ========================================================================
-     * DASHBOARD GURU / PENGAWAS
-     * ======================================================================== */
-    function toggleTeacherView() {
-      const isTeacherOpen = !document.getElementById("viewTeacher").classList.contains("hidden");
-      const btn = document.getElementById("btnToggleMode");
-
-      if (isTeacherOpen) {
-        document.getElementById("viewTeacher").classList.add("hidden");
-        document.getElementById("viewStudentLogin").classList.remove("hidden");
-        btn.textContent = "Mode Guru";
-        loadInitialPublicData();
-      } else {
-        document.getElementById("viewStudentLogin").classList.add("hidden");
-        document.getElementById("viewResult").classList.add("hidden");
-        document.getElementById("viewTeacher").classList.remove("hidden");
-        btn.textContent = "Mode Siswa";
-
-        const savedPass = sessionStorage.getItem(STORAGE_KEY_TEACHER);
-        if (savedPass) {
-          document.getElementById("inpTeacherPass").value = savedPass;
-          loginTeacher();
-        }
+       PORTAL GURU / PENGAWAS
+       ======================================================================== */
+    function openTeacherPortal() {
+      showOnlyScreen("teacherPortal", "teacher");
+      const saved = sessionStorage.getItem(STORAGE_KEY_TEACHER);
+      if (saved) {
+        document.getElementById("tPassInput").value = saved;
+        doTeacherLogin();
       }
     }
 
-    async function loginTeacher() {
-      const pass = document.getElementById("inpTeacherPass").value;
-      const errBox = document.getElementById("teacherLoginError");
-      errBox.classList.add("hidden");
+    function closeTeacherPortal() {
+      loadPublicInit(true);
+    }
 
+    async function doTeacherLogin() {
+      const pass = document.getElementById("tPassInput").value;
+      const err = document.getElementById("tLoginErr");
+      err.classList.add("hidden");
       if (!pass) {
-        errBox.textContent = "Masukkan password guru.";
-        errBox.classList.remove("hidden");
+        err.textContent = "Masukkan password guru.";
+        err.classList.remove("hidden");
         return;
       }
 
-      const btn = document.getElementById("btnTeacherLogin");
+      const btn = document.getElementById("btnTLogin");
       btn.disabled = true;
       btn.textContent = "Memeriksa...";
-
       try {
         const res = await apiPost({ action: "teacher_login", password: pass });
         if (!res.ok) {
-          errBox.textContent = res.error || "Password salah.";
-          errBox.classList.remove("hidden");
+          err.textContent = res.error || "Password salah.";
+          err.classList.remove("hidden");
           return;
         }
-
         sessionStorage.setItem(STORAGE_KEY_TEACHER, pass);
         teacherData = Object.assign({ password: pass }, res);
-        document.getElementById("teacherLoginBox").classList.add("hidden");
-        document.getElementById("teacherPanel").classList.remove("hidden");
-        renderTeacherDashboard();
-      } catch (err) {
-        errBox.textContent = "Gagal terhubung ke server: " + err.message;
-        errBox.classList.remove("hidden");
+        document.getElementById("tLoginCard").classList.add("hidden");
+        document.getElementById("tDashboard").classList.remove("hidden");
+        renderTeacherUI();
+      } catch (e) {
+        err.textContent = "Gagal terhubung: " + e.message;
+        err.classList.remove("hidden");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Masuk Dashboard Guru";
+        btn.textContent = "Masuk Panel Guru";
       }
     }
 
-    function logoutTeacher() {
-      sessionStorage.removeItem(STORAGE_KEY_TEACHER);
-      teacherData.password = "";
-      document.getElementById("teacherPanel").classList.add("hidden");
-      document.getElementById("teacherLoginBox").classList.remove("hidden");
-      document.getElementById("inpTeacherPass").value = "";
-    }
-
-    async function refreshTeacherData() {
-      const btn = document.getElementById("btnRefreshTeacher");
+    async function syncTeacherPanel() {
+      const btn = document.getElementById("btnTSync");
       btn.disabled = true;
       btn.textContent = "Menyinkronkan...";
       try {
         const res = await apiPost({ action: "teacher_refresh", password: teacherData.password });
         if (res.ok) {
           teacherData = Object.assign({ password: teacherData.password }, res);
-          renderTeacherDashboard();
-          showTeacherToast("Data soal, sesi, dan nilai terbaru berhasil disinkronkan.");
+          renderTeacherUI();
+          showTToast("Soal, sesi, dan nilai terbaru berhasil disinkronkan.");
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "↻ Sinkron Soal & Nilai";
+        btn.textContent = "↻ Sinkron Data";
       }
     }
 
-    function renderTeacherDashboard() {
-      // Populate Kelas
-      const tKelas = document.getElementById("tKelas");
-      const filterKelas = document.getElementById("filterResKelas");
-      tKelas.innerHTML = (teacherData.classes || []).map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
-      filterKelas.innerHTML = `<option value="">Semua Kelas</option>` +
-        (teacherData.classes || []).map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("");
+    function renderTeacherUI() {
+      const classes = teacherData.classes || [];
+      document.getElementById("tSelKelas").innerHTML = classes.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+      document.getElementById("tFilterKelas").innerHTML = `<option value="">Semua Kelas</option>` +
+        classes.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
 
-      // Populate Mapel (otomatis dari tab SOAL_*)
-      const tMapel = document.getElementById("tMapel");
-      const filterMapel = document.getElementById("filterResMapel");
       const mapelKeys = Object.keys(teacherData.catalog || {});
-
-      tMapel.innerHTML = mapelKeys.map(m => {
+      document.getElementById("tSelMapel").innerHTML = mapelKeys.map(m => {
         const item = teacherData.catalog[m];
-        return `<option value="${escapeHtml(m)}">${escapeHtml(item.label)} (${escapeHtml(m)})</option>`;
+        return `<option value="${esc(m)}">${esc(item.label)} (${esc(m)})</option>`;
       }).join("");
+      document.getElementById("tFilterMapel").innerHTML = `<option value="">Semua Mapel</option>` +
+        mapelKeys.map(m => `<option value="${esc(m)}">${esc(teacherData.catalog[m].label)}</option>`).join("");
 
-      filterMapel.innerHTML = `<option value="">Semua Mapel</option>` +
-        mapelKeys.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(teacherData.catalog[m].label)}</option>`).join("");
-
-      onTeacherSelectMapel();
-      renderTeacherSessions();
-      renderTeacherResults();
+      onTeacherMapelChange();
+      renderTSessions();
+      renderTResults();
     }
 
-    function onTeacherSelectMapel() {
-      const mapel = document.getElementById("tMapel").value;
-      const tPaket = document.getElementById("tPaket");
-      const info = (teacherData.catalog || {})[mapel];
-
+    function onTeacherMapelChange() {
+      const m = document.getElementById("tSelMapel").value;
+      const info = (teacherData.catalog || {})[m];
+      const sel = document.getElementById("tSelPaket");
       if (!info || !info.paketList || info.paketList.length === 0) {
-        tPaket.innerHTML = `<option value="">Belum ada paket soal di tab ini</option>`;
+        sel.innerHTML = `<option value="">Belum ada paket soal</option>`;
         return;
       }
-
-      tPaket.innerHTML = info.paketList.map(kode => {
-        const count = (info.countByPaket || {})[kode] || 0;
-        return `<option value="${escapeHtml(kode)}">${escapeHtml(kode)} (${count} butir soal)</option>`;
-      }).join("");
+      sel.innerHTML = info.paketList.map(k => `<option value="${esc(k)}">${esc(k)} (${info.countByPaket[k] || 0} soal)</option>`).join("");
     }
 
-    async function createExamSession() {
-      const kelas = document.getElementById("tKelas").value;
-      const mapel = document.getElementById("tMapel").value;
-      const kodePaket = document.getElementById("tPaket").value;
-      const durasi = document.getElementById("tDurasi").value;
-      const pin = document.getElementById("tPin").value.trim();
+    async function createNewSession() {
+      const kelas = document.getElementById("tSelKelas").value;
+      const mapel = document.getElementById("tSelMapel").value;
+      const kodePaket = document.getElementById("tSelPaket").value;
+      const durasi = document.getElementById("tInpDurasi").value;
+      const pin = document.getElementById("tInpPin").value.trim();
 
       if (!kelas || !mapel || !kodePaket) {
-        alert("Pilih Kelas, Mapel, dan Kode Paket soal terlebih dahulu.");
+        alert("Pilih Kelas, Mapel, dan Kode Paket terlebih dahulu.");
         return;
       }
 
-      const btn = document.getElementById("btnCreateSession");
+      const btn = document.getElementById("btnTCreate");
       btn.disabled = true;
-      btn.textContent = "Membuat Sesi...";
-
+      btn.textContent = "Mengaktifkan...";
       try {
         const res = await apiPost({
           action: "teacher_create_session",
@@ -1725,112 +2764,96 @@
           durasi_menit: durasi,
           pin
         });
-
         if (!res.ok) {
           alert(res.error || "Gagal membuat sesi.");
           return;
         }
-
         teacherData = Object.assign({ password: teacherData.password }, res);
-        document.getElementById("tPin").value = "";
-        renderTeacherSessions();
-
+        document.getElementById("tInpPin").value = "";
+        renderTSessions();
         if (res.createdSession) {
-          showTeacherToast(
-            `Sesi aktif untuk Kelas ${res.createdSession.kelas} (${res.createdSession.mapel_label} - ${res.createdSession.kode_paket}). PIN Masuk Siswa: ${res.createdSession.pin}`
-          );
+          showTToast(`Sesi aktif untuk Kelas ${res.createdSession.kelas} (${res.createdSession.mapel_label} - ${res.createdSession.kode_paket}). Token: ${res.createdSession.pin}`);
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "Aktifkan Sesi & Buat PIN";
+        btn.textContent = "Aktifkan Sesi Ujian";
       }
     }
 
-    async function toggleSessionStatus(idSesi, nextStatus) {
+    async function toggleTSession(idSesi, status) {
       const res = await apiPost({
         action: "teacher_toggle_session",
         password: teacherData.password,
         id_sesi: idSesi,
-        status: nextStatus
+        status
       });
       if (res.ok) {
         teacherData = Object.assign({ password: teacherData.password }, res);
-        renderTeacherSessions();
+        renderTSessions();
       }
     }
 
-    function renderTeacherSessions() {
+    function renderTSessions() {
       const list = teacherData.sessions || [];
-      document.getElementById("sessionCountBadge").textContent = list.length;
-      const tbody = document.getElementById("tbodySessions");
-
+      document.getElementById("tCountSesi").textContent = list.length;
+      const tbody = document.getElementById("tBodySesi");
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Belum ada sesi ujian.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#6b7280;">Belum ada sesi ujian.</td></tr>`;
         return;
       }
-
       tbody.innerHTML = list.map(s => {
-        const isActive = s.status === "AKTIF";
-        const actionBtn = isActive
-          ? `<button class="btn btn-ghost btn-sm" onclick="toggleSessionStatus('${escapeHtml(s.id_sesi)}', 'SELESAI')">Tutup Sesi</button>`
-          : `<button class="btn btn-ghost btn-sm" onclick="toggleSessionStatus('${escapeHtml(s.id_sesi)}', 'AKTIF')">Aktifkan</button>`;
-
+        const active = s.status === "AKTIF";
+        const btn = active
+          ? `<button class="btn-token-refresh" style="background:#dc3545;" onclick="toggleTSession('${esc(s.id_sesi)}','SELESAI')">Tutup</button>`
+          : `<button class="btn-token-refresh" style="background:#198754;" onclick="toggleTSession('${esc(s.id_sesi)}','AKTIF')">Aktifkan</button>`;
         return `
           <tr>
-            <td>${escapeHtml(s.id_sesi)}</td>
-            <td><strong>${escapeHtml(s.kelas)}</strong></td>
-            <td>${escapeHtml(s.mapel_label)}</td>
-            <td>${escapeHtml(s.kode_paket)}</td>
+            <td>${esc(s.id_sesi)}</td>
+            <td><strong>${esc(s.kelas)}</strong></td>
+            <td>${esc(s.mapel_label)}</td>
+            <td>${esc(s.kode_paket)}</td>
             <td>${s.durasi_menit} mnt</td>
-            <td><span class="badge badge-pin">${escapeHtml(s.pin)}</span></td>
-            <td><span class="badge ${isActive ? "badge-active" : "badge-closed"}">${escapeHtml(s.status)}</span></td>
-            <td>${actionBtn}</td>
+            <td><strong>${esc(s.pin)}</strong></td>
+            <td>${active ? '<span style="color:#166534;font-weight:700;">AKTIF</span>' : '<span style="color:#6b7280;">SELESAI</span>'}</td>
+            <td>${btn}</td>
           </tr>
         `;
       }).join("");
     }
 
-    function renderTeacherResults() {
-      const fKelas = document.getElementById("filterResKelas").value;
-      const fMapel = document.getElementById("filterResMapel").value;
-
-      const filtered = (teacherData.results || []).filter(r => {
-        if (fKelas && r.kelas !== fKelas) return false;
-        if (fMapel && r.mapel !== fMapel) return false;
-        return true;
-      });
-
-      document.getElementById("resultCountBadge").textContent = filtered.length;
-      const tbody = document.getElementById("tbodyResults");
-
+    function renderTResults() {
+      const fk = document.getElementById("tFilterKelas").value;
+      const fm = document.getElementById("tFilterMapel").value;
+      const filtered = (teacherData.results || []).filter(r => (!fk || r.kelas === fk) && (!fm || r.mapel === fm));
+      document.getElementById("tCountHasil").textContent = filtered.length;
+      const tbody = document.getElementById("tBodyHasil");
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">Belum ada nilai masuk untuk filter ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#6b7280;">Belum ada nilai masuk.</td></tr>`;
         return;
       }
-
       tbody.innerHTML = filtered.map(r => `
         <tr>
-          <td>${escapeHtml(r.waktu_submit)}</td>
-          <td><strong>${escapeHtml(r.kelas)}</strong></td>
-          <td>${escapeHtml(r.nama)}</td>
-          <td>${escapeHtml(r.mapel_label)}</td>
-          <td>${escapeHtml(r.kode_paket)}</td>
+          <td>${esc(r.waktu_submit)}</td>
+          <td><strong>${esc(r.kelas)}</strong></td>
+          <td>${esc(r.nama)}</td>
+          <td>${esc(r.mapel_label)}</td>
+          <td>${esc(r.kode_paket)}</td>
           <td>${r.benar} / ${r.salah}</td>
-          <td><strong style="color:var(--primary);">${r.skor}</strong></td>
-          <td>${r.pelanggaran > 0 ? `<span style="color:var(--danger); font-weight:700;">${r.pelanggaran}x</span>` : "0"}</td>
+          <td><strong style="color:#0d6efd;">${r.skor}</strong></td>
+          <td>${r.pelanggaran > 0 ? `<span style="color:#dc2626;font-weight:700;">${r.pelanggaran}x</span>` : "0"}</td>
         </tr>
       `).join("");
     }
 
-    function showTeacherToast(msg) {
-      const box = document.getElementById("teacherToast");
+    function showTToast(msg) {
+      const box = document.getElementById("tToast");
       box.textContent = msg;
       box.classList.remove("hidden");
     }
 
     /* ========================================================================
-     * UTILITAS
-     * ======================================================================== */
+       UTILITAS
+       ======================================================================== */
     function shuffleArray(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1838,6 +2861,16 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function formatNowIndonesian() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const min = String(d.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm}/${yyyy}, ${hh}.${min}`;
     }
 
     function applyDriveImgFallback(imgEl) {
@@ -1854,13 +2887,13 @@
       }
     }
 
-    function openImageZoom(src) {
+    function openZoomImage(src) {
       if (!src) return;
-      document.getElementById("zoomImg").src = src;
-      document.getElementById("zoomOverlay").classList.remove("hidden");
+      document.getElementById("zoomImgTarget").src = src;
+      document.getElementById("zoomModal").classList.remove("hidden");
     }
 
-    function escapeHtml(str) {
+    function esc(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
