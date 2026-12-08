@@ -1514,6 +1514,269 @@
       padding: 20px;
     }
 
+
+    /* Teacher Navigation Tabs & Multi-Class Checklist & Live Control */
+    .t-tabs-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .t-tab-btn {
+      flex: 1;
+      min-width: 150px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .t-tab-btn:hover {
+      color: #0f172a;
+    }
+
+    .t-tab-btn.active {
+      background: #ffffff;
+      color: #0d6efd;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .t-tab-badge {
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .t-tab-btn.active .t-tab-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    /* Multi-Class Checklist */
+    .class-checklist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .class-check-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-mini-link {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-mini-link:hover {
+      background: #e2e8f0;
+    }
+
+    .class-checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+      gap: 8px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .class-check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.15s;
+    }
+
+    .class-check-item:hover {
+      border-color: #3b82f6;
+    }
+
+    .class-check-item.checked {
+      background: #eff6ff;
+      border-color: #0d6efd;
+      color: #1d4ed8;
+    }
+
+    .class-check-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #0d6efd;
+      cursor: pointer;
+    }
+
+    /* Live Monitor KPI Cards */
+    .live-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .live-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .live-kpi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .live-kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .live-kpi-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .live-kpi-card.working .live-kpi-val { color: #0d6efd; }
+    .live-kpi-card.done .live-kpi-val { color: #16a34a; }
+    .live-kpi-card.idle .live-kpi-val { color: #64748b; }
+
+    .live-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .live-pill-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .live-pill-indicator.paused {
+      color: #475569;
+      background: #f1f5f9;
+    }
+
+    .live-dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: standbyBeacon 1.6s infinite;
+    }
+
+    .live-pill-indicator.paused .live-dot-pulse {
+      background: #94a3b8;
+      animation: none;
+    }
+
+    .progress-track {
+      width: 130px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #0d6efd;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.done { background: #16a34a; }
+    .progress-fill.warn { background: #f59e0b; }
+
+    .st-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .st-badge.working { background: #dbeafe; color: #1d4ed8; }
+    .st-badge.done { background: #dcfce7; color: #15803d; }
+    .st-badge.idle { background: #f1f5f9; color: #64748b; }
+    .st-badge.alert { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+
+    tr.row-attention {
+      background: #fffbeb;
+    }
+
+    .filter-3-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .filter-3-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .violation-card {
       background: #fff;
       border-radius: 16px;
@@ -1923,55 +2186,173 @@
     <div id="tDashboard" class="hidden anim-in">
       <div class="t-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
-          <h2 style="font-size:17px; font-weight:700;">Kontrol Sesi & Rekap Simulasi TKA</h2>
-          <p style="font-size:12px; color:#6b7280;">Otomatis terhubung ke Spreadsheet Simulasi_TKA_SDN_Pluit_03</p>
+          <h2 style="font-size:17px; font-weight:700;">Panel Kontrol &amp; Monitoring Simulasi TKA</h2>
+          <p style="font-size:12px; color:#6b7280;">Terhubung ke Spreadsheet Simulasi_TKA_SDN_Pluit_03</p>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button id="btnTSync" class="btn-token-refresh" onclick="syncTeacherPanel()">↻ Sinkron Data</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnTSync" class="btn-token-refresh" onclick="syncTeacherPanel()">↻ Sinkron Semua</button>
           <button class="btn-token-refresh" style="background:#6b7280;" onclick="closeTeacherPortal()">Halaman Siswa</button>
         </div>
       </div>
 
       <div id="tToast" class="alert-box alert-ok hidden"></div>
 
-      <details class="t-accordion" open>
-        <summary>+ Buka Sesi Ujian Baru</summary>
-        <div class="t-accordion-body">
-          <div class="grid-2" style="margin-bottom:12px;">
-            <div>
-              <label class="info-row-label">Kelas</label>
-              <select id="tSelKelas" class="anbk-select-box"></select>
+      <!-- Navigasi Tab Dashboard Guru -->
+      <div class="t-tabs-bar" role="tablist">
+        <button type="button" id="tabBtnLive" class="t-tab-btn active" onclick="switchTeacherTab('live')">
+          Kontrol Peserta (Live)
+          <span id="badgeLiveWorking" class="t-tab-badge">0</span>
+        </button>
+        <button type="button" id="tabBtnSessions" class="t-tab-btn" onclick="switchTeacherTab('sessions')">
+          Buka &amp; Kelola Sesi
+          <span id="badgeActiveSessions" class="t-tab-badge">0</span>
+        </button>
+        <button type="button" id="tabBtnResults" class="t-tab-btn" onclick="switchTeacherTab('results')">
+          Rekap Nilai
+          <span id="badgeTotalResults" class="t-tab-badge">0</span>
+        </button>
+      </div>
+
+      <!-- ====================================================================
+           TAB 1: KONTROL PESERTA LIVE (TANPA MENAMPILKAN JAWABAN / SKOR)
+           ==================================================================== -->
+      <div id="tTabLive" class="t-card anim-in">
+        <div class="live-status-bar">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span id="liveAutoPill" class="live-pill-indicator">
+              <span class="live-dot-pulse"></span>
+              <span id="liveAutoText">Live • Auto-refresh 10 dtk</span>
+            </span>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#475569; cursor:pointer; user-select:none;">
+              <input id="chkLiveAuto" type="checkbox" checked onchange="toggleLiveAutoRefresh()" style="accent-color:#0d6efd;" />
+              Auto-refresh
+            </label>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="liveLastUpdated" style="font-size:11.5px; color:#64748b;">Update: -</span>
+            <button id="btnRefreshLive" type="button" class="btn-token-refresh" onclick="fetchLiveParticipants(true)">
+              ↻ Refresh Live
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Ringkasan Peserta -->
+        <div class="live-kpi-grid">
+          <div class="live-kpi-card">
+            <div class="live-kpi-label">Total Peserta Sesi Aktif</div>
+            <div id="kpiTotal" class="live-kpi-val">0</div>
+          </div>
+          <div class="live-kpi-card working">
+            <div class="live-kpi-label">Sedang Mengerjakan</div>
+            <div id="kpiWorking" class="live-kpi-val">0</div>
+          </div>
+          <div class="live-kpi-card idle">
+            <div class="live-kpi-label">Belum Masuk</div>
+            <div id="kpiNotStarted" class="live-kpi-val">0</div>
+          </div>
+          <div class="live-kpi-card done">
+            <div class="live-kpi-label">Sudah Selesai</div>
+            <div id="kpiDone" class="live-kpi-val">0</div>
+          </div>
+        </div>
+
+        <!-- Filter Kelas, Status & Cari Nama -->
+        <div class="filter-3-grid">
+          <select id="liveFilterKelas" class="anbk-select-box" onchange="renderLiveMonitorTable()">
+            <option value="">Semua Kelas Aktif</option>
+          </select>
+          <select id="liveFilterStatus" class="anbk-select-box" onchange="renderLiveMonitorTable()">
+            <option value="">Semua Status</option>
+            <option value="ATTENTION">Perlu Perhatian (Waktu Menipis / Terputus)</option>
+            <option value="MENGERJAKAN">Sedang Mengerjakan</option>
+            <option value="BELUM_MASUK">Belum Masuk</option>
+            <option value="SELESAI">Sudah Selesai</option>
+          </select>
+          <input id="liveSearchNama" type="text" class="anbk-select-box" placeholder="Cari nama siswa..." oninput="renderLiveMonitorTable()" />
+        </div>
+
+        <div style="font-size:11.5px; color:#64748b; margin-bottom:10px;">
+          * Demi menjaga objektivitas pengawasan, pilihan jawaban dan skor tidak ditampilkan di menu kontrol ini.
+        </div>
+
+        <div class="t-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelas</th>
+                <th>Nama Siswa</th>
+                <th>Mapel &amp; Paket</th>
+                <th>Status</th>
+                <th>Progres Pengerjaan</th>
+                <th>Posisi Soal</th>
+                <th>Sisa Waktu</th>
+                <th>Update</th>
+                <th>Pelanggaran</th>
+              </tr>
+            </thead>
+            <tbody id="tBodyLive"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 2: BUKA SESI MULTI-KELAS & KELOLA SESI
+           ==================================================================== -->
+      <div id="tTabSessions" class="hidden anim-in">
+        <div class="t-card">
+          <h3 style="font-size:15.5px; font-weight:700; margin-bottom:4px;">+ Buka Sesi Ujian (Multi-Kelas)</h3>
+          <p style="font-size:12px; color:#6b7280; margin-bottom:16px;">
+            Centang satu atau beberapa kelas sekaligus untuk mengaktifkan ujian dengan 1 token yang sama.
+          </p>
+
+          <div style="margin-bottom:14px;">
+            <div class="class-checklist-header">
+              <label class="info-row-label" style="margin:0;">
+                Pilih Kelas (<span id="tSelectedClassCount" style="color:#0d6efd;">0</span> kelas dipilih)
+              </label>
+              <div class="class-check-actions">
+                <button type="button" class="btn-mini-link" onclick="setAllClassCheckboxes(true)">Pilih Semua</button>
+                <button type="button" class="btn-mini-link" onclick="setAllClassCheckboxes(false)">Hapus Semua</button>
+              </div>
             </div>
+            <div id="tKelasChecklistGrid" class="class-checklist-grid"></div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
             <div>
               <label class="info-row-label">Mata Pelajaran (Tab SOAL_)</label>
               <select id="tSelMapel" class="anbk-select-box" onchange="onTeacherMapelChange()"></select>
             </div>
-          </div>
-          <div class="grid-2" style="margin-bottom:14px;">
             <div>
               <label class="info-row-label">Kode Paket Soal</label>
               <select id="tSelPaket" class="anbk-select-box"></select>
             </div>
-            <div class="grid-2">
-              <div>
-                <label class="info-row-label">Durasi (Menit)</label>
-                <input id="tInpDurasi" type="number" class="anbk-select-box" value="60" min="5" max="240" />
-              </div>
-              <div>
-                <label class="info-row-label">Token (Kosong = Acak)</label>
-                <input id="tInpPin" type="text" maxlength="8" class="anbk-select-box" placeholder="Otomatis" />
-              </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div>
+              <label class="info-row-label">Durasi (Menit)</label>
+              <input id="tInpDurasi" type="number" class="anbk-select-box" value="60" min="5" max="240" />
+            </div>
+            <div>
+              <label class="info-row-label">Token (Kosong = Acak 1 Token Seragam)</label>
+              <input id="tInpPin" type="text" maxlength="8" class="anbk-select-box" placeholder="Otomatis" />
             </div>
           </div>
-          <button id="btnTCreate" class="btn-pill-blue" style="max-width:240px;" onclick="createNewSession()">
+
+          <button id="btnTCreate" class="btn-pill-blue" style="max-width:280px;" onclick="createNewSession()">
             Aktifkan Sesi Ujian
           </button>
         </div>
-      </details>
 
-      <details class="t-accordion" open>
-        <summary>Daftar Sesi Ujian (<span id="tCountSesi">0</span>)</summary>
-        <div class="t-accordion-body">
+        <div class="t-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h3 style="font-size:15.5px; font-weight:700;">Daftar Sesi Ujian (<span id="tCountSesi">0</span>)</h3>
+            <button id="btnCloseAllActive" type="button" class="btn-token-refresh hidden" style="background:#dc3545;" onclick="closeAllActiveSessions()">
+              Tutup Semua Sesi Aktif
+            </button>
+          </div>
           <div class="t-table-wrap">
             <table>
               <thead>
@@ -1990,34 +2371,40 @@
             </table>
           </div>
         </div>
-      </details>
+      </div>
 
-      <details class="t-accordion" open>
-        <summary>Rekap Nilai Siswa (<span id="tCountHasil">0</span>)</summary>
-        <div class="t-accordion-body">
-          <div class="grid-2" style="margin-bottom:10px;">
-            <select id="tFilterKelas" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Kelas</option></select>
-            <select id="tFilterMapel" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Mapel</option></select>
-          </div>
-          <div class="t-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Waktu Submit</th>
-                  <th>Kelas</th>
-                  <th>Nama Siswa</th>
-                  <th>Mapel</th>
-                  <th>Paket</th>
-                  <th>Benar / Salah</th>
-                  <th>Skor</th>
-                  <th>Pelanggaran</th>
-                </tr>
-              </thead>
-              <tbody id="tBodyHasil"></tbody>
-            </table>
-          </div>
+      <!-- ====================================================================
+           TAB 3: REKAP NILAI SISWA
+           ==================================================================== -->
+      <div id="tTabResults" class="t-card hidden anim-in">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h3 style="font-size:15.5px; font-weight:700;">Rekap Nilai Siswa (<span id="tCountHasil">0</span>)</h3>
+          <button type="button" class="btn-token-refresh" style="background:#198754;" onclick="exportResultsCsv()">
+            Unduh Rekap (CSV)
+          </button>
         </div>
-      </details>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <select id="tFilterKelas" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Kelas</option></select>
+          <select id="tFilterMapel" class="anbk-select-box" onchange="renderTResults()"><option value="">Semua Mapel</option></select>
+        </div>
+        <div class="t-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu Submit</th>
+                <th>Kelas</th>
+                <th>Nama Siswa</th>
+                <th>Mapel</th>
+                <th>Paket</th>
+                <th>Benar / Salah</th>
+                <th>Skor</th>
+                <th>Pelanggaran</th>
+              </tr>
+            </thead>
+            <tbody id="tBodyHasil"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2098,6 +2485,8 @@
     let timerInterval = null;
     let standbyClockInterval = null;
     let retrySubmitInterval = null;
+    let heartbeatInterval = null;
+    let lastHeartbeatSentAt = 0;
     let lastViolationAt = 0;
     let isSubmitting = false;
 
@@ -2480,6 +2869,7 @@
       attachExamSecurityListeners();
       navigateQuestion(examState.currentIndex || 0);
       startExamCountdown();
+      startStudentHeartbeatLoop();
 
       if (examState.pendingSubmit) {
         submitExamToServer(false);
@@ -2554,6 +2944,7 @@
       examState.answers[q.no] = letter;
       saveExamState();
       navigateQuestion(examState.currentIndex);
+      sendStudentHeartbeat(false);
     }
 
     function toggleCurrentDoubt() {
@@ -2693,6 +3084,7 @@
       examState.violations = (examState.violations || 0) + 1;
       saveExamState();
       playBeep();
+      sendStudentHeartbeat(true);
 
       if (examState.violations >= MAX_VIOLATIONS) {
         document.getElementById("violationOverlay").classList.add("hidden");
@@ -2778,6 +3170,7 @@
         if (!res.ok) throw new Error(res.error || "Server sibuk.");
 
         if (retrySubmitInterval) clearInterval(retrySubmitInterval);
+        if (heartbeatInterval) { clearInterval(heartbeatInterval); heartbeatInterval = null; }
         const sessionSnapshot = Object.assign({}, examState.session);
         localStorage.removeItem(STORAGE_KEY_EXAM);
         examState = null;
@@ -2833,9 +3226,60 @@
       if (examState) localStorage.setItem(STORAGE_KEY_EXAM, JSON.stringify(examState));
     }
 
+    function startStudentHeartbeatLoop() {
+      if (heartbeatInterval) clearInterval(heartbeatInterval);
+      sendStudentHeartbeat(true);
+      heartbeatInterval = setInterval(() => {
+        if (examState && !examState.pendingSubmit) {
+          sendStudentHeartbeat(true);
+        }
+      }, 25000);
+    }
+
+    function sendStudentHeartbeat(force) {
+      if (!examState || !examState.session || examState.pendingSubmit) return;
+      if (!navigator.onLine) return;
+
+      const now = Date.now();
+      if (!force && now - lastHeartbeatSentAt < 10000) return;
+      lastHeartbeatSentAt = now;
+
+      const s = examState.session;
+      const answeredCount = Object.keys(examState.answers || {}).length;
+      const totalQuestions = (examState.questions || []).length;
+      const currentNo = (examState.currentIndex || 0) + 1;
+      const remainingSec = examState.endTime
+        ? Math.max(0, Math.floor((examState.endTime - now) / 1000))
+        : (Number(s.durasi_menit) || 60) * 60;
+
+      // Fire-and-forget non-blocking agar tidak mengganggu kelancaran ujian siswa
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "exam_heartbeat",
+          id_sesi: s.id_sesi,
+          kelas: s.kelas,
+          nisn: s.nisn,
+          nama: s.nama,
+          mapel: s.mapel,
+          kode_paket: s.kode_paket,
+          answered_count: answeredCount,
+          total_questions: totalQuestions,
+          current_no: currentNo,
+          remaining_sec: remainingSec,
+          violations: examState.violations || 0
+        })
+      }).catch(() => {});
+    }
+
+
     /* ========================================================================
-       PORTAL GURU / PENGAWAS
+       PORTAL GURU / PENGAWAS (MULTI-KELAS CHECKLIST & KONTROL PESERTA LIVE)
        ======================================================================== */
+    let livePollInterval = null;
+    let activeTeacherTab = "live";
+
     function openTeacherPortal() {
       showOnlyScreen("teacherPortal", "teacher");
       const saved = sessionStorage.getItem(STORAGE_KEY_TEACHER);
@@ -2846,7 +3290,62 @@
     }
 
     function closeTeacherPortal() {
+      stopLivePolling();
       loadPublicInit(true);
+    }
+
+    function switchTeacherTab(tabName) {
+      activeTeacherTab = tabName;
+      const map = {
+        live: ["tTabLive", "tabBtnLive"],
+        sessions: ["tTabSessions", "tabBtnSessions"],
+        results: ["tTabResults", "tabBtnResults"]
+      };
+      Object.keys(map).forEach(k => {
+        const [panelId, btnId] = map[k];
+        document.getElementById(panelId).classList.toggle("hidden", k !== tabName);
+        document.getElementById(btnId).classList.toggle("active", k === tabName);
+      });
+
+      if (tabName === "live") {
+        fetchLiveParticipants(false);
+        startLivePolling();
+      } else {
+        stopLivePolling();
+      }
+    }
+
+    function startLivePolling() {
+      stopLivePolling();
+      const chk = document.getElementById("chkLiveAuto");
+      if (!chk || !chk.checked || !teacherData.password) return;
+      livePollInterval = setInterval(() => {
+        if (activeTeacherTab === "live" && teacherData.password && !document.hidden) {
+          fetchLiveParticipants(false);
+        }
+      }, 10000);
+    }
+
+    function stopLivePolling() {
+      if (livePollInterval) {
+        clearInterval(livePollInterval);
+        livePollInterval = null;
+      }
+    }
+
+    function toggleLiveAutoRefresh() {
+      const chk = document.getElementById("chkLiveAuto");
+      const pill = document.getElementById("liveAutoPill");
+      const txt = document.getElementById("liveAutoText");
+      if (chk && chk.checked) {
+        pill.classList.remove("paused");
+        txt.textContent = "Live • Auto-refresh 10 dtk";
+        startLivePolling();
+      } else {
+        pill.classList.add("paused");
+        txt.textContent = "Auto-refresh Dijeda";
+        stopLivePolling();
+      }
     }
 
     async function doTeacherLogin() {
@@ -2874,6 +3373,7 @@
         document.getElementById("tLoginCard").classList.add("hidden");
         document.getElementById("tDashboard").classList.remove("hidden");
         renderTeacherUI();
+        switchTeacherTab(activeTeacherTab);
       } catch (e) {
         err.textContent = "Gagal terhubung: " + e.message;
         err.classList.remove("hidden");
@@ -2892,17 +3392,55 @@
         if (res.ok) {
           teacherData = Object.assign({ password: teacherData.password }, res);
           renderTeacherUI();
-          showTToast("Soal, sesi, dan nilai terbaru berhasil disinkronkan.");
+          showTToast("Data soal, sesi, status peserta, dan nilai terbaru berhasil disinkronkan.");
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "↻ Sinkron Data";
+        btn.textContent = "↻ Sinkron Semua";
+      }
+    }
+
+    async function fetchLiveParticipants(manualClick) {
+      if (!teacherData.password) return;
+      const btn = document.getElementById("btnRefreshLive");
+      if (manualClick && btn) {
+        btn.disabled = true;
+        btn.textContent = "Memuat...";
+      }
+      try {
+        const res = await apiPost({ action: "teacher_live_status", password: teacherData.password });
+        if (res.ok) {
+          teacherData.liveParticipants = res.liveParticipants || [];
+          teacherData.server_now_ms = res.server_now_ms || Date.now();
+          teacherData.server_time_str = res.server_time_str || "";
+          renderLiveMonitorTable();
+        }
+      } finally {
+        if (manualClick && btn) {
+          btn.disabled = false;
+          btn.textContent = "↻ Refresh Live";
+        }
       }
     }
 
     function renderTeacherUI() {
       const classes = teacherData.classes || [];
-      document.getElementById("tSelKelas").innerHTML = classes.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+
+      // Render Checklist Multi-Kelas
+      const checkGrid = document.getElementById("tKelasChecklistGrid");
+      if (classes.length === 0) {
+        checkGrid.innerHTML = `<div style="font-size:12px; color:#6b7280;">Belum ada data kelas di tab Data_Siswa.</div>`;
+      } else {
+        checkGrid.innerHTML = classes.map(k => `
+          <label class="class-check-item" id="lbl_cls_${esc(k)}">
+            <input type="checkbox" name="tCheckKelas" value="${esc(k)}" onchange="updateSelectedClassesCount()" />
+            <span>Kelas ${esc(k)}</span>
+          </label>
+        `).join("");
+      }
+      updateSelectedClassesCount();
+
+      // Filter Rekap Nilai
       document.getElementById("tFilterKelas").innerHTML = `<option value="">Semua Kelas</option>` +
         classes.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
 
@@ -2917,6 +3455,35 @@
       onTeacherMapelChange();
       renderTSessions();
       renderTResults();
+      renderLiveMonitorTable();
+    }
+
+    function setAllClassCheckboxes(checked) {
+      document.querySelectorAll('input[name="tCheckKelas"]').forEach(cb => {
+        cb.checked = checked;
+      });
+      updateSelectedClassesCount();
+    }
+
+    function getSelectedClassesList() {
+      return Array.from(document.querySelectorAll('input[name="tCheckKelas"]:checked')).map(cb => cb.value);
+    }
+
+    function updateSelectedClassesCount() {
+      const boxes = document.querySelectorAll('input[name="tCheckKelas"]');
+      let count = 0;
+      boxes.forEach(cb => {
+        if (cb.checked) count++;
+        const lbl = cb.closest(".class-check-item");
+        if (lbl) lbl.classList.toggle("checked", cb.checked);
+      });
+      document.getElementById("tSelectedClassCount").textContent = count;
+      const btn = document.getElementById("btnTCreate");
+      if (btn && !btn.disabled) {
+        btn.textContent = count > 1
+          ? `Aktifkan Sesi (${count} Kelas Sekaligus)`
+          : "Aktifkan Sesi Ujian";
+      }
     }
 
     function onTeacherMapelChange() {
@@ -2931,25 +3498,29 @@
     }
 
     async function createNewSession() {
-      const kelas = document.getElementById("tSelKelas").value;
+      const selectedClasses = getSelectedClassesList();
       const mapel = document.getElementById("tSelMapel").value;
       const kodePaket = document.getElementById("tSelPaket").value;
       const durasi = document.getElementById("tInpDurasi").value;
       const pin = document.getElementById("tInpPin").value.trim();
 
-      if (!kelas || !mapel || !kodePaket) {
-        alert("Pilih Kelas, Mapel, dan Kode Paket terlebih dahulu.");
+      if (selectedClasses.length === 0) {
+        alert("Centang minimal 1 kelas terlebih dahulu.");
+        return;
+      }
+      if (!mapel || !kodePaket) {
+        alert("Pilih Mata Pelajaran dan Kode Paket soal terlebih dahulu.");
         return;
       }
 
       const btn = document.getElementById("btnTCreate");
       btn.disabled = true;
-      btn.textContent = "Mengaktifkan...";
+      btn.textContent = `Mengaktifkan (${selectedClasses.length} kelas)...`;
       try {
         const res = await apiPost({
           action: "teacher_create_session",
           password: teacherData.password,
-          kelas,
+          classes: selectedClasses,
           mapel,
           kode_paket: kodePaket,
           durasi_menit: durasi,
@@ -2961,13 +3532,20 @@
         }
         teacherData = Object.assign({ password: teacherData.password }, res);
         document.getElementById("tInpPin").value = "";
+        setAllClassCheckboxes(false);
         renderTSessions();
-        if (res.createdSession) {
-          showTToast(`Sesi aktif untuk Kelas ${res.createdSession.kelas} (${res.createdSession.mapel_label} - ${res.createdSession.kode_paket}). Token: ${res.createdSession.pin}`);
+        renderLiveMonitorTable();
+
+        if (res.createdSessions && res.createdSessions.length > 0) {
+          const first = res.createdSessions[0];
+          const kelasNames = res.createdSessions.map(x => x.kelas).join(", ");
+          showTToast(
+            `Berhasil mengaktifkan ${res.createdSessions.length} sesi untuk Kelas [${kelasNames}] — ${first.mapel_label} (${first.kode_paket}). Token Masuk: ${first.pin}`
+          );
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "Aktifkan Sesi Ujian";
+        updateSelectedClassesCount();
       }
     }
 
@@ -2981,12 +3559,46 @@
       if (res.ok) {
         teacherData = Object.assign({ password: teacherData.password }, res);
         renderTSessions();
+        renderLiveMonitorTable();
+      }
+    }
+
+    async function closeAllActiveSessions() {
+      const activeCount = (teacherData.sessions || []).filter(s => s.status === "AKTIF").length;
+      if (activeCount === 0) return;
+      if (!confirm(`Yakin ingin menutup semua (${activeCount}) sesi ujian yang sedang AKTIF?`)) return;
+
+      const btn = document.getElementById("btnCloseAllActive");
+      btn.disabled = true;
+      btn.textContent = "Menutup...";
+      try {
+        const res = await apiPost({
+          action: "teacher_close_all_active",
+          password: teacherData.password
+        });
+        if (res.ok) {
+          teacherData = Object.assign({ password: teacherData.password }, res);
+          renderTSessions();
+          renderLiveMonitorTable();
+          showTToast(`Seluruh (${activeCount}) sesi aktif telah ditutup.`);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Tutup Semua Sesi Aktif";
       }
     }
 
     function renderTSessions() {
       const list = teacherData.sessions || [];
+      const activeList = list.filter(s => s.status === "AKTIF");
       document.getElementById("tCountSesi").textContent = list.length;
+      document.getElementById("badgeActiveSessions").textContent = activeList.length;
+
+      const btnCloseAll = document.getElementById("btnCloseAllActive");
+      if (btnCloseAll) {
+        btnCloseAll.classList.toggle("hidden", activeList.length === 0);
+      }
+
       const tbody = document.getElementById("tBodySesi");
       if (list.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#6b7280;">Belum ada sesi ujian.</td></tr>`;
@@ -3012,10 +3624,128 @@
       }).join("");
     }
 
+    function isParticipantNeedsAttention(p, serverNowMs) {
+      if (p.status !== "MENGERJAKAN") return { needed: false, reason: "" };
+      const total = p.total_questions || 1;
+      const pct = (p.answered_count / total) * 100;
+      const lowTimeLowProgress = p.remaining_sec > 0 && p.remaining_sec <= 600 && pct < 50;
+      const staleSignal = p.updated_at_ms > 0 && (serverNowMs - p.updated_at_ms) > 120000;
+
+      if (lowTimeLowProgress) return { needed: true, reason: "Waktu Menipis" };
+      if (staleSignal) return { needed: true, reason: "Sinyal Terhenti >2m" };
+      return { needed: false, reason: "" };
+    }
+
+    function renderLiveMonitorTable() {
+      const allLive = teacherData.liveParticipants || [];
+      const serverNowMs = teacherData.server_now_ms || Date.now();
+      document.getElementById("liveLastUpdated").textContent =
+        "Update: " + (teacherData.server_time_str || formatNowTimeOnly());
+
+      // Populate filter kelas dari daftar kelas yang ada di liveParticipants
+      const selKelas = document.getElementById("liveFilterKelas");
+      const prevKelas = selKelas.value;
+      const uniqueClasses = Array.from(new Set(allLive.map(p => p.kelas))).sort();
+      selKelas.innerHTML = `<option value="">Semua Kelas Aktif (${uniqueClasses.length} kelas)</option>` +
+        uniqueClasses.map(k => `<option value="${esc(k)}">Kelas ${esc(k)}</option>`).join("");
+      if (uniqueClasses.includes(prevKelas)) selKelas.value = prevKelas;
+
+      const filterKelas = selKelas.value;
+      const filterStatus = document.getElementById("liveFilterStatus").value;
+      const queryNama = (document.getElementById("liveSearchNama").value || "").trim().toLowerCase();
+
+      // Hitung KPI berdasarkan filter kelas
+      const byClass = filterKelas ? allLive.filter(p => p.kelas === filterKelas) : allLive;
+      const workingCount = byClass.filter(p => p.status === "MENGERJAKAN").length;
+      const notStartedCount = byClass.filter(p => p.status === "BELUM_MASUK").length;
+      const doneCount = byClass.filter(p => p.status === "SELESAI").length;
+
+      document.getElementById("kpiTotal").textContent = byClass.length;
+      document.getElementById("kpiWorking").textContent = workingCount;
+      document.getElementById("kpiNotStarted").textContent = notStartedCount;
+      document.getElementById("kpiDone").textContent = doneCount;
+      document.getElementById("badgeLiveWorking").textContent = workingCount;
+
+      // Filter baris tabel
+      const filtered = byClass.filter(p => {
+        if (queryNama && !p.nama.toLowerCase().includes(queryNama)) return false;
+        if (filterStatus === "ATTENTION") {
+          return isParticipantNeedsAttention(p, serverNowMs).needed;
+        }
+        if (filterStatus && p.status !== filterStatus) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("tBodyLive");
+      if (allLive.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#6b7280; padding:20px;">Belum ada sesi ujian yang berstatus AKTIF. Silakan buka sesi terlebih dahulu di tab <strong>Buka &amp; Kelola Sesi</strong>.</td></tr>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#6b7280; padding:18px;">Tidak ada peserta yang sesuai dengan filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const total = p.total_questions || 0;
+        const pct = total > 0 ? Math.min(100, Math.round((p.answered_count / total) * 100)) : 0;
+        const attn = isParticipantNeedsAttention(p, serverNowMs);
+
+        let statusBadge = `<span class="st-badge idle">Belum Masuk</span>`;
+        if (p.status === "MENGERJAKAN") {
+          statusBadge = `<span class="st-badge working">Mengerjakan</span>`;
+          if (attn.needed) {
+            statusBadge += ` <span class="st-badge alert">${esc(attn.reason)}</span>`;
+          }
+        } else if (p.status === "SELESAI") {
+          statusBadge = `<span class="st-badge done">Selesai</span>`;
+        }
+
+        let fillClass = "progress-fill";
+        if (p.status === "SELESAI") fillClass += " done";
+        else if (attn.needed) fillClass += " warn";
+
+        const posisiText = p.status === "MENGERJAKAN"
+          ? `No. ${p.current_no}`
+          : (p.status === "SELESAI" ? "Selesai" : "-");
+
+        const sisaWaktuText = p.status === "SELESAI"
+          ? "00:00"
+          : formatSecondsShort(p.remaining_sec);
+
+        return `
+          <tr class="${attn.needed ? "row-attention" : ""}">
+            <td><strong>${esc(p.kelas)}</strong></td>
+            <td><strong>${esc(p.nama)}</strong></td>
+            <td>${esc(p.mapel_label)} (${esc(p.kode_paket)})</td>
+            <td>${statusBadge}</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="progress-track">
+                  <div class="${fillClass}" style="width:${pct}%"></div>
+                </div>
+                <span style="font-weight:700; font-size:12px;">${p.answered_count}/${total}</span>
+                <span style="color:#64748b; font-size:11px;">(${pct}%)</span>
+              </div>
+            </td>
+            <td>${posisiText}</td>
+            <td style="font-variant-numeric:tabular-nums; font-weight:600; ${p.status === "MENGERJAKAN" && p.remaining_sec <= 300 ? "color:#dc2626;" : ""}">
+              ${sisaWaktuText}
+            </td>
+            <td style="color:#64748b; font-size:11.5px;">${esc(p.updated_str || "-")}</td>
+            <td>${p.violations > 0 ? `<span style="color:#dc2626; font-weight:700;">${p.violations}x</span>` : "0"}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
     function renderTResults() {
       const fk = document.getElementById("tFilterKelas").value;
       const fm = document.getElementById("tFilterMapel").value;
-      const filtered = (teacherData.results || []).filter(r => (!fk || r.kelas === fk) && (!fm || r.mapel === fm));
+      const allResults = teacherData.results || [];
+      document.getElementById("badgeTotalResults").textContent = allResults.length;
+
+      const filtered = allResults.filter(r => (!fk || r.kelas === fk) && (!fm || r.mapel === fm));
       document.getElementById("tCountHasil").textContent = filtered.length;
       const tbody = document.getElementById("tBodyHasil");
       if (filtered.length === 0) {
@@ -3036,10 +3766,56 @@
       `).join("");
     }
 
+    function exportResultsCsv() {
+      const fk = document.getElementById("tFilterKelas").value;
+      const fm = document.getElementById("tFilterMapel").value;
+      const rows = (teacherData.results || []).filter(r => (!fk || r.kelas === fk) && (!fm || r.mapel === fm));
+      if (rows.length === 0) {
+        alert("Tidak ada data nilai untuk diunduh.");
+        return;
+      }
+      const header = ["Waktu_Submit", "Kelas", "NISN", "Nama_Siswa", "Mapel", "Kode_Paket", "Benar", "Salah", "Skor", "Pelanggaran"];
+      const csvLines = [header.join(",")].concat(rows.map(r => [
+        `"${String(r.waktu_submit).replace(/"/g, '""')}"`,
+        `"${String(r.kelas).replace(/"/g, '""')}"`,
+        `"${String(r.nisn || "").replace(/"/g, '""')}"`,
+        `"${String(r.nama).replace(/"/g, '""')}"`,
+        `"${String(r.mapel_label).replace(/"/g, '""')}"`,
+        `"${String(r.kode_paket).replace(/"/g, '""')}"`,
+        r.benar,
+        r.salah,
+        r.skor,
+        r.pelanggaran
+      ].join(",")));
+
+      const blob = new Blob(["﻿" + csvLines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Rekap_Simulasi_TKA${fk ? "_" + fk : ""}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
     function showTToast(msg) {
       const box = document.getElementById("tToast");
       box.textContent = msg;
       box.classList.remove("hidden");
+    }
+
+    function formatSecondsShort(sec) {
+      const s = Math.max(0, Math.floor(Number(sec) || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function formatNowTimeOnly() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
     }
 
     /* ========================================================================
