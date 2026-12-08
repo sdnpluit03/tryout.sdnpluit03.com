@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Simulasi TKA — SDN Pluit 03</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -80,7 +81,7 @@
       flex-shrink: 0;
     }
 
-    /* Aksen poligon geometris di kiri header seperti screenshot 2-8 */
+    /* Aksen poligon geometris di kiri header */
     .anbk-header::before {
       content: "";
       position: absolute;
@@ -111,14 +112,23 @@
     }
 
     .emblem-circle {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: #fff;
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
       flex-shrink: 0;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .emblem-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .header-title {
@@ -187,7 +197,7 @@
     }
 
     /* ========================================================================
-       STEP 1: HALAMAN AWAL SIMULASI TKA (Persis 1.png)
+       STEP 1: HALAMAN AWAL SIMULASI TKA
        ======================================================================== */
     .landing-main {
       flex: 1;
@@ -308,6 +318,7 @@
       background: #ffffff;
       color: #4b5563;
       font-size: 11.5px;
+      font-weight: 500;
       padding: 9px 24px;
       border-radius: 999px;
       margin-top: 24px;
@@ -315,7 +326,7 @@
     }
 
     /* ========================================================================
-       STEP 2: LOGIN PESERTA (Persis 2.png — Pilihan Kelas & Nama Siswa)
+       STEP 2: LOGIN PESERTA — PILIH NAMA SISWA
        ======================================================================== */
     .center-stage {
       flex: 1;
@@ -415,7 +426,7 @@
     .link-back-subtle:hover { color: var(--anbk-blue); text-decoration: underline; }
 
     /* ========================================================================
-       STEP 3: KONFIRMASI DATA PESERTA + TOKEN POJOK KIRI ATAS (Persis 3.png)
+       STEP 3: KONFIRMASI DATA PESERTA + TOKEN POJOK KIRI ATAS
        ======================================================================== */
     .step3-wrapper {
       width: 100%;
@@ -523,7 +534,7 @@
     }
 
     /* ========================================================================
-       STEP 4: KONFIRMASI TES (Persis 4.png)
+       STEP 4: KONFIRMASI TES
        ======================================================================== */
     .confirm-test-card {
       background: #ffffff;
@@ -542,7 +553,7 @@
     }
 
     /* ========================================================================
-       STEP 5: HALAMAN SOAL UJIAN ANBK (Persis 5.png & 6.png)
+       STEP 5: HALAMAN SOAL UJIAN ANBK
        ======================================================================== */
     .exam-shell {
       flex: 1;
@@ -798,7 +809,7 @@
       display: block;
     }
 
-    /* Bar Navigasi Bawah (Persis 5.png) */
+    /* Bar Navigasi Bawah */
     .exam-bottom-bar {
       display: flex;
       align-items: center;
@@ -898,7 +909,7 @@
     }
 
     /* ========================================================================
-       MODAL DAFTAR SOAL (Persis 6.png)
+       MODAL DAFTAR SOAL
        ======================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1002,7 +1013,7 @@
     }
 
     /* ========================================================================
-       STEP 6: KONFIRMASI SELESAI TES (Persis 7.png)
+       STEP 6: KONFIRMASI TES SELESAI
        ======================================================================== */
     .finish-confirm-card {
       background: #ffffff;
@@ -1078,7 +1089,7 @@
     }
 
     /* ========================================================================
-       STEP 7: REVIU HASIL SIMULASI (Persis 8.png & 9.png)
+       STEP 7: REVIU HASIL SIMULASI
        ======================================================================== */
     .review-page-bg {
       background-color: #3a71a8;
@@ -1257,7 +1268,7 @@
     }
 
     /* ========================================================================
-       DASHBOARD GURU / PENGAWAS (Minimalis & Expandable)
+       DASHBOARD GURU / PENGAWAS
        ======================================================================== */
     .teacher-container {
       max-width: 1060px;
@@ -1370,9 +1381,9 @@
   <!-- HEADER UTAMA -->
   <header id="appHeader" class="anbk-header anbk-header-landing">
     <div class="header-brand">
-      <div class="emblem-circle" aria-hidden="true">
-        <!-- Ikon Pendidikan / Sekolah -->
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <div class="emblem-circle">
+        <img id="schoolLogoImg" src="logo.png" alt="Logo SDN Pluit 03" onerror="handleLogoFallback(this)" />
+        <svg id="schoolLogoFallback" class="hidden" width="26" height="26" viewBox="0 0 24 24" fill="none">
           <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3Z" fill="#2d629b"/>
           <path d="M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" fill="#3b76b2"/>
         </svg>
@@ -1383,7 +1394,7 @@
       </div>
     </div>
 
-    <!-- Identitas Siswa Kanan Atas (Tampil di Step 3 s.d. 7 persis ANBK) -->
+    <!-- Identitas Siswa Kanan Atas (Tampil di Step 3 s.d. 7) -->
     <div id="headerUserBadge" class="header-right-user hidden">
       <div class="user-label-text">
         <div id="headerUserText">6A - PESERTA TKA</div>
@@ -1402,7 +1413,7 @@
   </header>
 
   <!-- ======================================================================
-       STEP 1: HALAMAN AWAL PILIH KELAS, MAPEL & PAKET SOAL (Persis 1.png)
+       STEP 1: HALAMAN AWAL PILIH KELAS, MAPEL & PAKET SOAL
        ====================================================================== -->
   <main id="step1Landing" class="landing-main anim-in">
     <div class="landing-card">
@@ -1454,12 +1465,12 @@
     </div>
 
     <div class="footer-pill">
-      Simulasi TKA — SDN Pluit 03 (tryout.sdnpluit03.com)
+      Simulasi TKA — SDN Pluit 03 (by Zaq)
     </div>
   </main>
 
   <!-- ======================================================================
-       STEP 2: LOGIN PESERTA — PILIH NAMA SISWA (Persis 2.png)
+       STEP 2: LOGIN PESERTA — PILIH NAMA SISWA
        ====================================================================== -->
   <section id="step2Login" class="center-stage hidden anim-in">
     <div class="login-box-anbk">
@@ -1497,11 +1508,11 @@
   </section>
 
   <!-- ======================================================================
-       STEP 3: KONFIRMASI DATA PESERTA + TOKEN DI KIRI ATAS (Persis 3.png)
+       STEP 3: KONFIRMASI DATA PESERTA + TOKEN DI KIRI ATAS
        ====================================================================== -->
   <section id="step3ConfirmData" class="hidden anim-in" style="flex:1;">
     <div class="step3-wrapper">
-      <!-- Kotak Token Pojok Kiri Atas persis screenshot 3.png -->
+      <!-- Kotak Token Pojok Kiri Atas -->
       <div class="token-banner-card">
         <div class="token-banner-text">
           Token : <span id="s3TokenDisplay" class="token-banner-code">------</span>
@@ -1511,7 +1522,7 @@
         </button>
       </div>
 
-      <!-- Kartu Kanan: Konfirmasi Data Peserta (Tanpa TTL) -->
+      <!-- Kartu Kanan: Konfirmasi Data Peserta -->
       <div class="confirm-participant-card">
         <h2>Konfirmasi data Peserta</h2>
 
@@ -1545,7 +1556,7 @@
   </section>
 
   <!-- ======================================================================
-       STEP 4: KONFIRMASI TES (Persis 4.png)
+       STEP 4: KONFIRMASI TES
        ====================================================================== -->
   <section id="step4ConfirmTest" class="center-stage hidden anim-in">
     <div class="confirm-test-card">
@@ -1578,7 +1589,7 @@
   </section>
 
   <!-- ======================================================================
-       STEP 5: RUANG UJIAN ANBK (Persis 5.png & 6.png)
+       STEP 5: RUANG UJIAN ANBK
        ====================================================================== -->
   <section id="step5Exam" class="exam-shell hidden">
     <!-- Banner antrean offline jika internet sekolah terputus saat submit -->
@@ -1634,7 +1645,7 @@
         </div>
       </div>
 
-      <!-- Bar Navigasi Bawah (Persis 5.png) -->
+      <!-- Bar Navigasi Bawah -->
       <div class="exam-bottom-bar">
         <button id="btnExPrev" type="button" class="btn-nav-prev" onclick="navigateQuestion(examState.currentIndex - 1)">
           <span>◀</span> Soal sebelumnya
@@ -1657,7 +1668,7 @@
   </section>
 
   <!-- ======================================================================
-       STEP 6: KONFIRMASI TES SELESAI (Persis 7.png)
+       STEP 6: KONFIRMASI TES SELESAI
        ====================================================================== -->
   <section id="step6ConfirmFinish" class="center-stage hidden anim-in">
     <div class="finish-confirm-card">
@@ -1679,7 +1690,7 @@
   </section>
 
   <!-- ======================================================================
-       STEP 7: REVIU HASIL SIMULASI (Persis 8.png & 9.png)
+       STEP 7: REVIU HASIL SIMULASI
        ====================================================================== -->
   <section id="step7Review" class="review-page-bg hidden">
     <div class="review-card-main anim-in">
@@ -1707,7 +1718,7 @@
       </div>
       <div id="revTableBody"></div>
 
-      <!-- Footer Bawah Kartu Reviu (Persis 9.png) -->
+      <!-- Footer Bawah Kartu Reviu -->
       <div class="review-bottom-bar">
         <div class="total-soal-box">
           <div class="total-soal-icon">
@@ -1726,7 +1737,7 @@
     </div>
 
     <div class="footer-pill">
-      Simulasi TKA — SDN Pluit 03
+      Simulasi TKA — SDN Pluit 03 (by Zaq)
     </div>
   </section>
 
@@ -1848,7 +1859,7 @@
     </div>
   </section>
 
-  <!-- MODAL DAFTAR SOAL (Persis 6.png) -->
+  <!-- MODAL DAFTAR SOAL -->
   <div id="daftarSoalModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDaftarSoalModal()">
     <div class="daftar-soal-modal">
       <div class="modal-header-row">
@@ -1899,7 +1910,7 @@
   <script>
     /**
      * ========================================================================
-     * TEMPEL URL WEB APP APPS SCRIPT (/exec) DI DALAM TANDA KUTIP DI BAWAH
+     * KONFIGURASI URL WEB APP APPS SCRIPT (/exec)
      * ========================================================================
      */
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsHqSeIzXkkLgtgvGKH1oaOewZ4z4xSzqIIsfwOqhZ4-DzCizkcV-wjVCW0ZbqjoSx/exec";
@@ -1953,6 +1964,12 @@
       loadPublicInit(false);
     });
 
+    function handleLogoFallback(imgEl) {
+      imgEl.classList.add("hidden");
+      const fb = document.getElementById("schoolLogoFallback");
+      if (fb) fb.classList.remove("hidden");
+    }
+
     function showOnlyScreen(screenId, mode) {
       const allIds = [
         "step1Landing",
@@ -1989,7 +2006,6 @@
         userBadge.classList.add("hidden");
         btnGuru.classList.add("hidden");
       } else {
-        // Step 3, 4, 5, 6, 7: Header ANBK dengan identitas peserta di kanan atas
         header.classList.remove("anbk-header-landing");
         userBadge.classList.remove("hidden");
         btnGuru.classList.add("hidden");
@@ -2021,13 +2037,6 @@
       const s1Kelas = document.getElementById("s1Kelas");
       const errBox = document.getElementById("step1Error");
       errBox.classList.add("hidden");
-
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_URL")) {
-        s1Kelas.innerHTML = `<option value="">-- URL Apps Script belum diatur --</option>`;
-        errBox.textContent = "Tempel URL Web App Apps Script (/exec) pada variabel APPS_SCRIPT_URL di index.html.";
-        errBox.classList.remove("hidden");
-        return;
-      }
 
       try {
         const data = await apiGet("init", nocache);
@@ -2072,7 +2081,6 @@
         return;
       }
 
-      // Ambil daftar unik mapel yang sedang aktif untuk kelas ini
       const seenMapel = {};
       const mapelOpts = [];
       activeForClass.forEach(s => {
@@ -2136,7 +2144,6 @@
         nama: ""
       };
 
-      // Siapkan Step 2
       document.getElementById("s2KelasInfo").value = `Kelas ${sesi.kelas} — ${sesi.mapel_label} (${sesi.kode_paket})`;
       const students = initData.siswaByClass[sesi.kelas] || [];
       const s2Nama = document.getElementById("s2NamaSiswa");
@@ -2236,7 +2243,6 @@
           return;
         }
 
-        // Acak urutan soal unik per siswa (Fisher-Yates)
         const shuffledQuestions = shuffleArray(res.questions);
 
         examState = {
@@ -2251,7 +2257,6 @@
           pendingSubmit: false
         };
 
-        // Tampilkan Step 4: Konfirmasi Tes (persis 4.png)
         document.getElementById("s4NamaTes").textContent = `${res.session.mapel_label} (${res.session.kode_paket})`;
         document.getElementById("s4WaktuTes").textContent = formatNowIndonesian();
         document.getElementById("s4AlokasiWaktu").textContent = `${res.session.durasi_menit} Menit`;
@@ -2347,11 +2352,9 @@
         `;
       }).join("");
 
-      // Update status tombol Ragu-ragu
       const isDoubt = !!examState.doubts[q.no];
       document.getElementById("raguCheckMark").textContent = isDoubt ? "✓" : "";
 
-      // Update tombol Sebelumnya / Berikutnya / Selesai Tes
       document.getElementById("btnExPrev").disabled = index === 0;
       const isLast = index === total - 1;
       document.getElementById("btnExNext").classList.toggle("hidden", isLast);
