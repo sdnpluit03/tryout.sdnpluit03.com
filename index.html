@@ -2746,6 +2746,118 @@
       color: #ffffff;
     }
 
+
+    /* ========================================================================
+       V7 MATH NOTATION: STACKED FRACTIONS (TURUN KE BAWAH), SUPERSCRIPT & SQRT
+       ======================================================================== */
+    .math-mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    .math-whole {
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.08;
+      font-size: 0.84em;
+      margin: 0 3px;
+      text-align: center;
+    }
+
+    .math-frac .math-num {
+      display: block;
+      padding: 0 3px 1px;
+      border-bottom: 1.5px solid currentColor;
+      width: 100%;
+    }
+
+    .math-frac .math-den {
+      display: block;
+      padding: 1px 3px 0;
+      width: 100%;
+    }
+
+    .q-body-text sup,
+    .anbk-opt-label sup,
+    .anbk-cat-table sup,
+    .stimulus-text-box sup,
+    .rev-line-item sup,
+    .math-live-preview sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.48em;
+      font-weight: 600;
+    }
+
+    .math-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: baseline;
+      margin: 0 2px;
+    }
+
+    .math-sqrt .math-radic {
+      font-weight: 600;
+      padding-right: 1px;
+    }
+
+    .math-sqrt .math-radicand {
+      border-top: 1.4px solid currentColor;
+      padding: 0 2px;
+    }
+
+    .math-toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .math-chip-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .math-chip-btn:hover {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    .math-live-preview {
+      background: #f8fafc;
+      border: 1px dashed #93c5fd;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #0f172a;
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+
     .violation-card {
       background: #fff;
       border-radius: 16px;
@@ -3650,7 +3762,8 @@
               <strong>Format Penulisan di Word (.docx) atau Teks Paste:</strong>
               <ul style="margin: 6px 0 0 18px; line-height: 1.65;">
                 <li><strong>PG Sederhana:</strong> Nomor soal <code>1.</code>, opsi <code>A.</code>–<code>D.</code>, lalu <code>Kunci: B</code></li>
-                <li><strong>PG Kompleks MCMA (&gt;1 jawaban):</strong> Tulis beberapa huruf di kunci $ightarrow$ <code>Kunci: A, C</code></li>
+                <li><strong>PG Kompleks MCMA (&gt;1 jawaban):</strong> Tulis beberapa huruf di kunci $
+ightarrow$ <code>Kunci: A, C</code></li>
                 <li><strong>PG Kompleks Kategori:</strong> Tambahkan <code>Kategori: Benar | Salah</code> dan <code>Kunci: A=Benar, B=Salah, C=Benar</code></li>
                 <li><strong>Soal Grup (Wacana Bersama):</strong> Apit teks bacaan dengan <code>[STIMULUS]</code> ... <code>[/STIMULUS]</code> sebelum nomor-nomor soalnya, dan tutup dengan <code>[/GRUP]</code> setelah soal terakhir grup tersebut.</li>
               </ul>
@@ -4324,7 +4437,7 @@ Kunci: A, C
         ansPane.classList.add("with-divider");
 
         if (hasStimText) {
-          stimTextEl.textContent = q.teks_stimulus;
+          stimTextEl.innerHTML = renderMathHtml(q.teks_stimulus);
           stimTextEl.classList.remove("hidden");
         } else {
           stimTextEl.textContent = "";
@@ -4367,7 +4480,7 @@ Kunci: A, C
       }
       stripEl.innerHTML = stripHtml;
 
-      document.getElementById("exQuestionText").textContent = q.pertanyaan;
+      document.getElementById("exQuestionText").innerHTML = renderMathHtml(q.pertanyaan);
 
       const rawAns = examState.answers[q.no] || "";
       const keys = ["A", "B", "C", "D"];
@@ -4386,7 +4499,7 @@ Kunci: A, C
             <div class="anbk-option-row ${isSel ? "selected" : ""}" onclick="toggleMcmaAnswer('${k}')">
               <div class="anbk-checkbox">${isSel ? "✓" : ""}</div>
               <div class="anbk-opt-label">
-                <div>${esc(opt.text)}</div>
+                <div>${renderMathHtml(opt.text)}</div>
                 ${imgTag}
               </div>
             </div>
@@ -4411,7 +4524,7 @@ Kunci: A, C
           return `
             <tr>
               <td>
-                <div>${esc(opt.text)}</div>
+                <div>${renderMathHtml(opt.text)}</div>
                 ${imgTag}
               </td>
               <td class="cat-choice-cell ${is1 ? "chosen" : ""}" onclick="chooseCategoryRow('${k}', '${esc(label1)}')">
@@ -4452,7 +4565,7 @@ Kunci: A, C
             <div class="anbk-option-row ${isSel ? "selected" : ""}" onclick="chooseAnswer('${k}')">
               <div class="anbk-radio"></div>
               <div class="anbk-opt-label">
-                <div>${esc(opt.text)}</div>
+                <div>${renderMathHtml(opt.text)}</div>
                 ${imgTag}
               </div>
             </div>
@@ -4787,10 +4900,10 @@ Kunci: A, C
 
         const ansHtml = ansLines.map(ln => {
           const obj = typeof ln === "string" ? { text: ln, ok: item.is_correct } : ln;
-          return `<div class="rev-line-item ${obj.ok ? "" : "wrong"}">${esc(obj.text)}</div>`;
+          return `<div class="rev-line-item ${obj.ok ? "" : "wrong"}">${renderMathHtml(obj.text)}</div>`;
         }).join("");
 
-        const keyHtml = keyLines.map(kStr => `<div class="rev-line-item">${esc(kStr)}</div>`).join("");
+        const keyHtml = keyLines.map(kStr => `<div class="rev-line-item">${renderMathHtml(kStr)}</div>`).join("");
 
         return `
           <div class="review-table-row">
@@ -5750,7 +5863,7 @@ Kunci: A, C
             </div>
 
             <div style="font-size:11.5px; color:#1d4ed8; font-weight:600; margin-bottom:8px;">
-              Isi 3 atau 4 pernyataan di bawah ini (baris D boleh dikosongkan jika hanya 3 pernyataan), lalu klik kunci tiap baris:
+              Isi 1 sampai 4 pernyataan di bawah ini (baris B, C, D boleh dikosongkan jika hanya 1 pernyataan), lalu klik kunci tiap baris:
             </div>
 
             <div style="display:flex; flex-direction:column; gap:8px;">
@@ -5762,7 +5875,7 @@ Kunci: A, C
                 return `
                   <div class="preview-opt-item ${chosen ? "is-key" : ""}" style="justify-content:space-between;">
                     <span style="font-weight:800; font-size:12px; color:#334155; width:20px;">${l}.</span>
-                    <input type="text" class="preview-opt-input" value="${esc(sq[fText])}" placeholder="Tulis pernyataan ${l}${l === "D" ? " (opsional)" : ""}..." oninput="updateSubQField(${idx}, '${fText}', this.value)" />
+                    <input type="text" class="preview-opt-input" value="${esc(sq[fText])}" placeholder="Tulis pernyataan ${l}${l !== "A" ? " (opsional)" : ""}..." oninput="updateSubQField(${idx}, '${fText}', this.value)" />
                     <div class="cat-toggle-pair">
                       <button type="button" class="cat-toggle-btn ${is1 ? "selected-1" : ""}" onclick="setSubQCatRowChoice(${idx}, '${l}', '${esc(l1)}')">${esc(l1)}</button>
                       <button type="button" class="cat-toggle-btn ${is2 ? "selected-2" : ""}" onclick="setSubQCatRowChoice(${idx}, '${l}', '${esc(l2)}')">${esc(l2)}</button>
@@ -5788,8 +5901,24 @@ Kunci: A, C
             ${typeCardsHtml}
 
             <div style="margin-bottom:10px;">
-              <label class="t-field-label">Teks Pertanyaan</label>
-              <textarea class="preview-q-textarea" placeholder="Ketik pertanyaan soal di sini..." oninput="updateSubQField(${idx}, 'pertanyaan', this.value)">${esc(sq.pertanyaan)}</textarea>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+                <label class="t-field-label" style="margin:0;">Teks Pertanyaan</label>
+                <div class="math-toolbar-row" style="margin:0;">
+                  <span style="font-size:10.5px; color:#64748b;">Sisipkan simbol:</span>
+                  <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '1/2')">Pecahan 1/2</button>
+                  <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '1 3/4')">Campuran 1 3/4</button>
+                  <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '^2')">Kuadrat ^2</button>
+                  <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '^3')">Kubik ^3</button>
+                  <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '√(144)')">Akar √</button>
+                  <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '×')">×</button>
+                  <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '÷')">÷</button>
+                </div>
+              </div>
+              <textarea id="subQTextarea_${idx}" class="preview-q-textarea" placeholder="Ketik pertanyaan soal di sini... (Contoh: Hasil dari 1 1/2 + 3/4 adalah ... atau Luas persegi 5^2 cm2)" oninput="onSubQQuestionInput(${idx}, this.value)">${esc(sq.pertanyaan)}</textarea>
+              <div id="subQMathPreview_${idx}" class="math-live-preview ${hasMathNotation(sq.pertanyaan) ? "" : "hidden"}">
+                <div style="font-size:10.5px; font-weight:700; color:#1d4ed8; margin-bottom:2px;">Pratinjau Tampilan Matematika di Layar Siswa:</div>
+                <div id="subQMathPreviewBody_${idx}">${renderMathHtml(sq.pertanyaan)}</div>
+              </div>
             </div>
 
             ${singleImgSection}
@@ -5829,22 +5958,33 @@ Kunci: A, C
         let finalCatLabel = "";
 
         if (sq.tipe_soal === "PG") {
-          if (!sq.opsi_a.trim() || !sq.opsi_b.trim() || !sq.opsi_c.trim() || !sq.opsi_d.trim()) {
-            alert(`${labelIdx}: Lengkapi keempat pilihan A, B, C, dan D.`);
+          const filledPg = ["A", "B", "C", "D"].filter(k => sq["opsi_" + k.toLowerCase()].trim() !== "" || sq["gambar_" + k.toLowerCase()]);
+          if (filledPg.length < 2) {
+            alert(`${labelIdx}: Isi minimal 2 pilihan jawaban (misal A dan B).`);
             return;
           }
           if (!sq.kunci_pg) {
-            alert(`${labelIdx}: Klik salah satu huruf (A/B/C/D) untuk menentukan kunci jawaban.`);
+            alert(`${labelIdx}: Klik salah satu huruf (${filledPg.join("/")}) untuk menentukan kunci jawaban.`);
+            return;
+          }
+          if (!filledPg.includes(sq.kunci_pg)) {
+            alert(`${labelIdx}: Pilihan ${sq.kunci_pg} masih kosong, pilih kunci dari opsi yang sudah diisi.`);
             return;
           }
           finalKunci = sq.kunci_pg;
         } else if (sq.tipe_soal === "MCMA") {
-          if (!sq.opsi_a.trim() || !sq.opsi_b.trim() || !sq.opsi_c.trim() || !sq.opsi_d.trim()) {
-            alert(`${labelIdx}: Lengkapi keempat opsi A, B, C, dan D.`);
+          const filledMcma = ["A", "B", "C", "D"].filter(k => sq["opsi_" + k.toLowerCase()].trim() !== "" || sq["gambar_" + k.toLowerCase()]);
+          if (filledMcma.length < 2) {
+            alert(`${labelIdx}: Isi minimal 2 opsi untuk soal MCMA.`);
             return;
           }
           if (sq.kunci_mcma.length === 0) {
-            alert(`${labelIdx}: Centang minimal satu huruf (A/B/C/D) sebagai kunci jawaban MCMA.`);
+            alert(`${labelIdx}: Centang minimal satu huruf (${filledMcma.join("/")}) sebagai kunci jawaban MCMA.`);
+            return;
+          }
+          const emptyKey = sq.kunci_mcma.find(k => !filledMcma.includes(k));
+          if (emptyKey) {
+            alert(`${labelIdx}: Opsi ${emptyKey} yang dicentang masih kosong.`);
             return;
           }
           finalKunci = sq.kunci_mcma.join(", ");
@@ -5858,8 +5998,8 @@ Kunci: A, C
           finalCatLabel = `${l1}|${l2}`;
 
           const filledRows = ["A", "B", "C", "D"].filter(k => sq["opsi_" + k.toLowerCase()].trim() !== "");
-          if (filledRows.length < 2) {
-            alert(`${labelIdx}: Isi minimal 2 pernyataan untuk soal kategori.`);
+          if (filledRows.length < 1) {
+            alert(`${labelIdx}: Isi minimal 1 pernyataan untuk soal kategori.`);
             return;
           }
           for (const k of filledRows) {
@@ -6439,16 +6579,20 @@ Kunci: A, C
 
       if (tipe === "KATEGORI") {
         const filled = ["A", "B", "C", "D"].filter(k => (q["opsi_" + k.toLowerCase()] || "").trim() !== "");
-        if (filled.length < 2) errors.push("Minimal 2 pernyataan");
+        if (filled.length < 1) errors.push("Minimal 1 pernyataan");
         const kMap = parseCategoryMapClient(q.kunci);
         const missingKeys = filled.filter(k => !kMap[k]);
         if (missingKeys.length > 0) errors.push("Kunci baris " + missingKeys.join(",") + " belum dipilih");
       } else if (tipe === "MCMA") {
-        if (!q.opsi_a || !q.opsi_b || !q.opsi_c || !q.opsi_d) errors.push("Opsi A–D belum lengkap");
+        const filled = ["A", "B", "C", "D"].filter(k => (q["opsi_" + k.toLowerCase()] || "").trim() !== "" || q["gambar_" + k.toLowerCase()]);
+        if (filled.length < 2) errors.push("Minimal 2 opsi");
         if (parseLetterListClient(q.kunci).length === 0) errors.push("Kunci MCMA belum dipilih");
       } else {
-        if (!q.opsi_a || !q.opsi_b || !q.opsi_c || !q.opsi_d) errors.push("Opsi A–D belum lengkap");
-        if (!["A", "B", "C", "D"].includes(String(q.kunci || "").toUpperCase())) errors.push("Kunci belum dipilih");
+        const filled = ["A", "B", "C", "D"].filter(k => (q["opsi_" + k.toLowerCase()] || "").trim() !== "" || q["gambar_" + k.toLowerCase()]);
+        if (filled.length < 2) errors.push("Minimal 2 pilihan");
+        const k = String(q.kunci || "").toUpperCase();
+        if (!["A", "B", "C", "D"].includes(k)) errors.push("Kunci belum dipilih");
+        else if (!filled.includes(k)) errors.push("Opsi kunci " + k + " kosong");
       }
       return errors;
     }
@@ -6580,6 +6724,7 @@ Kunci: A, C
 
             ${stimPreview}
             <textarea class="preview-q-textarea" placeholder="Teks pertanyaan..." oninput="updateDraftField(${idx}, 'pertanyaan', this.value)">${esc(q.pertanyaan)}</textarea>
+            ${hasMathNotation(q.pertanyaan) ? `<div class="math-live-preview"><span style="font-size:10.5px; font-weight:700; color:#1d4ed8;">Pratinjau Matematika: </span>${renderMathHtml(q.pertanyaan)}</div>` : ""}
             ${imgBlock}
             ${optsEditorHtml}
           </div>
@@ -6898,6 +7043,86 @@ Kunci: A, C
       if (!src) return;
       document.getElementById("zoomImgTarget").src = src;
       document.getElementById("zoomModal").classList.remove("hidden");
+    }
+
+    function hasMathNotation(str) {
+      const s = String(str || "");
+      return /(?<![\d\/])\d+\/\d+(?![\d\/])/.test(s) ||
+             /\\frac\{/.test(s) ||
+             /\^\{?[0-9a-zA-Z+\-]+\}?/.test(s) ||
+             /\b(?:cm|m|km|dm|mm)[23]\b/.test(s) ||
+             /√/.test(s) ||
+             /\\sqrt\{/.test(s);
+    }
+
+    /**
+     * Mengubah penulisan matematika standar guru menjadi tampilan visual Pusmendik:
+     * - Pecahan biasa (1/2, 11/30) & campuran (1 3/4) -> pecahan bertingkat vertikal
+     * - Pangkat / kuadrat (x^2, 5^2, 10^3, cm^2, cm2, 2^{10}) -> superscript
+     * - Akar kuadrat (√144, √(144), \sqrt{144}) -> simbol akar dengan garis atas
+     * Aman dari XSS karena teks di-escape HTML terlebih dahulu.
+     */
+    function renderMathHtml(rawStr) {
+      let s = esc(rawStr);
+      if (!s) return "";
+
+      // 1. LaTeX-style \frac{pembilang}{penyebut}
+      s = s.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, (_, num, den) => {
+        return `<span class="math-frac"><span class="math-num">${num}</span><span class="math-den">${den}</span></span>`;
+      });
+
+      // 2. Pecahan campuran: "1 3/4" -> bilangan bulat + pecahan bertingkat
+      s = s.replace(/(?<![\d\/])\b(\d+)\s+(\d+)\/(\d+)\b(?![\d\/])/g, (_, whole, num, den) => {
+        return `<span class="math-mixed"><span class="math-whole">${whole}</span><span class="math-frac"><span class="math-num">${num}</span><span class="math-den">${den}</span></span></span>`;
+      });
+
+      // 3. Pecahan biasa: "1/2", "11/30" (mengabaikan tanggal seperti 17/08/2026)
+      s = s.replace(/(?<![\d\/])\b(\d+)\/(\d+)\b(?![\d\/])/g, (_, num, den) => {
+        return `<span class="math-frac"><span class="math-num">${num}</span><span class="math-den">${den}</span></span>`;
+      });
+
+      // 4. Pangkat dengan kurung kurawal: "2^{10}", "(a+b)^{2}"
+      s = s.replace(/\^\{([^{}]+)\}/g, (_, exp) => `<sup>${exp}</sup>`);
+
+      // 5. Pangkat langsung: "x^2", "5^2", "10^3", "cm^2", "m^3"
+      s = s.replace(/\^([0-9a-zA-Z+\-]+)/g, (_, exp) => `<sup>${exp}</sup>`);
+
+      // 6. Singkatan satuan luas/volume: "cm2", "m2", "km2", "cm3", "m3"
+      s = s.replace(/\b(km|hm|dam|dm|cm|mm|m)([23])\b/g, (_, unit, pwr) => `${unit}<sup>${pwr}</sup>`);
+
+      // 7. Akar kuadrat: "\sqrt{144}", "√(144)", "√144"
+      s = s.replace(/\\sqrt\{([^{}]+)\}/g, (_, val) => `<span class="math-sqrt"><span class="math-radic">√</span><span class="math-radicand">${val}</span></span>`);
+      s = s.replace(/√\(([^()]+)\)/g, (_, val) => `<span class="math-sqrt"><span class="math-radic">√</span><span class="math-radicand">${val}</span></span>`);
+      s = s.replace(/√(\d+(?:[.,]\d+)?)/g, (_, val) => `<span class="math-sqrt"><span class="math-radic">√</span><span class="math-radicand">${val}</span></span>`);
+
+      return s;
+    }
+
+    function onSubQQuestionInput(idx, val) {
+      updateSubQField(idx, "pertanyaan", val);
+      const wrap = document.getElementById("subQMathPreview_" + idx);
+      const body = document.getElementById("subQMathPreviewBody_" + idx);
+      if (!wrap || !body) return;
+      if (hasMathNotation(val)) {
+        body.innerHTML = renderMathHtml(val);
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function insertMathSnippet(idx, snippet) {
+      const ta = document.getElementById("subQTextarea_" + idx);
+      if (!ta || !builderSubQuestions[idx]) return;
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const current = ta.value || "";
+      const nextVal = current.slice(0, start) + snippet + current.slice(end);
+      ta.value = nextVal;
+      ta.focus();
+      const cursorPos = start + snippet.length;
+      ta.setSelectionRange(cursorPos, cursorPos);
+      onSubQQuestionInput(idx, nextVal);
     }
 
     function esc(str) {
