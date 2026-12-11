@@ -2475,6 +2475,277 @@
       justify-content: center;
       padding: 20px;
     }
+
+    /* ========================================================================
+       V6 ENHANCEMENTS: STIMULUS SPLIT-SCREEN, MCMA CHECKBOX, KATEGORI TABLE
+       ======================================================================== */
+    .stimulus-text-box {
+      font-size: var(--q-font-size, 15px);
+      line-height: 1.8;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 18px;
+      white-space: pre-line;
+      max-height: 430px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .q-type-header-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .q-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .q-type-pill.grup {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    /* Checkbox for MCMA */
+    .anbk-checkbox {
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      border: 2px solid #9ca3af;
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: #fff;
+      color: transparent;
+      font-size: 12px;
+      font-weight: 800;
+      transition: 0.15s;
+    }
+
+    .anbk-option-row.selected .anbk-checkbox {
+      background: var(--anbk-action-blue);
+      border-color: var(--anbk-action-blue);
+      color: #ffffff;
+    }
+
+    /* Table for KATEGORI (Benar / Salah) */
+    .anbk-cat-table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    .anbk-cat-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .anbk-cat-table th {
+      background: #366da6;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      text-align: center;
+      border-bottom: 1px solid #285687;
+      white-space: nowrap;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .anbk-cat-table th:first-child {
+      text-align: left;
+      width: 64%;
+      white-space: normal;
+    }
+
+    .anbk-cat-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: var(--q-font-size, 15px);
+      color: #1f2937;
+      vertical-align: middle;
+      white-space: normal;
+    }
+
+    .anbk-cat-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .anbk-cat-table td.cat-choice-cell {
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .anbk-cat-table td.cat-choice-cell:hover {
+      background: #eff6ff;
+    }
+
+    .cat-radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      display: inline-grid;
+      place-items: center;
+      background: #ffffff;
+      transition: 0.15s;
+    }
+
+    .cat-choice-cell.chosen .cat-radio-circle {
+      border-color: var(--anbk-action-blue);
+      border-width: 6px;
+    }
+
+    /* Review multi-line pills (Step 7) */
+    .rev-line-item {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border-left: 3.5px solid #22c55e;
+      background: #f0fdf4;
+      color: #1e293b;
+      margin-bottom: 5px;
+      font-size: 12.5px;
+    }
+
+    .rev-line-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .rev-line-item.wrong {
+      border-left-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .rev-line-item.neutral {
+      border-left-color: #38bdf8;
+      background: #f0f9ff;
+    }
+
+    /* Teacher Mode Penilaian Cards & Visual Builder Controls */
+    .mode-nilai-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .mode-nilai-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-choice-card {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: 0.18s;
+      text-align: left;
+    }
+
+    .mode-choice-card:hover {
+      border-color: #60a5fa;
+    }
+
+    .mode-choice-card.active {
+      border-color: #0d6efd;
+      background: #eff6ff;
+      box-shadow: 0 3px 10px rgba(13, 110, 253, 0.12);
+    }
+
+    .mode-choice-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mode-choice-card.active .mode-choice-title {
+      color: #1d4ed8;
+    }
+
+    .mode-choice-desc {
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .shape-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .shape-selector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .builder-subq-card {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .cat-toggle-pair {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .cat-toggle-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .cat-toggle-btn.selected-1 {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .cat-toggle-btn.selected-2 {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
     .violation-card {
       background: #fff;
       border-radius: 16px;
@@ -2754,14 +3025,18 @@
       <!-- Bingkai Soal Utama -->
       <div class="question-box-frame">
         <div id="exSplitGrid" class="question-split-grid single-col">
-          <!-- Kolom Kiri (Muncul jika ada Gambar Soal sebagai stimulus) -->
+          <!-- Kolom Kiri (Muncul jika ada Teks Stimulus Wacana atau Gambar Soal) -->
           <div id="exStimulusPane" class="stimulus-pane hidden">
-            <img id="exStimulusImg" src="" alt="Gambar Stimulus Soal" onclick="openZoomImage(this.src)" />
-            <div style="font-size: 11px; color: #6b7280; margin-top: 6px;">Klik gambar untuk memperbesar</div>
+            <div id="exStimulusText" class="stimulus-text-box hidden"></div>
+            <div id="exStimulusImgWrap" class="hidden">
+              <img id="exStimulusImg" src="" alt="Gambar Stimulus Soal" onclick="openZoomImage(this.src)" />
+              <div style="font-size: 11px; color: #6b7280; margin-top: 6px;">Klik gambar untuk memperbesar</div>
+            </div>
           </div>
 
-          <!-- Kolom Kanan (Pertanyaan & Radio Button Pilihan Ganda) -->
+          <!-- Kolom Kanan (Badge Jenis Soal, Pertanyaan & Area Jawaban Dinamis) -->
           <div id="exAnswerPane" class="answer-pane">
+            <div id="exTypeHeaderStrip" class="q-type-header-strip"></div>
             <div id="exQuestionText" class="q-body-text"></div>
             <div id="exOptionsList" class="anbk-options"></div>
           </div>
@@ -2828,8 +3103,9 @@
 
         <div class="score-summary-strip">
           <div class="score-chip nilai">Nilai Akhir: <span id="revSkor">0</span></div>
-          <div class="score-chip benar">Benar: <span id="revBenar">0</span></div>
-          <div class="score-chip salah">Salah: <span id="revSalah">0</span></div>
+          <div class="score-chip benar">Benar Penuh: <span id="revBenar">0</span></div>
+          <div class="score-chip salah">Belum Penuh: <span id="revSalah">0</span></div>
+          <div class="score-chip" style="background:#f1f5f9; color:#334155;">Mode: <span id="revModeNilai">Proporsional</span></div>
         </div>
       </div>
 
@@ -3105,7 +3381,7 @@
               <div class="t-step-pill">+</div>
               <div>
                 <div class="t-section-title">Buka Sesi Ujian Baru (Multi-Kelas)</div>
-                <div class="t-section-sub">Pilih satu atau banyak kelas sekaligus untuk membuka ujian dengan 1 token yang sama</div>
+                <div class="t-section-sub">Pilih kelas peserta, paket soal, dan aturan penilaian soal kompleks</div>
               </div>
             </div>
           </div>
@@ -3135,7 +3411,7 @@
             </div>
           </div>
 
-          <div class="grid-2" style="margin-bottom:18px;">
+          <div class="grid-2" style="margin-bottom:16px;">
             <div>
               <label class="t-field-label" for="tInpDurasi">Durasi Pengerjaan (Menit)</label>
               <input id="tInpDurasi" type="number" class="t-input" value="60" min="5" max="240" />
@@ -3143,6 +3419,32 @@
             <div>
               <label class="t-field-label" for="tInpPin">Token Ujian (Kosong = Acak Otomatis)</label>
               <input id="tInpPin" type="text" maxlength="8" class="t-input" placeholder="Contoh: TKA2026" />
+            </div>
+          </div>
+
+          <!-- Pilihan Mode Penilaian Soal Kompleks (MCMA & Kategori) -->
+          <div style="margin-bottom:18px;">
+            <label class="t-field-label">Mode Penilaian Soal Kompleks (MCMA &amp; Kategori Benar/Salah)</label>
+            <div class="mode-nilai-grid">
+              <div id="cardModeProporsional" class="mode-choice-card active" onclick="selectSessionScoringMode('PROPORSIONAL')">
+                <div class="mode-choice-title">
+                  <span>1. Proporsional / Parsial</span>
+                  <span class="st-badge done">Disarankan Latihan SD</span>
+                </div>
+                <div class="mode-choice-desc">
+                  Siswa mendapat poin sesuai porsi pernyataan atau opsi yang dijawab benar dalam satu nomor (misal benar 3 dari 4 pernyataan = 75% poin). Menghargai kemampuan analisis sebagian siswa.
+                </div>
+              </div>
+
+              <div id="cardModeMutlak" class="mode-choice-card" onclick="selectSessionScoringMode('MUTLAK')">
+                <div class="mode-choice-title">
+                  <span>2. Mutlak (All-or-Nothing)</span>
+                  <span class="st-badge idle">Standar Ujian Akhir</span>
+                </div>
+                <div class="mode-choice-desc">
+                  Satu nomor soal hanya bernilai penuh jika <strong>seluruh</strong> opsi/pernyataan dijawab persis sama dengan kunci. Salah satu baris saja langsung bernilai 0.
+                </div>
+              </div>
             </div>
           </div>
 
@@ -3174,6 +3476,7 @@
                   <th>Paket</th>
                   <th>Durasi</th>
                   <th>Token</th>
+                  <th>Mode Nilai</th>
                   <th>Status</th>
                   <th>Aksi</th>
                 </tr>
@@ -3185,17 +3488,17 @@
       </div>
 
       <!-- ====================================================================
-           TAB 3: INPUT BANK SOAL (IMPORT WORD .DOCX / PASTE / SATUAN)
+           TAB 3: INPUT BANK SOAL (100% DARI WEB — ZERO ATURAN SPREADSHEET)
            ==================================================================== -->
       <div id="tTabBank" class="hidden anim-in">
-        <!-- Kartu 1: Pilih Sheet Mapel Tujuan & Kode Paket -->
+        <!-- Kartu 1: Pilih Mapel & Kode Paket Tujuan -->
         <div class="t-card">
           <div class="t-section-head">
             <div class="t-section-title-group">
               <div class="t-step-pill">1</div>
               <div>
-                <div class="t-section-title">Tentukan Sheet Mapel &amp; Kode Paket Tujuan</div>
-                <div class="t-section-sub">Soal baru otomatis ditambahkan di baris paling bawah tanpa menimpa soal lama</div>
+                <div class="t-section-title">Pilih Mata Pelajaran &amp; Paket Soal Tujuan</div>
+                <div class="t-section-sub">Semua pengaturan kolom &amp; nomor urut diatur otomatis oleh sistem</div>
               </div>
             </div>
           </div>
@@ -3203,7 +3506,7 @@
           <div class="grid-2">
             <div>
               <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-                <label class="t-field-label" style="margin:0;">Mata Pelajaran (Tab Sheet)</label>
+                <label class="t-field-label" style="margin:0;">Mata Pelajaran</label>
                 <button type="button" class="btn-mini-link" style="color:#0d6efd; border-color:#93c5fd;" onclick="toggleNewSubjectDrawer()">
                   + Buat Mapel Baru
                 </button>
@@ -3213,7 +3516,7 @@
               <div id="newSubjectDrawer" class="new-subject-drawer hidden">
                 <input id="inpNewSubjectName" type="text" class="t-input" style="flex:1; min-width:190px; padding:8px 12px;" placeholder="Contoh: Bahasa Indonesia atau IPAS" onkeydown="if(event.key==='Enter') createNewSubjectSheet()" />
                 <button id="btnCreateSubject" type="button" class="t-btn-primary" style="padding:8px 14px; font-size:12px;" onclick="createNewSubjectSheet()">
-                  Buat Tab
+                  Buat Mapel
                 </button>
                 <button type="button" class="btn-mini-link" onclick="toggleNewSubjectDrawer(false)">Batal</button>
               </div>
@@ -3227,61 +3530,150 @@
           </div>
 
           <div id="impTargetBanner" class="target-sheet-banner">
-            <div>Memuat informasi sheet tujuan...</div>
+            <div>Memuat informasi tujuan penyimpanan...</div>
           </div>
         </div>
 
-        <!-- Kartu 2: Masukkan Soal -->
+        <!-- Kartu 2: Pembuat Soal Interaktif di Web / Import Word -->
         <div class="t-card">
           <div class="t-section-head">
             <div class="t-section-title-group">
               <div class="t-step-pill">2</div>
               <div>
-                <div class="t-section-title">Masukkan Butir Soal</div>
-                <div class="t-section-sub">Import langsung dari Microsoft Word (.docx), paste teks, atau tambah satu per satu</div>
+                <div class="t-section-title">Susun Butir Soal di Web</div>
+                <div class="t-section-sub">Pilih struktur soal &amp; bentuk jawaban — tampilan kunci jawaban otomatis menyesuaikan</div>
               </div>
             </div>
-            <button type="button" class="btn-mini-link" onclick="toggleFormatGuide()">
-              Panduan Format
-            </button>
           </div>
 
           <div class="submode-bar">
-            <button type="button" id="subBtnBulk" class="submode-btn active" onclick="switchImportSubmode('bulk')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <button type="button" id="subBtnVisual" class="submode-btn active" onclick="switchImportSubmode('visual')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              Buat Soal Visual (Otomatis &amp; Anti-Salah)
+            </button>
+            <button type="button" id="subBtnBulk" class="submode-btn" onclick="switchImportSubmode('bulk')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="17 8 12 3 7 8"></polyline>
                 <line x1="12" y1="3" x2="12" y2="15"></line>
               </svg>
-              Import Word (.docx) / Paste Massal
-            </button>
-            <button type="button" id="subBtnSingle" class="submode-btn" onclick="switchImportSubmode('single')">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-              </svg>
-              Tambah 1 Soal Manual (+ Gambar)
+              Import dari File Word (.docx) / Paste Teks
             </button>
           </div>
 
-          <div id="impFormatGuide" class="format-guide-box hidden">
-            <strong>Aturan Format Penulisan di Word (.docx) atau Teks Paste:</strong>
-            <ul style="margin: 6px 0 0 18px; line-height: 1.65;">
-              <li>Awali setiap nomor soal dengan angka dan titik (<code>1.</code>, <code>2.</code>, dst.) atau penomoran otomatis Word.</li>
-              <li>Tulis pilihan jawaban ke bawah dengan awalan <code>A.</code>, <code>B.</code>, <code>C.</code>, <code>D.</code></li>
-              <li>Tulis kunci jawaban di bawah tiap soal dengan format <code>Kunci: B</code> (atau tebalkan/<strong>Bold</strong> opsi jawaban yang benar di Word).</li>
-              <li>Setiap gambar otomatis dikompres ke ukuran ringan (<strong>200–300 KB</strong>), di-rename sesuai mapel &amp; nomor soal, lalu disimpan ke folder Google Drive <strong>Link_Gambar_Simulasi_TKA</strong>.</li>
-            </ul>
-            <pre>1. Ibu membeli 2,5 kg gula pasir dan 1 3/4 kg tepung terigu. Total berat belanjaan Ibu adalah ...
-A. 3,25 kg
-B. 4,25 kg
-C. 4,50 kg
-D. 4,75 kg
-Kunci: B</pre>
+          <!-- ================================================================
+               SUBMODE A (UTAMA): VISUAL WEB QUESTION BUILDER
+               ================================================================ -->
+          <div id="impVisualBox">
+            <!-- Langkah 2A: Pilih Struktur Soal (Tunggal vs Grup Wacana Bersama) -->
+            <div style="margin-bottom:16px;">
+              <label class="t-field-label">Struktur Soal</label>
+              <div class="mode-nilai-grid">
+                <div id="cardStructTunggal" class="mode-choice-card active" onclick="setBuilderStructure('TUNGGAL')">
+                  <div class="mode-choice-title">
+                    <span>Soal Tunggal</span>
+                    <span class="st-badge working">1 Stimulus = 1 Soal</span>
+                  </div>
+                  <div class="mode-choice-desc">
+                    Satu soal berdiri sendiri dengan teks/gambar khusus yang tidak dipakai oleh nomor soal lain.
+                  </div>
+                </div>
+
+                <div id="cardStructGrup" class="mode-choice-card" onclick="setBuilderStructure('GRUP')">
+                  <div class="mode-choice-title">
+                    <span>Soal Grup (Stimulus Bersama)</span>
+                    <span class="st-badge alert">Wacana / Tabel / Grafik</span>
+                  </div>
+                  <div class="mode-choice-desc">
+                    Satu teks bacaan panjang (Bahasa Indonesia) atau gambar/grafik (Matematika) untuk beberapa nomor soal sekaligus.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Stimulus Bersama (Muncul Otomatis jika Struktur = GRUP) -->
+            <div id="builderSharedStimulusBox" class="class-checklist-shell hidden" style="background:#fffbeb; border-color:#fde68a;">
+              <div style="font-size:13.5px; font-weight:700; color:#92400e; margin-bottom:4px;">
+                Stimulus Bersama (Wacana / Gambar yang Dipakai Semua Soal di Grup Ini)
+              </div>
+              <div style="font-size:11.5px; color:#b45309; margin-bottom:12px;">
+                Teks bacaan dan gambar di bawah ini akan otomatis tampil di panel kiri layar siswa untuk semua pertanyaan dalam grup ini.
+              </div>
+
+              <div style="margin-bottom:10px;">
+                <label class="t-field-label">Teks Wacana / Bacaan / Data Soal</label>
+                <textarea id="grpStimulusText" class="preview-q-textarea" style="min-height:115px;" placeholder="Tempel atau ketik wacana bacaan panjang, cerita fiksi, atau narasi data tabel di sini..."></textarea>
+              </div>
+
+              <div>
+                <label class="t-field-label">Gambar Stimulus Bersama (Opsional — Otomatis dikompres 200–300 KB &amp; masuk Drive)</label>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <input id="grpStimulusFile" type="file" accept="image/*" class="t-input" style="max-width:340px; padding:7px 10px;" onchange="handleGroupImageUpload(this)" />
+                  <span id="grpImgSizeBadge" class="st-badge working hidden">0 KB</span>
+                  <button id="btnClearGrpImg" type="button" class="btn-mini-link hidden" onclick="clearGroupImage()">Hapus Gambar</button>
+                </div>
+                <div id="grpImgPreviewWrap" class="hidden" style="margin-top:8px;">
+                  <img id="grpImgPreview" src="" alt="Pratinjau Gambar Stimulus" style="max-height:140px; border-radius:8px; border:1px solid #cbd5e1; background:#fff;" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Daftar Kartu Sub-Soal yang Sedang Disusun (1 kartu jika Tunggal, bisa banyak jika Grup) -->
+            <div id="builderSubQuestionsList"></div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button id="btnAddSubQuestionInGroup" type="button" class="btn-mini-link hidden" style="padding:10px 15px; font-size:12.5px; border-color:#93c5fd; color:#1d4ed8;" onclick="addSubQuestionCard()">
+                + Tambah Pertanyaan Lagi untuk Wacana Ini
+              </button>
+
+              <button type="button" class="t-btn-primary" onclick="commitBuilderToDraft()">
+                + Masukkan ke Daftar Pratinjau
+              </button>
+            </div>
           </div>
 
-          <!-- Submode A: Import .docx / Paste Massal -->
-          <div id="impBulkBox">
+          <!-- ================================================================
+               SUBMODE B: IMPORT WORD (.DOCX) / PASTE MASSAL
+               ================================================================ -->
+          <div id="impBulkBox" class="hidden">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+              <button type="button" class="btn-mini-link" onclick="toggleFormatGuide()">
+                Lihat Format Import Word / Paste
+              </button>
+            </div>
+
+            <div id="impFormatGuide" class="format-guide-box hidden">
+              <strong>Format Penulisan di Word (.docx) atau Teks Paste:</strong>
+              <ul style="margin: 6px 0 0 18px; line-height: 1.65;">
+                <li><strong>PG Sederhana:</strong> Nomor soal <code>1.</code>, opsi <code>A.</code>–<code>D.</code>, lalu <code>Kunci: B</code></li>
+                <li><strong>PG Kompleks MCMA (&gt;1 jawaban):</strong> Tulis beberapa huruf di kunci $ightarrow$ <code>Kunci: A, C</code></li>
+                <li><strong>PG Kompleks Kategori:</strong> Tambahkan <code>Kategori: Benar | Salah</code> dan <code>Kunci: A=Benar, B=Salah, C=Benar</code></li>
+                <li><strong>Soal Grup (Wacana Bersama):</strong> Apit teks bacaan dengan <code>[STIMULUS]</code> ... <code>[/STIMULUS]</code> sebelum nomor-nomor soalnya, dan tutup dengan <code>[/GRUP]</code> setelah soal terakhir grup tersebut.</li>
+              </ul>
+              <pre>[STIMULUS]
+Bacalah teks berikut! Hutan mangrove di pesisir utara Jakarta mencegah abrasi laut...
+[/STIMULUS]
+
+1. Ide pokok paragraf di atas adalah ...
+A. Jenis ikan di pesisir Jakarta
+B. Fungsi hutan mangrove mencegah abrasi
+C. Cara menanam pohon bakau
+D. Kerusakan pantai utara
+Kunci: B
+
+2. Manakah pernyataan yang sesuai dengan bacaan? (Pilih lebih dari satu)
+A. Mangrove menjadi benteng alami gelombang pasang
+B. Hutan mangrove merusak habitat ikan
+C. Akar bakau menjadi tempat berlindung ikan
+D. Abrasi hanya terjadi di pegunungan
+Kunci: A, C
+[/GRUP]</pre>
+            </div>
+
             <div id="docxDropzone" class="docx-dropzone" onclick="document.getElementById('inpDocxFile').click()">
               <input id="inpDocxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" onchange="handleDocxFileSelected(this.files[0])" />
               <div style="width:44px; height:44px; border-radius:12px; background:#dbeafe; color:#1d4ed8; display:grid; place-items:center; margin:0 auto 10px;">
@@ -3296,16 +3688,16 @@ Kunci: B</pre>
                 Klik untuk Pilih File Microsoft Word (.docx) atau Tarik File ke Sini
               </div>
               <div id="docxStatusText" style="font-size:12px; color:#64748b;">
-                Otomatis membaca soal, opsi A–D, kunci jawaban, serta mengompres &amp; mengunggah gambar ke Google Drive.
+                Otomatis membaca PG, MCMA, Kategori, Stimulus Grup, serta mengompres &amp; mengunggah gambar ke Google Drive.
               </div>
             </div>
 
             <div style="margin-bottom:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <label class="t-field-label" style="margin:0;">Atau Tempel (Paste) Teks Soal Langsung di Sini:</label>
-                <button type="button" class="btn-mini-link" onclick="fillSampleBulkText()">Isi Contoh Soal</button>
+                <button type="button" class="btn-mini-link" onclick="fillSampleBulkText()">Isi Contoh 3 Jenis Soal</button>
               </div>
-              <textarea id="impRawText" class="raw-soal-textarea" placeholder="Tempel soal dari Word / Notepad di sini...&#10;&#10;1. Pertanyaan soal...&#10;A. Pilihan A&#10;B. Pilihan B&#10;C. Pilihan C&#10;D. Pilihan D&#10;Kunci: A"></textarea>
+              <textarea id="impRawText" class="raw-soal-textarea" placeholder="Tempel soal dari Word / Notepad di sini..."></textarea>
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -3317,59 +3709,6 @@ Kunci: B</pre>
               </button>
             </div>
           </div>
-
-          <!-- Submode B: Input 1 Soal Manual (+ Gambar) -->
-          <div id="impSingleBox" class="hidden">
-            <div style="margin-bottom:12px;">
-              <label class="t-field-label">Pertanyaan Soal</label>
-              <textarea id="sngPertanyaan" class="preview-q-textarea" placeholder="Ketik teks pertanyaan di sini..."></textarea>
-            </div>
-
-            <div style="margin-bottom:14px;">
-              <label class="t-field-label">Gambar Soal (Opsional — Otomatis dikompres &amp; di-upload ke Google Drive)</label>
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <input id="sngGambarFile" type="file" accept="image/*" class="t-input" style="max-width:350px; padding:8px 10px;" onchange="handleSingleImageUpload(this)" />
-                <span id="sngImgSizeBadge" class="st-badge working hidden">0 KB</span>
-                <button id="btnClearSngImg" type="button" class="btn-mini-link hidden" onclick="clearSingleImage()">Hapus Gambar</button>
-              </div>
-              <div id="sngImgPreviewWrap" class="hidden" style="margin-top:8px;">
-                <img id="sngImgPreview" src="" alt="Pratinjau Gambar" style="max-height:140px; border-radius:8px; border:1px solid #cbd5e1;" />
-              </div>
-            </div>
-
-            <div class="preview-opts-grid" style="margin-bottom:12px;">
-              <div class="preview-opt-item" id="sngOptRowA">
-                <button type="button" class="key-pill-radio" onclick="setSingleKey('A')">A</button>
-                <input id="sngOpsiA" type="text" class="preview-opt-input" placeholder="Teks Pilihan A" />
-              </div>
-              <div class="preview-opt-item" id="sngOptRowB">
-                <button type="button" class="key-pill-radio" onclick="setSingleKey('B')">B</button>
-                <input id="sngOpsiB" type="text" class="preview-opt-input" placeholder="Teks Pilihan B" />
-              </div>
-              <div class="preview-opt-item" id="sngOptRowC">
-                <button type="button" class="key-pill-radio" onclick="setSingleKey('C')">C</button>
-                <input id="sngOpsiC" type="text" class="preview-opt-input" placeholder="Teks Pilihan C" />
-              </div>
-              <div class="preview-opt-item" id="sngOptRowD">
-                <button type="button" class="key-pill-radio" onclick="setSingleKey('D')">D</button>
-                <input id="sngOpsiD" type="text" class="preview-opt-input" placeholder="Teks Pilihan D" />
-              </div>
-            </div>
-
-            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-              <div style="font-size:12px; color:#475569;">
-                Kunci terpilih: <strong id="sngKeyLabel" style="color:#16a34a;">Belum dipilih (klik huruf A/B/C/D di atas)</strong>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px; margin-left:auto;">
-                <label class="t-field-label" style="margin:0;">Bobot:</label>
-                <input id="sngBobot" type="number" value="1" min="1" max="100" class="t-input" style="width:74px; padding:6px 10px;" />
-              </div>
-            </div>
-
-            <button type="button" class="t-btn-primary" onclick="addSingleQuestionToDraft()">
-              + Tambahkan ke Pratinjau
-            </button>
-          </div>
         </div>
 
         <!-- Kartu 3: Daftar Pratinjau & Editor Sebelum Simpan ke Spreadsheet -->
@@ -3379,7 +3718,7 @@ Kunci: B</pre>
               <div class="t-step-pill">3</div>
               <div>
                 <div class="t-section-title">Pratinjau &amp; Koreksi Sebelum Simpan (<span id="draftTotalCount">0</span> Soal)</div>
-                <div id="draftValidationSummary" class="t-section-sub">Periksa teks soal dan pastikan setiap soal sudah memiliki kunci jawaban (hijau).</div>
+                <div id="draftValidationSummary" class="t-section-sub">Periksa hasil soal sebelum dikirim ke bank soal.</div>
               </div>
             </div>
             <button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="clearAllDraftQuestions()">
@@ -3391,7 +3730,7 @@ Kunci: B</pre>
 
           <div class="save-bar-sticky">
             <div id="saveTargetReminder" style="font-size:12.5px; color:#1e293b;">
-              Siap disimpan ke Spreadsheet
+              Siap disimpan ke Bank Soal
             </div>
             <button id="btnSaveDraftToSheet" type="button" class="t-btn-success" onclick="submitDraftQuestionsToSheet()">
               Simpan ke Bank Soal
@@ -3833,7 +4172,7 @@ Kunci: B</pre>
           return;
         }
 
-        const shuffledQuestions = shuffleArray(res.questions);
+        const shuffledQuestions = shuffleQuestionBlocks(res.questions);
 
         examState = {
           session: res.session,
@@ -3912,6 +4251,53 @@ Kunci: B</pre>
       }
     }
 
+    function parseLetterListClient(str) {
+      const tokens = String(str || "").toUpperCase().split(/[^A-D]+/).filter(Boolean);
+      const seen = {};
+      const out = [];
+      ["A", "B", "C", "D"].forEach(l => {
+        if (tokens.includes(l) && !seen[l]) {
+          seen[l] = true;
+          out.push(l);
+        }
+      });
+      return out;
+    }
+
+    function parseCategoryMapClient(str) {
+      const map = {};
+      String(str || "").split(/[,;\n]+/).forEach(part => {
+        const m = part.trim().match(/^([A-Da-d])\s*[:=]\s*(.+)$/);
+        if (m) map[m[1].toUpperCase()] = m[2].trim();
+      });
+      return map;
+    }
+
+    function getQuestionAnswerStatus(q, rawAns) {
+      const tipe = (q.tipe_soal || "PG").toUpperCase();
+      if (tipe === "MCMA") {
+        const list = parseLetterListClient(rawAns);
+        if (list.length === 0) return { state: "empty", badge: "" };
+        return { state: "complete", badge: list.length + "✓" };
+      }
+      if (tipe === "KATEGORI") {
+        const activeRows = ["A", "B", "C", "D"].filter(k => {
+          const opt = (q.opsi && q.opsi[k]) || {};
+          return Boolean(opt.text || opt.img);
+        });
+        const map = parseCategoryMapClient(rawAns);
+        let filled = 0;
+        activeRows.forEach(k => { if (map[k]) filled++; });
+        if (filled === 0) return { state: "empty", badge: "" };
+        if (filled < activeRows.length) return { state: "partial", badge: `${filled}/${activeRows.length}` };
+        return { state: "complete", badge: "✓" };
+      }
+      // PG
+      const ans = String(rawAns || "").trim().toUpperCase();
+      if (!ans) return { state: "empty", badge: "" };
+      return { state: "complete", badge: ans };
+    }
+
     function navigateQuestion(index) {
       const total = examState.questions.length;
       if (index < 0 || index >= total) return;
@@ -3924,44 +4310,155 @@ Kunci: B</pre>
 
       const splitGrid = document.getElementById("exSplitGrid");
       const stimPane = document.getElementById("exStimulusPane");
+      const stimTextEl = document.getElementById("exStimulusText");
+      const stimImgWrap = document.getElementById("exStimulusImgWrap");
       const stimImg = document.getElementById("exStimulusImg");
       const ansPane = document.getElementById("exAnswerPane");
 
-      if (q.gambar_soal) {
+      const hasStimText = Boolean(q.teks_stimulus && q.teks_stimulus.trim());
+      const hasStimImg = Boolean(q.gambar_soal && q.gambar_soal.trim());
+
+      if (hasStimText || hasStimImg) {
         splitGrid.classList.remove("single-col");
         stimPane.classList.remove("hidden");
         ansPane.classList.add("with-divider");
-        stimImg.src = q.gambar_soal;
-        stimImg.onerror = () => applyDriveImgFallback(stimImg);
+
+        if (hasStimText) {
+          stimTextEl.textContent = q.teks_stimulus;
+          stimTextEl.classList.remove("hidden");
+        } else {
+          stimTextEl.textContent = "";
+          stimTextEl.classList.add("hidden");
+        }
+
+        if (hasStimImg) {
+          stimImgWrap.classList.remove("hidden");
+          stimImg.src = q.gambar_soal;
+          stimImg.onerror = () => applyDriveImgFallback(stimImg);
+        } else {
+          stimImgWrap.classList.add("hidden");
+          stimImg.removeAttribute("src");
+        }
       } else {
         splitGrid.classList.add("single-col");
         stimPane.classList.add("hidden");
         ansPane.classList.remove("with-divider");
+        stimTextEl.classList.add("hidden");
+        stimImgWrap.classList.add("hidden");
         stimImg.removeAttribute("src");
       }
 
+      // Render Badge Jenis Soal & Info Grup
+      const tipe = (q.tipe_soal || "PG").toUpperCase();
+      const stripEl = document.getElementById("exTypeHeaderStrip");
+      let stripHtml = "";
+      if (q.id_grup) {
+        stripHtml += `<span class="q-type-pill grup">Stimulus Bersama (${esc(q.id_grup)})</span>`;
+      }
+      if (tipe === "MCMA") {
+        stripHtml += `<span class="q-type-pill">PG Kompleks • Pilih lebih dari satu jawaban benar</span>`;
+      } else if (tipe === "KATEGORI") {
+        const cats = (q.label_kategori || "Benar|Salah").split("|");
+        const c1 = (cats[0] || "Benar").trim();
+        const c2 = (cats[1] || "Salah").trim();
+        stripHtml += `<span class="q-type-pill">PG Kompleks Kategori • Pilih ${esc(c1)} atau ${esc(c2)} pada setiap baris</span>`;
+      } else {
+        stripHtml += `<span class="q-type-pill">Pilihan Ganda • Pilih satu jawaban yang paling tepat</span>`;
+      }
+      stripEl.innerHTML = stripHtml;
+
       document.getElementById("exQuestionText").textContent = q.pertanyaan;
 
-      const selectedOpt = examState.answers[q.no] || "";
+      const rawAns = examState.answers[q.no] || "";
       const keys = ["A", "B", "C", "D"];
-      document.getElementById("exOptionsList").innerHTML = keys.map(k => {
-        const opt = q.opsi[k] || { text: "", img: "" };
-        if (!opt.text && !opt.img) return "";
-        const isSel = selectedOpt === k;
-        const imgTag = opt.img
-          ? `<img src="${esc(opt.img)}" class="anbk-opt-img" alt="Opsi ${k}" onerror="applyDriveImgFallback(this)" />`
-          : "";
+      const optListEl = document.getElementById("exOptionsList");
 
-        return `
-          <div class="anbk-option-row ${isSel ? "selected" : ""}" onclick="chooseAnswer('${k}')">
-            <div class="anbk-radio"></div>
-            <div class="anbk-opt-label">
-              <div>${esc(opt.text)}</div>
-              ${imgTag}
+      if (tipe === "MCMA") {
+        const chosenList = parseLetterListClient(rawAns);
+        optListEl.innerHTML = keys.map(k => {
+          const opt = (q.opsi && q.opsi[k]) || { text: "", img: "" };
+          if (!opt.text && !opt.img) return "";
+          const isSel = chosenList.includes(k);
+          const imgTag = opt.img
+            ? `<img src="${esc(opt.img)}" class="anbk-opt-img" alt="Opsi ${k}" onerror="applyDriveImgFallback(this)" />`
+            : "";
+          return `
+            <div class="anbk-option-row ${isSel ? "selected" : ""}" onclick="toggleMcmaAnswer('${k}')">
+              <div class="anbk-checkbox">${isSel ? "✓" : ""}</div>
+              <div class="anbk-opt-label">
+                <div>${esc(opt.text)}</div>
+                ${imgTag}
+              </div>
             </div>
+          `;
+        }).join("");
+      } else if (tipe === "KATEGORI") {
+        const cats = (q.label_kategori || "Benar|Salah").split("|");
+        const label1 = (cats[0] || "Benar").trim();
+        const label2 = (cats[1] || "Salah").trim();
+        const chosenMap = parseCategoryMapClient(rawAns);
+
+        const rowsHtml = keys.map(k => {
+          const opt = (q.opsi && q.opsi[k]) || { text: "", img: "" };
+          if (!opt.text && !opt.img) return "";
+          const curVal = (chosenMap[k] || "").toUpperCase();
+          const is1 = curVal === label1.toUpperCase();
+          const is2 = curVal === label2.toUpperCase();
+          const imgTag = opt.img
+            ? `<img src="${esc(opt.img)}" class="anbk-opt-img" alt="Pernyataan ${k}" onerror="applyDriveImgFallback(this)" />`
+            : "";
+
+          return `
+            <tr>
+              <td>
+                <div>${esc(opt.text)}</div>
+                ${imgTag}
+              </td>
+              <td class="cat-choice-cell ${is1 ? "chosen" : ""}" onclick="chooseCategoryRow('${k}', '${esc(label1)}')">
+                <span class="cat-radio-circle"></span>
+              </td>
+              <td class="cat-choice-cell ${is2 ? "chosen" : ""}" onclick="chooseCategoryRow('${k}', '${esc(label2)}')">
+                <span class="cat-radio-circle"></span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        optListEl.innerHTML = `
+          <div class="anbk-cat-table-wrap">
+            <table class="anbk-cat-table">
+              <thead>
+                <tr>
+                  <th>Pernyataan</th>
+                  <th>${esc(label1)}</th>
+                  <th>${esc(label2)}</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
           </div>
         `;
-      }).join("");
+      } else {
+        // Default: PG Sederhana
+        optListEl.innerHTML = keys.map(k => {
+          const opt = (q.opsi && q.opsi[k]) || { text: "", img: "" };
+          if (!opt.text && !opt.img) return "";
+          const isSel = rawAns === k;
+          const imgTag = opt.img
+            ? `<img src="${esc(opt.img)}" class="anbk-opt-img" alt="Opsi ${k}" onerror="applyDriveImgFallback(this)" />`
+            : "";
+
+          return `
+            <div class="anbk-option-row ${isSel ? "selected" : ""}" onclick="chooseAnswer('${k}')">
+              <div class="anbk-radio"></div>
+              <div class="anbk-opt-label">
+                <div>${esc(opt.text)}</div>
+                ${imgTag}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
 
       const isDoubt = !!examState.doubts[q.no];
       document.getElementById("raguCheckMark").textContent = isDoubt ? "✓" : "";
@@ -3975,6 +4472,36 @@ Kunci: B</pre>
     function chooseAnswer(letter) {
       const q = examState.questions[examState.currentIndex];
       examState.answers[q.no] = letter;
+      saveExamState();
+      navigateQuestion(examState.currentIndex);
+      sendStudentHeartbeat(false);
+    }
+
+    function toggleMcmaAnswer(letter) {
+      const q = examState.questions[examState.currentIndex];
+      const currList = parseLetterListClient(examState.answers[q.no] || "");
+      const idx = currList.indexOf(letter);
+      if (idx !== -1) currList.splice(idx, 1);
+      else currList.push(letter);
+
+      const sorted = ["A", "B", "C", "D"].filter(l => currList.includes(l));
+      if (sorted.length === 0) delete examState.answers[q.no];
+      else examState.answers[q.no] = sorted.join(",");
+
+      saveExamState();
+      navigateQuestion(examState.currentIndex);
+      sendStudentHeartbeat(false);
+    }
+
+    function chooseCategoryRow(rowLetter, chosenLabel) {
+      const q = examState.questions[examState.currentIndex];
+      const map = parseCategoryMapClient(examState.answers[q.no] || "");
+      map[rowLetter] = chosenLabel;
+      const serialized = ["A", "B", "C", "D"]
+        .filter(k => map[k])
+        .map(k => `${k}=${map[k]}`)
+        .join(",");
+      examState.answers[q.no] = serialized;
       saveExamState();
       navigateQuestion(examState.currentIndex);
       sendStudentHeartbeat(false);
@@ -3997,16 +4524,16 @@ Kunci: B</pre>
     function openDaftarSoalModal() {
       const grid = document.getElementById("anbkNumGrid");
       grid.innerHTML = examState.questions.map((q, idx) => {
-        const ans = examState.answers[q.no] || "";
+        const st = getQuestionAnswerStatus(q, examState.answers[q.no] || "");
         const isDoubt = !!examState.doubts[q.no];
         const isCurr = idx === examState.currentIndex;
 
         let cls = "anbk-num-tile";
         if (isCurr) cls += " current";
-        else if (isDoubt) cls += " doubt";
-        else if (ans) cls += " answered";
+        else if (isDoubt || st.state === "partial") cls += " doubt";
+        else if (st.state === "complete") cls += " answered";
 
-        const badge = ans ? `<span class="tile-ans-badge">${esc(ans)}</span>` : "";
+        const badge = st.badge ? `<span class="tile-ans-badge">${esc(st.badge)}</span>` : "";
         return `
           <button type="button" class="${cls}" onclick="jumpFromDaftarSoal(${idx})">
             ${idx + 1}
@@ -4029,15 +4556,18 @@ Kunci: B</pre>
 
     function openInfoSoalModal() {
       const total = examState.questions.length;
-      const answered = Object.keys(examState.answers).length;
+      let answered = 0;
+      examState.questions.forEach(q => {
+        if (getQuestionAnswerStatus(q, examState.answers[q.no] || "").state === "complete") answered++;
+      });
       const doubtCount = Object.keys(examState.doubts).length;
       const unanswered = total - answered;
 
       document.getElementById("infoSoalContent").innerHTML = `
         <div><strong>Mata Pelajaran:</strong> ${esc(examState.session.mapel_label)} (${esc(examState.session.kode_paket)})</div>
         <div><strong>Total Soal:</strong> ${total} butir</div>
-        <div><strong>Sudah Dijawab:</strong> ${answered} soal</div>
-        <div><strong>Belum Dijawab:</strong> ${unanswered} soal</div>
+        <div><strong>Sudah Dijawab Lengkap:</strong> ${answered} soal</div>
+        <div><strong>Belum Lengkap / Kosong:</strong> ${unanswered} soal</div>
         <div><strong>Ditandai Ragu-ragu:</strong> ${doubtCount} soal</div>
         <div><strong>Pelanggaran Keluar Layar:</strong> ${examState.violations || 0} / ${MAX_VIOLATIONS}</div>
       `;
@@ -4153,7 +4683,10 @@ Kunci: B</pre>
        ======================================================================== */
     function goStep6ConfirmFinish() {
       const total = examState.questions.length;
-      const answered = Object.keys(examState.answers).length;
+      let answered = 0;
+      examState.questions.forEach(q => {
+        if (getQuestionAnswerStatus(q, examState.answers[q.no] || "").state === "complete") answered++;
+      });
       const unanswered = total - answered;
       const noteEl = document.getElementById("step6UnansweredNote");
 
@@ -4239,16 +4772,37 @@ Kunci: B</pre>
       document.getElementById("revSkor").textContent = result.skor;
       document.getElementById("revBenar").textContent = result.benar;
       document.getElementById("revSalah").textContent = result.salah;
+      const modeLbl = document.getElementById("revModeNilai");
+      if (modeLbl) modeLbl.textContent = result.mode_nilai === "MUTLAK" ? "Mutlak" : "Proporsional";
       document.getElementById("revTotalSoalText").textContent = `${result.total} Pertanyaan`;
 
       const list = result.review || [];
-      document.getElementById("revTableBody").innerHTML = list.map(item => `
-        <div class="review-table-row">
-          <div class="rev-no">${item.nomor_tampil}</div>
-          <div class="rev-ans-box ${item.is_correct ? "" : "wrong"}">${esc(item.jawaban_teks)}</div>
-          <div class="rev-key-box">${esc(item.kunci_teks)}</div>
-        </div>
-      `).join("");
+      document.getElementById("revTableBody").innerHTML = list.map(item => {
+        const ansLines = Array.isArray(item.jawaban_lines)
+          ? item.jawaban_lines
+          : [{ text: item.jawaban_teks || "Tidak dijawab", ok: !!item.is_correct }];
+        const keyLines = Array.isArray(item.kunci_lines)
+          ? item.kunci_lines
+          : [item.kunci_teks || "-"];
+
+        const ansHtml = ansLines.map(ln => {
+          const obj = typeof ln === "string" ? { text: ln, ok: item.is_correct } : ln;
+          return `<div class="rev-line-item ${obj.ok ? "" : "wrong"}">${esc(obj.text)}</div>`;
+        }).join("");
+
+        const keyHtml = keyLines.map(kStr => `<div class="rev-line-item">${esc(kStr)}</div>`).join("");
+
+        return `
+          <div class="review-table-row">
+            <div class="rev-no">
+              <div>${item.nomor_tampil}</div>
+              <div style="font-size:10px; color:#64748b; font-weight:600; margin-top:2px;">${esc(item.tipe_soal || "PG")}</div>
+            </div>
+            <div>${ansHtml}</div>
+            <div>${keyHtml}</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function exitReviewToHome() {
@@ -4278,7 +4832,10 @@ Kunci: B</pre>
       lastHeartbeatSentAt = now;
 
       const s = examState.session;
-      const answeredCount = Object.keys(examState.answers || {}).length;
+      let answeredCount = 0;
+      (examState.questions || []).forEach(q => {
+        if (getQuestionAnswerStatus(q, (examState.answers || {})[q.no] || "").state !== "empty") answeredCount++;
+      });
       const totalQuestions = (examState.questions || []).length;
       const currentNo = (examState.currentIndex || 0) + 1;
       const remainingSec = examState.endTime
@@ -4552,6 +5109,7 @@ Kunci: B</pre>
       const kodePaket = document.getElementById("tSelPaket").value;
       const durasi = document.getElementById("tInpDurasi").value;
       const pin = document.getElementById("tInpPin").value.trim();
+      const modeNilai = selectedSessionScoringMode;
 
       if (selectedClasses.length === 0) {
         alert("Centang minimal 1 kelas terlebih dahulu.");
@@ -4573,7 +5131,8 @@ Kunci: B</pre>
           mapel,
           kode_paket: kodePaket,
           durasi_menit: durasi,
-          pin
+          pin,
+          mode_nilai: modeNilai
         });
         if (!res.ok) {
           alert(res.error || "Gagal membuat sesi.");
@@ -4650,11 +5209,14 @@ Kunci: B</pre>
 
       const tbody = document.getElementById("tBodySesi");
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#6b7280;">Belum ada sesi ujian.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#6b7280;">Belum ada sesi ujian.</td></tr>`;
         return;
       }
       tbody.innerHTML = list.map(s => {
         const active = s.status === "AKTIF";
+        const modeBadge = s.mode_nilai === "MUTLAK"
+          ? `<span class="st-badge alert">Mutlak</span>`
+          : `<span class="st-badge working">Proporsional</span>`;
         const btn = active
           ? `<button class="btn-token-refresh" style="background:#dc3545;" onclick="toggleTSession('${esc(s.id_sesi)}','SELESAI')">Tutup</button>`
           : `<button class="btn-token-refresh" style="background:#198754;" onclick="toggleTSession('${esc(s.id_sesi)}','AKTIF')">Aktifkan</button>`;
@@ -4666,6 +5228,7 @@ Kunci: B</pre>
             <td>${esc(s.kode_paket)}</td>
             <td>${s.durasi_menit} mnt</td>
             <td><strong>${esc(s.pin)}</strong></td>
+            <td>${modeBadge}</td>
             <td>${active ? '<span style="color:#166534;font-weight:700;">AKTIF</span>' : '<span style="color:#6b7280;">SELESAI</span>'}</td>
             <td>${btn}</td>
           </tr>
@@ -4868,13 +5431,479 @@ Kunci: B</pre>
 
 
     /* ========================================================================
-       INPUT BANK SOAL (IMPORT WORD .DOCX, PASTE MASSAL, SATUAN & EDITOR)
+       MODE PENILAIAN SESI & VISUAL QUESTION BUILDER (100% DARI WEB)
        ======================================================================== */
+    let selectedSessionScoringMode = "PROPORSIONAL";
     let draftQuestions = [];
-    let singleTempKey = "";
-    let singleTempImageData = "";
+    let draftGroupCounter = 0;
+
+    // State untuk Visual Question Builder
+    let builderStructure = "TUNGGAL"; // "TUNGGAL" | "GRUP"
+    let builderGroupStimulusText = "";
+    let builderGroupStimulusImg = "";
+    let builderSubQuestions = [];
+
     let docxExtractedImages = {};
     let docxImgCounter = 0;
+
+    function selectSessionScoringMode(mode) {
+      selectedSessionScoringMode = mode === "MUTLAK" ? "MUTLAK" : "PROPORSIONAL";
+      document.getElementById("cardModeProporsional").classList.toggle("active", selectedSessionScoringMode === "PROPORSIONAL");
+      document.getElementById("cardModeMutlak").classList.toggle("active", selectedSessionScoringMode === "MUTLAK");
+    }
+
+    function createEmptyBuilderSubQ() {
+      return {
+        tipe_soal: "PG", // "PG" | "MCMA" | "KATEGORI"
+        pertanyaan: "",
+        gambar_soal: "",
+        opsi_a: "",
+        opsi_b: "",
+        opsi_c: "",
+        opsi_d: "",
+        gambar_a: "",
+        gambar_b: "",
+        gambar_c: "",
+        gambar_d: "",
+        kunci_pg: "",
+        kunci_mcma: [],
+        cat_preset: "Benar|Salah",
+        cat_label1: "Benar",
+        cat_label2: "Salah",
+        kunci_cat: { A: "", B: "", C: "", D: "" },
+        bobot: 1
+      };
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (builderSubQuestions.length === 0) {
+        builderSubQuestions = [createEmptyBuilderSubQ()];
+        renderBuilderSubQuestions();
+      }
+    });
+
+    function setBuilderStructure(structMode) {
+      builderStructure = structMode === "GRUP" ? "GRUP" : "TUNGGAL";
+      document.getElementById("cardStructTunggal").classList.toggle("active", builderStructure === "TUNGGAL");
+      document.getElementById("cardStructGrup").classList.toggle("active", builderStructure === "GRUP");
+      document.getElementById("builderSharedStimulusBox").classList.toggle("hidden", builderStructure !== "GRUP");
+      document.getElementById("btnAddSubQuestionInGroup").classList.toggle("hidden", builderStructure !== "GRUP");
+
+      if (builderStructure === "TUNGGAL" && builderSubQuestions.length > 1) {
+        builderSubQuestions = [builderSubQuestions[0]];
+      }
+      renderBuilderSubQuestions();
+    }
+
+    async function handleGroupImageUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const badge = document.getElementById("grpImgSizeBadge");
+      if (badge) {
+        badge.textContent = "Mengompres...";
+        badge.classList.remove("hidden");
+      }
+      const reader = new FileReader();
+      reader.onload = async e => {
+        builderGroupStimulusImg = await compressDataUrlImage(e.target.result, 1280, 0.85);
+        document.getElementById("grpImgPreview").src = builderGroupStimulusImg;
+        document.getElementById("grpImgPreviewWrap").classList.remove("hidden");
+        document.getElementById("btnClearGrpImg").classList.remove("hidden");
+        if (badge) badge.textContent = "Terkompresi • " + formatDataUrlKb(builderGroupStimulusImg);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearGroupImage() {
+      builderGroupStimulusImg = "";
+      document.getElementById("grpStimulusFile").value = "";
+      document.getElementById("grpImgPreviewWrap").classList.add("hidden");
+      document.getElementById("btnClearGrpImg").classList.add("hidden");
+      const badge = document.getElementById("grpImgSizeBadge");
+      if (badge) badge.classList.add("hidden");
+    }
+
+    function addSubQuestionCard() {
+      builderSubQuestions.push(createEmptyBuilderSubQ());
+      renderBuilderSubQuestions();
+    }
+
+    function removeSubQuestionCard(idx) {
+      if (builderSubQuestions.length <= 1) return;
+      builderSubQuestions.splice(idx, 1);
+      renderBuilderSubQuestions();
+    }
+
+    function setSubQuestionType(idx, newType) {
+      const sq = builderSubQuestions[idx];
+      if (!sq) return;
+      sq.tipe_soal = newType;
+      renderBuilderSubQuestions();
+    }
+
+    function updateSubQField(idx, field, val) {
+      if (!builderSubQuestions[idx]) return;
+      builderSubQuestions[idx][field] = val;
+    }
+
+    function toggleSubQPgKey(idx, letter) {
+      const sq = builderSubQuestions[idx];
+      if (!sq) return;
+      sq.kunci_pg = letter;
+      renderBuilderSubQuestions();
+    }
+
+    function toggleSubQMcmaKey(idx, letter) {
+      const sq = builderSubQuestions[idx];
+      if (!sq) return;
+      const pos = sq.kunci_mcma.indexOf(letter);
+      if (pos !== -1) sq.kunci_mcma.splice(pos, 1);
+      else sq.kunci_mcma.push(letter);
+      sq.kunci_mcma = ["A", "B", "C", "D"].filter(l => sq.kunci_mcma.includes(l));
+      renderBuilderSubQuestions();
+    }
+
+    function changeSubQCatPreset(idx, presetVal) {
+      const sq = builderSubQuestions[idx];
+      if (!sq) return;
+      sq.cat_preset = presetVal;
+      if (presetVal !== "CUSTOM") {
+        const parts = presetVal.split("|");
+        sq.cat_label1 = parts[0] || "Benar";
+        sq.cat_label2 = parts[1] || "Salah";
+        // Reset pilihan baris agar selaras dengan label baru
+        sq.kunci_cat = { A: "", B: "", C: "", D: "" };
+      }
+      renderBuilderSubQuestions();
+    }
+
+    function updateSubQCustomCatLabel(idx, which, val) {
+      const sq = builderSubQuestions[idx];
+      if (!sq) return;
+      if (which === 1) sq.cat_label1 = val;
+      else sq.cat_label2 = val;
+      sq.kunci_cat = { A: "", B: "", C: "", D: "" };
+      renderBuilderSubQuestions();
+    }
+
+    function setSubQCatRowChoice(idx, rowLetter, chosenLabel) {
+      const sq = builderSubQuestions[idx];
+      if (!sq) return;
+      sq.kunci_cat[rowLetter] = chosenLabel;
+      renderBuilderSubQuestions();
+    }
+
+    function uploadSubQImage(idx, fieldName) {
+      const picker = document.createElement("input");
+      picker.type = "file";
+      picker.accept = "image/*";
+      picker.onchange = () => {
+        const file = picker.files && picker.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async e => {
+          builderSubQuestions[idx][fieldName] = await compressDataUrlImage(e.target.result, 1280, 0.85);
+          renderBuilderSubQuestions();
+        };
+        reader.readAsDataURL(file);
+      };
+      picker.click();
+    }
+
+    function clearSubQImage(idx, fieldName) {
+      if (!builderSubQuestions[idx]) return;
+      builderSubQuestions[idx][fieldName] = "";
+      renderBuilderSubQuestions();
+    }
+
+    function renderBuilderSubQuestions() {
+      const container = document.getElementById("builderSubQuestionsList");
+      if (!container) return;
+
+      container.innerHTML = builderSubQuestions.map((sq, idx) => {
+        const isGroup = builderStructure === "GRUP";
+        const headerTitle = isGroup
+          ? `Pertanyaan #${idx + 1} dalam Grup Ini`
+          : `Detail Pertanyaan & Kunci Jawaban`;
+
+        const removeBtn = (isGroup && builderSubQuestions.length > 1)
+          ? `<button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="removeSubQuestionCard(${idx})">Hapus Pertanyaan #${idx + 1}</button>`
+          : "";
+
+        // Gambar khusus nomor soal (untuk Soal Tunggal)
+        const singleImgSection = !isGroup
+          ? `<div style="margin-bottom:12px;">
+               ${sq.gambar_soal
+                 ? `<div class="preview-img-strip">
+                      <img src="${esc(sq.gambar_soal)}" alt="Gambar Soal" />
+                      <div style="display:flex; flex-direction:column; gap:6px;">
+                        <span style="font-size:11.5px; color:#334155; font-weight:600;">Gambar Soal (${formatDataUrlKb(sq.gambar_soal)})</span>
+                        <div style="display:flex; gap:6px;">
+                          <button type="button" class="btn-mini-link" onclick="uploadSubQImage(${idx}, 'gambar_soal')">Ganti Gambar</button>
+                          <button type="button" class="btn-mini-link" style="color:#dc2626;" onclick="clearSubQImage(${idx}, 'gambar_soal')">Hapus</button>
+                        </div>
+                      </div>
+                    </div>`
+                 : `<button type="button" class="btn-mini-link" onclick="uploadSubQImage(${idx}, 'gambar_soal')">+ Tambah Gambar Soal (Opsional)</button>`
+               }
+             </div>`
+          : "";
+
+        // Selector Bentuk Jawaban (3 Tombol Visual)
+        const typeCardsHtml = `
+          <div style="margin-bottom:12px;">
+            <label class="t-field-label">Bentuk Jawaban (Tampilan Kunci Otomatis Menyesuaikan)</label>
+            <div class="shape-selector-grid">
+              <div class="mode-choice-card ${sq.tipe_soal === "PG" ? "active" : ""}" style="padding:10px 12px;" onclick="setSubQuestionType(${idx}, 'PG')">
+                <div class="mode-choice-title" style="font-size:12.5px;">Pilihan Ganda (PG)</div>
+                <div class="mode-choice-desc" style="font-size:11px;">Memilih 1 jawaban paling tepat</div>
+              </div>
+              <div class="mode-choice-card ${sq.tipe_soal === "MCMA" ? "active" : ""}" style="padding:10px 12px;" onclick="setSubQuestionType(${idx}, 'MCMA')">
+                <div class="mode-choice-title" style="font-size:12.5px;">PG Kompleks (MCMA)</div>
+                <div class="mode-choice-desc" style="font-size:11px;">Centang &gt;1 jawaban benar</div>
+              </div>
+              <div class="mode-choice-card ${sq.tipe_soal === "KATEGORI" ? "active" : ""}" style="padding:10px 12px;" onclick="setSubQuestionType(${idx}, 'KATEGORI')">
+                <div class="mode-choice-title" style="font-size:12.5px;">PG Kompleks Kategori</div>
+                <div class="mode-choice-desc" style="font-size:11px;">Benar/Salah atau Sesuai/Tidak per baris</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Area Input Opsi & Kunci sesuai Bentuk Jawaban
+        let answerBuilderHtml = "";
+
+        if (sq.tipe_soal === "PG") {
+          const letters = ["A", "B", "C", "D"];
+          answerBuilderHtml = `
+            <div style="font-size:11.5px; color:#1d4ed8; font-weight:600; margin-bottom:8px;">
+              Klik salah satu huruf (A / B / C / D) untuk menandai 1 kunci jawaban:
+            </div>
+            <div class="preview-opts-grid">
+              ${letters.map(l => {
+                const fText = "opsi_" + l.toLowerCase();
+                const fImg = "gambar_" + l.toLowerCase();
+                const isKey = sq.kunci_pg === l;
+                const imgMini = sq[fImg]
+                  ? `<img src="${esc(sq[fImg])}" style="height:26px; border-radius:4px; border:1px solid #cbd5e1;" title="Gambar Opsi ${l}" />`
+                  : "";
+                return `
+                  <div class="preview-opt-item ${isKey ? "is-key" : ""}">
+                    <button type="button" class="key-pill-radio" onclick="toggleSubQPgKey(${idx}, '${l}')">${l}</button>
+                    <input type="text" class="preview-opt-input" value="${esc(sq[fText])}" placeholder="Isi pilihan ${l}..." oninput="updateSubQField(${idx}, '${fText}', this.value)" />
+                    ${imgMini}
+                    <button type="button" class="btn-mini-link" style="padding:3px 7px; font-size:10.5px;" title="Sisipkan gambar pada opsi ${l}" onclick="uploadSubQImage(${idx}, '${fImg}')">Img</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else if (sq.tipe_soal === "MCMA") {
+          const letters = ["A", "B", "C", "D"];
+          const selectedSummary = sq.kunci_mcma.length > 0 ? sq.kunci_mcma.join(", ") : "Belum dipilih";
+          answerBuilderHtml = `
+            <div style="font-size:11.5px; color:#1d4ed8; font-weight:600; margin-bottom:8px;">
+              Centang lebih dari satu huruf (A / B / C / D) untuk semua jawaban yang benar • Terpilih: <strong>${esc(selectedSummary)}</strong>
+            </div>
+            <div class="preview-opts-grid">
+              ${letters.map(l => {
+                const fText = "opsi_" + l.toLowerCase();
+                const fImg = "gambar_" + l.toLowerCase();
+                const isKey = sq.kunci_mcma.includes(l);
+                const imgMini = sq[fImg]
+                  ? `<img src="${esc(sq[fImg])}" style="height:26px; border-radius:4px; border:1px solid #cbd5e1;" />`
+                  : "";
+                return `
+                  <div class="preview-opt-item ${isKey ? "is-key" : ""}">
+                    <button type="button" class="key-pill-radio" onclick="toggleSubQMcmaKey(${idx}, '${l}')">${isKey ? "✓" : l}</button>
+                    <input type="text" class="preview-opt-input" value="${esc(sq[fText])}" placeholder="Isi pernyataan/opsi ${l}..." oninput="updateSubQField(${idx}, '${fText}', this.value)" />
+                    ${imgMini}
+                    <button type="button" class="btn-mini-link" style="padding:3px 7px; font-size:10.5px;" onclick="uploadSubQImage(${idx}, '${fImg}')">Img</button>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        } else {
+          // KATEGORI (Benar/Salah, Sesuai/Tidak Sesuai, Custom)
+          const l1 = sq.cat_label1 || "Benar";
+          const l2 = sq.cat_label2 || "Salah";
+          const customInputs = sq.cat_preset === "CUSTOM"
+            ? `<div class="grid-2" style="margin-top:8px;">
+                 <input type="text" class="t-input" style="padding:7px 10px;" value="${esc(l1)}" placeholder="Label Kolom 1 (misal Setuju)" onchange="updateSubQCustomCatLabel(${idx}, 1, this.value)" />
+                 <input type="text" class="t-input" style="padding:7px 10px;" value="${esc(l2)}" placeholder="Label Kolom 2 (misal Tidak Setuju)" onchange="updateSubQCustomCatLabel(${idx}, 2, this.value)" />
+               </div>`
+            : "";
+
+          const letters = ["A", "B", "C", "D"];
+          answerBuilderHtml = `
+            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; margin-bottom:10px;">
+              <label class="t-field-label" style="margin-bottom:5px;">Pasangan Label Penilaian Kategori</label>
+              <select class="t-select" style="padding:8px 11px;" onchange="changeSubQCatPreset(${idx}, this.value)">
+                <option value="Benar|Salah" ${sq.cat_preset === "Benar|Salah" ? "selected" : ""}>Benar | Salah</option>
+                <option value="Sesuai|Tidak Sesuai" ${sq.cat_preset === "Sesuai|Tidak Sesuai" ? "selected" : ""}>Sesuai | Tidak Sesuai</option>
+                <option value="Setuju|Tidak Setuju" ${sq.cat_preset === "Setuju|Tidak Setuju" ? "selected" : ""}>Setuju | Tidak Setuju</option>
+                <option value="Ya|Tidak" ${sq.cat_preset === "Ya|Tidak" ? "selected" : ""}>Ya | Tidak</option>
+                <option value="CUSTOM" ${sq.cat_preset === "CUSTOM" ? "selected" : ""}>Custom (Tulis Label Sendiri)...</option>
+              </select>
+              ${customInputs}
+            </div>
+
+            <div style="font-size:11.5px; color:#1d4ed8; font-weight:600; margin-bottom:8px;">
+              Isi 3 atau 4 pernyataan di bawah ini (baris D boleh dikosongkan jika hanya 3 pernyataan), lalu klik kunci tiap baris:
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${letters.map(l => {
+                const fText = "opsi_" + l.toLowerCase();
+                const chosen = sq.kunci_cat[l] || "";
+                const is1 = chosen === l1;
+                const is2 = chosen === l2;
+                return `
+                  <div class="preview-opt-item ${chosen ? "is-key" : ""}" style="justify-content:space-between;">
+                    <span style="font-weight:800; font-size:12px; color:#334155; width:20px;">${l}.</span>
+                    <input type="text" class="preview-opt-input" value="${esc(sq[fText])}" placeholder="Tulis pernyataan ${l}${l === "D" ? " (opsional)" : ""}..." oninput="updateSubQField(${idx}, '${fText}', this.value)" />
+                    <div class="cat-toggle-pair">
+                      <button type="button" class="cat-toggle-btn ${is1 ? "selected-1" : ""}" onclick="setSubQCatRowChoice(${idx}, '${l}', '${esc(l1)}')">${esc(l1)}</button>
+                      <button type="button" class="cat-toggle-btn ${is2 ? "selected-2" : ""}" onclick="setSubQCatRowChoice(${idx}, '${l}', '${esc(l2)}')">${esc(l2)}</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="builder-subq-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+              <strong style="font-size:13.5px; color:#0f172a;">${headerTitle}</strong>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label style="font-size:11.5px; font-weight:600; color:#475569;">Bobot:</label>
+                <input type="number" value="${sq.bobot}" min="1" max="100" class="t-input" style="width:68px; padding:5px 8px; font-size:12px;" onchange="updateSubQField(${idx}, 'bobot', Math.max(1, Number(this.value)||1))" />
+                ${removeBtn}
+              </div>
+            </div>
+
+            ${typeCardsHtml}
+
+            <div style="margin-bottom:10px;">
+              <label class="t-field-label">Teks Pertanyaan</label>
+              <textarea class="preview-q-textarea" placeholder="Ketik pertanyaan soal di sini..." oninput="updateSubQField(${idx}, 'pertanyaan', this.value)">${esc(sq.pertanyaan)}</textarea>
+            </div>
+
+            ${singleImgSection}
+            ${answerBuilderHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function commitBuilderToDraft() {
+      const isGroup = builderStructure === "GRUP";
+      const sharedText = isGroup ? (document.getElementById("grpStimulusText").value || "").trim() : "";
+      const sharedImg = isGroup ? builderGroupStimulusImg : "";
+
+      if (isGroup && !sharedText && !sharedImg) {
+        alert("Untuk Soal Grup, isi Teks Wacana atau unggah Gambar Stimulus Bersama terlebih dahulu.");
+        return;
+      }
+
+      let groupToken = "";
+      if (isGroup) {
+        draftGroupCounter++;
+        groupToken = "DRAFT_GRUP_" + draftGroupCounter;
+      }
+
+      const convertedItems = [];
+      for (let i = 0; i < builderSubQuestions.length; i++) {
+        const sq = builderSubQuestions[i];
+        const labelIdx = isGroup ? `Pertanyaan #${i + 1}` : "Soal";
+
+        if (!sq.pertanyaan.trim() && !sq.gambar_soal && !sharedImg) {
+          alert(`${labelIdx}: Teks pertanyaan masih kosong.`);
+          return;
+        }
+
+        let finalKunci = "";
+        let finalCatLabel = "";
+
+        if (sq.tipe_soal === "PG") {
+          if (!sq.opsi_a.trim() || !sq.opsi_b.trim() || !sq.opsi_c.trim() || !sq.opsi_d.trim()) {
+            alert(`${labelIdx}: Lengkapi keempat pilihan A, B, C, dan D.`);
+            return;
+          }
+          if (!sq.kunci_pg) {
+            alert(`${labelIdx}: Klik salah satu huruf (A/B/C/D) untuk menentukan kunci jawaban.`);
+            return;
+          }
+          finalKunci = sq.kunci_pg;
+        } else if (sq.tipe_soal === "MCMA") {
+          if (!sq.opsi_a.trim() || !sq.opsi_b.trim() || !sq.opsi_c.trim() || !sq.opsi_d.trim()) {
+            alert(`${labelIdx}: Lengkapi keempat opsi A, B, C, dan D.`);
+            return;
+          }
+          if (sq.kunci_mcma.length === 0) {
+            alert(`${labelIdx}: Centang minimal satu huruf (A/B/C/D) sebagai kunci jawaban MCMA.`);
+            return;
+          }
+          finalKunci = sq.kunci_mcma.join(", ");
+        } else if (sq.tipe_soal === "KATEGORI") {
+          const l1 = (sq.cat_label1 || "Benar").trim();
+          const l2 = (sq.cat_label2 || "Salah").trim();
+          if (!l1 || !l2) {
+            alert(`${labelIdx}: Kedua label kategori wajib diisi.`);
+            return;
+          }
+          finalCatLabel = `${l1}|${l2}`;
+
+          const filledRows = ["A", "B", "C", "D"].filter(k => sq["opsi_" + k.toLowerCase()].trim() !== "");
+          if (filledRows.length < 2) {
+            alert(`${labelIdx}: Isi minimal 2 pernyataan untuk soal kategori.`);
+            return;
+          }
+          for (const k of filledRows) {
+            if (!sq.kunci_cat[k]) {
+              alert(`${labelIdx}: Pilih kunci (${l1} atau ${l2}) untuk Pernyataan ${k}.`);
+              return;
+            }
+          }
+          finalKunci = filledRows.map(k => `${k}=${sq.kunci_cat[k]}`).join(", ");
+        }
+
+        convertedItems.push({
+          pertanyaan: sq.pertanyaan.trim(),
+          gambar_soal: isGroup ? sharedImg : sq.gambar_soal,
+          opsi_a: sq.opsi_a.trim(),
+          opsi_b: sq.opsi_b.trim(),
+          opsi_c: sq.opsi_c.trim(),
+          opsi_d: sq.opsi_d.trim(),
+          kunci: finalKunci,
+          bobot: sq.bobot || 1,
+          gambar_a: sq.gambar_a || "",
+          gambar_b: sq.gambar_b || "",
+          gambar_c: sq.gambar_c || "",
+          gambar_d: sq.gambar_d || "",
+          tipe_soal: sq.tipe_soal,
+          label_kategori: finalCatLabel,
+          id_grup: groupToken,
+          teks_stimulus: sharedText
+        });
+      }
+
+      draftQuestions = draftQuestions.concat(convertedItems);
+
+      // Reset builder ke keadaan awal bersih
+      if (isGroup) {
+        document.getElementById("grpStimulusText").value = "";
+        clearGroupImage();
+      }
+      builderSubQuestions = [createEmptyBuilderSubQ()];
+      renderBuilderSubQuestions();
+      renderDraftCards();
+
+      document.getElementById("impPreviewSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     function populateImportMapelSelect(preferredMapel) {
       const sel = document.getElementById("impSelMapel");
@@ -4883,11 +5912,11 @@ Kunci: B</pre>
       const mapelKeys = Object.keys(teacherData.catalog || {});
 
       if (mapelKeys.length === 0) {
-        sel.innerHTML = `<option value="">Belum ada tab SOAL_ (Klik + Buat Mapel Baru)</option>`;
+        sel.innerHTML = `<option value="">Belum ada Mapel (Klik + Buat Mapel Baru)</option>`;
       } else {
         sel.innerHTML = mapelKeys.map(m => {
           const item = teacherData.catalog[m];
-          return `<option value="${esc(m)}">${esc(item.label)} (${esc(m)})</option>`;
+          return `<option value="${esc(m)}">${esc(item.label)}</option>`;
         }).join("");
         if (prev && teacherData.catalog[prev]) {
           sel.value = prev;
@@ -4937,13 +5966,12 @@ Kunci: B</pre>
       const banner = document.getElementById("impTargetBanner");
       const info = (teacherData.catalog || {})[mapel];
 
-      // Highlight active chip
       document.querySelectorAll("#impPaketChips .paket-chip").forEach(btn => {
         btn.classList.toggle("active", kode && btn.textContent.indexOf(kode) === 0);
       });
 
       if (!mapel || !info) {
-        banner.innerHTML = `<div style="color:#b45309;">Silakan pilih atau buat tab mata pelajaran terlebih dahulu.</div>`;
+        banner.innerHTML = `<div style="color:#b45309;">Silakan pilih atau buat Mata Pelajaran terlebih dahulu.</div>`;
         renderDraftCards();
         return;
       }
@@ -4953,22 +5981,22 @@ Kunci: B</pre>
       const nextNo = maxNo + 1;
 
       if (!kode) {
-        banner.innerHTML = `<div>Tujuan Tab: <span class="target-sheet-code">${esc(mapel)}</span> • <span style="color:#b45309;">Isi Kode Paket terlebih dahulu (misal TO-1)</span></div>`;
+        banner.innerHTML = `<div>Mapel: <strong>${esc(info.label)}</strong> • <span style="color:#b45309;">Isi Kode Paket terlebih dahulu (misal TO-1)</span></div>`;
       } else if (existingCount > 0) {
         banner.innerHTML = `
           <div>
-            Tujuan Simpan: Tab <span class="target-sheet-code">${esc(mapel)}</span> • Paket <strong>${esc(kode)}</strong>
+            Tujuan Simpan: <strong>${esc(info.label)}</strong> • Paket <strong>${esc(kode)}</strong>
             <div style="font-size:11.5px; color:#1e40af; margin-top:3px;">
-              Sudah ada <strong>${existingCount} soal</strong> di paket ini &rarr; soal baru akan otomatis turun ke baris bawah mulai <strong>No. ${nextNo}</strong>.
+              Sudah tersimpan <strong>${existingCount} soal</strong> di paket ini &rarr; soal baru otomatis melanjutkan mulai <strong>No. ${nextNo}</strong>.
             </div>
           </div>
         `;
       } else {
         banner.innerHTML = `
           <div>
-            Tujuan Simpan: Tab <span class="target-sheet-code">${esc(mapel)}</span> • Paket <strong>${esc(kode)}</strong> (Paket Baru)
+            Tujuan Simpan: <strong>${esc(info.label)}</strong> • Paket <strong>${esc(kode)}</strong> (Paket Baru)
             <div style="font-size:11.5px; color:#15803d; margin-top:3px;">
-              Akan ditambahkan ke baris paling bawah pada tab <strong>${esc(mapel)}</strong> mulai <strong>No. 1</strong>.
+              Akan tersimpan otomatis pada mapel <strong>${esc(info.label)}</strong> mulai <strong>No. 1</strong>.
             </div>
           </div>
         `;
@@ -4997,7 +6025,7 @@ Kunci: B</pre>
 
       const btn = document.getElementById("btnCreateSubject");
       btn.disabled = true;
-      btn.textContent = "Membuat tab...";
+      btn.textContent = "Membuat...";
       try {
         const res = await apiPost({
           action: "teacher_create_subject",
@@ -5005,7 +6033,7 @@ Kunci: B</pre>
           subject_name: rawName
         });
         if (!res.ok) {
-          alert(res.error || "Gagal membuat tab mata pelajaran.");
+          alert(res.error || "Gagal membuat mata pelajaran.");
           return;
         }
         teacherData = Object.assign({ password: teacherData.password }, res);
@@ -5013,21 +6041,21 @@ Kunci: B</pre>
         renderTeacherUI();
         if (res.createdSubject && res.createdSubject.mapel) {
           populateImportMapelSelect(res.createdSubject.mapel);
-          showTToast(`Tab mata pelajaran baru "${res.createdSubject.mapel}" berhasil dibuat dan siap diisi soal.`);
+          showTToast(`Mata pelajaran "${res.createdSubject.label}" berhasil ditambahkan dan siap diisi soal.`);
         }
       } catch (err) {
-        alert("Gagal membuat tab mapel: " + err.message);
+        alert("Gagal membuat mapel: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Buat Tab Mapel";
+        btn.textContent = "Buat Mapel";
       }
     }
 
     function switchImportSubmode(mode) {
+      document.getElementById("impVisualBox").classList.toggle("hidden", mode !== "visual");
       document.getElementById("impBulkBox").classList.toggle("hidden", mode !== "bulk");
-      document.getElementById("impSingleBox").classList.toggle("hidden", mode !== "single");
+      document.getElementById("subBtnVisual").classList.toggle("active", mode === "visual");
       document.getElementById("subBtnBulk").classList.toggle("active", mode === "bulk");
-      document.getElementById("subBtnSingle").classList.toggle("active", mode === "single");
     }
 
     function toggleFormatGuide() {
@@ -5036,23 +6064,31 @@ Kunci: B</pre>
 
     function fillSampleBulkText() {
       document.getElementById("impRawText").value =
-        "1. Ibu membeli 2,5 kg gula pasir dan 1 3/4 kg tepung terigu di warung. Total berat seluruh belanjaan Ibu adalah ...\n" +
-        "A. 3,25 kg\n" +
-        "B. 4,25 kg\n" +
-        "C. 4,50 kg\n" +
-        "D. 4,75 kg\n" +
+        "[STIMULUS]\n" +
+        "Bacalah teks berikut!\n" +
+        "Hutan mangrove di pesisir utara Jakarta memiliki peran penting dalam menahan abrasi air laut. Selain menjadi benteng alami dari gelombang pasang, akar-akar pohon bakau juga menjadi tempat berlindung berbagai jenis ikan.\n" +
+        "[/STIMULUS]\n\n" +
+        "1. Ide pokok paragraf tersebut adalah ...\n" +
+        "A. Jenis-jenis ikan di pesisir utara Jakarta\n" +
+        "B. Peran penting hutan mangrove di pesisir utara Jakarta\n" +
+        "C. Cara menanam pohon bakau untuk mencegah pasang\n" +
+        "D. Kerusakan pantai akibat abrasi air laut\n" +
         "Kunci: B\n\n" +
-        "2. Perhatikan kalimat berikut!\n" +
-        "\"Meskipun hujan turun sangat deras, para relawan tetap bersemangat menyalurkan bantuan.\"\n" +
-        "Sinonim kata menyalurkan pada kalimat tersebut adalah ...\n" +
-        "A. menimbun\n" +
-        "B. mendistribusikan\n" +
-        "C. mengumpulkan\n" +
-        "D. meminjamkan\n" +
-        "Kunci: B";
+        "2. Manakah pernyataan yang sesuai dengan isi teks di atas? (Pilih lebih dari satu)\n" +
+        "A. Hutan mangrove menahan abrasi air laut\n" +
+        "B. Pohon bakau merusak ekosistem ikan\n" +
+        "C. Akar pohon bakau menjadi tempat berlindung ikan\n" +
+        "D. Abrasi hanya terjadi di daerah pegunungan\n" +
+        "Kunci: A, C\n" +
+        "[/GRUP]\n\n" +
+        "3. Tentukan Benar atau Salah untuk setiap pernyataan operasi bilangan berikut!\n" +
+        "A. Hasil dari 1,5 + 2,25 adalah 3,75\n" +
+        "B. Pecahan 3/4 senilai dengan 0,80\n" +
+        "C. KPK dari 6 dan 8 adalah 24\n" +
+        "Kategori: Benar | Salah\n" +
+        "Kunci: A=Benar, B=Salah, C=Benar";
     }
 
-    // Drag & drop support for .docx dropzone
     window.addEventListener("DOMContentLoaded", () => {
       const dz = document.getElementById("docxDropzone");
       if (!dz) return;
@@ -5094,7 +6130,7 @@ Kunci: B</pre>
             const base64Raw = await image.read("base64");
             const contentType = image.contentType || "image/png";
             const rawDataUrl = `data:${contentType};base64,${base64Raw}`;
-            const compressedDataUrl = await compressDataUrlImage(rawDataUrl, 1000, 0.84);
+            const compressedDataUrl = await compressDataUrlImage(rawDataUrl, 1280, 0.85);
             docxImgCounter++;
             const token = `[[IMG_${docxImgCounter}]]`;
             docxExtractedImages[token] = compressedDataUrl;
@@ -5127,7 +6163,6 @@ Kunci: B</pre>
       const container = document.createElement("div");
       container.innerHTML = htmlStr;
 
-      // Ganti tag <img> menjadi token baris baru [[IMG_x]]
       container.querySelectorAll("img").forEach(img => {
         const token = img.getAttribute("src") || "";
         const span = document.createElement("span");
@@ -5135,7 +6170,6 @@ Kunci: B</pre>
         img.replaceWith(span);
       });
 
-      // Tandai opsi yang ditebalkan (Bold) di Word dengan [[BOLD]] sebagai petunjuk kunci otomatis
       container.querySelectorAll("p, li").forEach(el => {
         const txt = (el.textContent || "").trim();
         if (/^[A-Da-d][\.\)]\s*/.test(txt)) {
@@ -5148,13 +6182,11 @@ Kunci: B</pre>
         }
       });
 
-      // Ubah list <ol> bawaan Word menjadi nomor urut eksplisit jika belum bernomor
       let autoQNum = 0;
       container.querySelectorAll(":scope > ol").forEach(ol => {
         const topLis = Array.from(ol.children).filter(c => c.tagName === "LI");
         topLis.forEach(li => {
           autoQNum++;
-          // Cek apakah ada nested <ol> di dalam <li> untuk opsi A-D
           const nestedOl = li.querySelector("ol");
           let nestedLines = "";
           if (nestedOl) {
@@ -5212,7 +6244,12 @@ Kunci: B</pre>
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const questions = [];
       let curr = null;
-      let activeField = "pertanyaan"; // "pertanyaan" | "A" | "B" | "C" | "D"
+      let activeField = "pertanyaan";
+
+      let inStimulusBlock = false;
+      let activeGroupId = "";
+      let activeStimulusText = "";
+      let activeStimulusImg = "";
 
       const finalizeCurrent = () => {
         if (!curr) return;
@@ -5221,9 +6258,21 @@ Kunci: B</pre>
         curr.opsi_b = curr.opsi_b.trim();
         curr.opsi_c = curr.opsi_c.trim();
         curr.opsi_d = curr.opsi_d.trim();
-        if (!curr.kunci && curr.boldHint) {
-          curr.kunci = curr.boldHint;
+
+        if (!curr.kunci && curr.boldHints.length > 0) {
+          curr.kunci = curr.boldHints.join(", ");
         }
+
+        // Auto-detect Tipe_Soal from Kunci format
+        if (curr.kunci.includes("=")) {
+          curr.tipe_soal = "KATEGORI";
+          if (!curr.label_kategori) curr.label_kategori = "Benar|Salah";
+        } else if (parseLetterListClient(curr.kunci).length > 1) {
+          curr.tipe_soal = "MCMA";
+        } else {
+          curr.tipe_soal = "PG";
+        }
+
         if (curr.pertanyaan || curr.gambar_soal) {
           questions.push(curr);
         }
@@ -5234,20 +6283,24 @@ Kunci: B</pre>
         let cleaned = lineStr;
         if (cleaned.includes("[[BOLD_OPT]]")) {
           cleaned = cleaned.replace("[[BOLD_OPT]]", "").trim();
-          if (curr && ["A", "B", "C", "D"].includes(targetField)) {
-            curr.boldHint = targetField;
+          if (curr && ["A", "B", "C", "D"].includes(targetField) && !curr.boldHints.includes(targetField)) {
+            curr.boldHints.push(targetField);
           }
         }
         const imgMatches = cleaned.match(/\[\[IMG_\d+\]\]/g);
-        if (imgMatches && curr) {
+        if (imgMatches) {
           imgMatches.forEach(tok => {
             const dataUrl = (imgMap && imgMap[tok]) || "";
             if (dataUrl) {
-              if (targetField === "A" && !curr.gambar_a) curr.gambar_a = dataUrl;
-              else if (targetField === "B" && !curr.gambar_b) curr.gambar_b = dataUrl;
-              else if (targetField === "C" && !curr.gambar_c) curr.gambar_c = dataUrl;
-              else if (targetField === "D" && !curr.gambar_d) curr.gambar_d = dataUrl;
-              else if (!curr.gambar_soal) curr.gambar_soal = dataUrl;
+              if (inStimulusBlock) {
+                if (!activeStimulusImg) activeStimulusImg = dataUrl;
+              } else if (curr) {
+                if (targetField === "A" && !curr.gambar_a) curr.gambar_a = dataUrl;
+                else if (targetField === "B" && !curr.gambar_b) curr.gambar_b = dataUrl;
+                else if (targetField === "C" && !curr.gambar_c) curr.gambar_c = dataUrl;
+                else if (targetField === "D" && !curr.gambar_d) curr.gambar_d = dataUrl;
+                else if (!curr.gambar_soal) curr.gambar_soal = dataUrl;
+              }
             }
             cleaned = cleaned.replace(tok, "").trim();
           });
@@ -5256,27 +6309,73 @@ Kunci: B</pre>
       };
 
       lines.forEach(line => {
-        // 1. Deteksi baris Kunci Jawaban: "Kunci: B", "Kunci Jawaban = B", "Jawaban: B"
-        const keyMatch = line.match(/^(?:kunci(?:\s*jawaban)?|jawaban)\s*[:=\-]?\s*([A-Da-d])\b/i);
-        if (keyMatch && curr) {
-          curr.kunci = keyMatch[1].toUpperCase();
+        if (/^\[STIMULUS\]$/i.test(line)) {
+          finalizeCurrent();
+          inStimulusBlock = true;
+          draftGroupCounter++;
+          activeGroupId = "DRAFT_GRUP_" + draftGroupCounter;
+          activeStimulusText = "";
+          activeStimulusImg = "";
+          return;
+        }
+        if (/^\[\/STIMULUS\]$/i.test(line)) {
+          inStimulusBlock = false;
+          return;
+        }
+        if (/^\[\/GRUP\]$/i.test(line)) {
+          finalizeCurrent();
+          activeGroupId = "";
+          activeStimulusText = "";
+          activeStimulusImg = "";
           return;
         }
 
-        // 2. Deteksi baris Bobot opsional: "Bobot: 2"
+        if (inStimulusBlock) {
+          const cleanStim = extractTokensFromLine(line, "stimulus");
+          if (cleanStim) {
+            activeStimulusText += (activeStimulusText ? "\n" : "") + cleanStim;
+          }
+          return;
+        }
+
+        // Kategori: Benar | Salah
+        const catMatch = line.match(/^kategori\s*[:=\-]?\s*(.+)$/i);
+        if (catMatch && curr) {
+          curr.label_kategori = catMatch[1].replace(/\s*\|\s*/g, "|").trim();
+          curr.tipe_soal = "KATEGORI";
+          return;
+        }
+
+        // Kunci: B | Kunci: A, C | Kunci: A=Benar, B=Salah, C=Benar
+        const keyMatch = line.match(/^(?:kunci(?:\s*jawaban)?|jawaban)\s*[:=\-]?\s*(.+)$/i);
+        if (keyMatch && curr) {
+          const rawKeyVal = keyMatch[1].trim();
+          if (rawKeyVal.includes("=")) {
+            const pairs = [];
+            rawKeyVal.split(/[,;]+/).forEach(p => {
+              const pm = p.trim().match(/^([A-Da-d])\s*[:=]\s*(.+)$/);
+              if (pm) pairs.push(`${pm[1].toUpperCase()}=${pm[2].trim()}`);
+            });
+            curr.kunci = pairs.join(", ");
+          } else {
+            const letters = parseLetterListClient(rawKeyVal);
+            curr.kunci = letters.join(", ");
+          }
+          return;
+        }
+
         const bobotMatch = line.match(/^bobot\s*[:=\-]?\s*(\d+)/i);
         if (bobotMatch && curr) {
           curr.bobot = Math.max(1, Number(bobotMatch[1]) || 1);
           return;
         }
 
-        // 3. Deteksi awal nomor soal baru: "1. ..." atau "1) ..."
         const qStartMatch = line.match(/^(\d{1,3})\s*[\.\)]\s*(.*)$/);
         if (qStartMatch) {
           finalizeCurrent();
           curr = {
             pertanyaan: "",
-            gambar_soal: "",
+            gambar_soal: activeGroupId ? activeStimulusImg : "",
             opsi_a: "",
             opsi_b: "",
             opsi_c: "",
@@ -5287,7 +6386,11 @@ Kunci: B</pre>
             gambar_b: "",
             gambar_c: "",
             gambar_d: "",
-            boldHint: ""
+            tipe_soal: "PG",
+            label_kategori: "",
+            id_grup: activeGroupId,
+            teks_stimulus: activeGroupId ? activeStimulusText : "",
+            boldHints: []
           };
           activeField = "pertanyaan";
           const rest = extractTokensFromLine(qStartMatch[2], "pertanyaan");
@@ -5297,7 +6400,6 @@ Kunci: B</pre>
 
         if (!curr) return;
 
-        // 4. Deteksi opsi pilihan ganda: "A. ...", "a) ...", "B. ...", dst.
         const optMatch = line.match(/^([A-Da-d])\s*[\.\)]\s*(.*)$/);
         if (optMatch) {
           const letter = optMatch[1].toUpperCase();
@@ -5310,7 +6412,6 @@ Kunci: B</pre>
           return;
         }
 
-        // 5. Baris lanjutan dari pertanyaan atau opsi aktif
         const contText = extractTokensFromLine(line, activeField);
         if (!contText) return;
         if (activeField === "pertanyaan") {
@@ -5330,103 +6431,25 @@ Kunci: B</pre>
       return questions;
     }
 
-    // Input Satuan Helpers
-    function setSingleKey(letter) {
-      singleTempKey = letter;
-      ["A", "B", "C", "D"].forEach(k => {
-        const row = document.getElementById("sngOptRow" + k);
-        if (row) row.classList.toggle("is-key", k === letter);
-      });
-      document.getElementById("sngKeyLabel").textContent = "Pilihan " + letter;
-    }
-
-    async function handleSingleImageUpload(inputEl) {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
-      const badge = document.getElementById("sngImgSizeBadge");
-      if (badge) {
-        badge.textContent = "Mengompres...";
-        badge.classList.remove("hidden");
-      }
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        singleTempImageData = await compressDataUrlImage(e.target.result, 1280, 0.85);
-        document.getElementById("sngImgPreview").src = singleTempImageData;
-        document.getElementById("sngImgPreviewWrap").classList.remove("hidden");
-        document.getElementById("btnClearSngImg").classList.remove("hidden");
-        if (badge) {
-          badge.textContent = "Terkompresi • " + formatDataUrlKb(singleTempImageData);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearSingleImage() {
-      singleTempImageData = "";
-      document.getElementById("sngGambarFile").value = "";
-      document.getElementById("sngImgPreviewWrap").classList.add("hidden");
-      document.getElementById("btnClearSngImg").classList.add("hidden");
-      const badge = document.getElementById("sngImgSizeBadge");
-      if (badge) badge.classList.add("hidden");
-    }
-
-    function addSingleQuestionToDraft() {
-      const pertanyaan = document.getElementById("sngPertanyaan").value.trim();
-      const opsiA = document.getElementById("sngOpsiA").value.trim();
-      const opsiB = document.getElementById("sngOpsiB").value.trim();
-      const opsiC = document.getElementById("sngOpsiC").value.trim();
-      const opsiD = document.getElementById("sngOpsiD").value.trim();
-      const bobot = Math.max(1, Number(document.getElementById("sngBobot").value) || 1);
-
-      if (!pertanyaan && !singleTempImageData) {
-        alert("Isi teks pertanyaan atau unggah gambar soal terlebih dahulu.");
-        return;
-      }
-      if (!opsiA || !opsiB || !opsiC || !opsiD) {
-        alert("Lengkapi keempat pilihan jawaban (A, B, C, dan D).");
-        return;
-      }
-      if (!singleTempKey) {
-        alert("Klik salah satu huruf (A, B, C, atau D) untuk menandai kunci jawaban.");
-        return;
-      }
-
-      draftQuestions.push({
-        pertanyaan: pertanyaan,
-        gambar_soal: singleTempImageData,
-        opsi_a: opsiA,
-        opsi_b: opsiB,
-        opsi_c: opsiC,
-        opsi_d: opsiD,
-        kunci: singleTempKey,
-        bobot: bobot,
-        gambar_a: "",
-        gambar_b: "",
-        gambar_c: "",
-        gambar_d: ""
-      });
-
-      // Reset form satuan
-      document.getElementById("sngPertanyaan").value = "";
-      document.getElementById("sngOpsiA").value = "";
-      document.getElementById("sngOpsiB").value = "";
-      document.getElementById("sngOpsiC").value = "";
-      document.getElementById("sngOpsiD").value = "";
-      document.getElementById("sngBobot").value = "1";
-      clearSingleImage();
-      setSingleKey("");
-      document.getElementById("sngKeyLabel").textContent = "Belum dipilih (klik huruf A/B/C/D di atas)";
-
-      renderDraftCards();
-      document.getElementById("impPreviewSection").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    // Preview & Live Editor
+    // Preview & Live Editor (Mendukung PG, MCMA, KATEGORI, dan Soal Grup)
     function validateSingleDraft(q) {
       const errors = [];
+      const tipe = (q.tipe_soal || "PG").toUpperCase();
       if (!q.pertanyaan && !q.gambar_soal) errors.push("Teks soal kosong");
-      if (!q.opsi_a || !q.opsi_b || !q.opsi_c || !q.opsi_d) errors.push("Opsi A–D belum lengkap");
-      if (!["A", "B", "C", "D"].includes(String(q.kunci || "").toUpperCase())) errors.push("Kunci belum dipilih");
+
+      if (tipe === "KATEGORI") {
+        const filled = ["A", "B", "C", "D"].filter(k => (q["opsi_" + k.toLowerCase()] || "").trim() !== "");
+        if (filled.length < 2) errors.push("Minimal 2 pernyataan");
+        const kMap = parseCategoryMapClient(q.kunci);
+        const missingKeys = filled.filter(k => !kMap[k]);
+        if (missingKeys.length > 0) errors.push("Kunci baris " + missingKeys.join(",") + " belum dipilih");
+      } else if (tipe === "MCMA") {
+        if (!q.opsi_a || !q.opsi_b || !q.opsi_c || !q.opsi_d) errors.push("Opsi A–D belum lengkap");
+        if (parseLetterListClient(q.kunci).length === 0) errors.push("Kunci MCMA belum dipilih");
+      } else {
+        if (!q.opsi_a || !q.opsi_b || !q.opsi_c || !q.opsi_d) errors.push("Opsi A–D belum lengkap");
+        if (!["A", "B", "C", "D"].includes(String(q.kunci || "").toUpperCase())) errors.push("Kunci belum dipilih");
+      }
       return errors;
     }
 
@@ -5456,10 +6479,21 @@ Kunci: B</pre>
         const isInvalid = errs.length > 0;
         if (isInvalid) invalidCount++;
         const targetNo = baseNo + idx + 1;
+        const tipe = (q.tipe_soal || "PG").toUpperCase();
 
         const statusTag = isInvalid
           ? `<span class="st-badge alert">${esc(errs.join(" • "))}</span>`
           : `<span class="st-badge done">Siap Simpan</span>`;
+
+        const grupTag = q.id_grup
+          ? `<span class="st-badge working">Grup Stimulus</span>`
+          : "";
+
+        const stimPreview = q.teks_stimulus
+          ? `<div style="font-size:11.5px; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:7px 10px; margin-bottom:8px;">
+               <strong>Wacana Bersama:</strong> ${esc(q.teks_stimulus.slice(0, 140))}${q.teks_stimulus.length > 140 ? "..." : ""}
+             </div>`
+          : "";
 
         const imgBlock = q.gambar_soal
           ? `<div class="preview-img-strip">
@@ -5476,23 +6510,67 @@ Kunci: B</pre>
                <button type="button" class="btn-mini-link" onclick="replaceDraftImage(${idx})">+ Sisipkan Gambar Soal</button>
              </div>`;
 
-        const renderOptInput = (letter, fieldName, val) => {
-          const isKey = String(q.kunci || "").toUpperCase() === letter;
-          return `
-            <div class="preview-opt-item ${isKey ? "is-key" : ""}">
-              <button type="button" class="key-pill-radio" title="Jadikan ${letter} sebagai kunci" onclick="updateDraftKey(${idx}, '${letter}')">${letter}</button>
-              <input type="text" class="preview-opt-input" value="${esc(val)}" placeholder="Isi pilihan ${letter}..." oninput="updateDraftField(${idx}, '${fieldName}', this.value)" />
+        let optsEditorHtml = "";
+        if (tipe === "KATEGORI") {
+          const cats = (q.label_kategori || "Benar|Salah").split("|");
+          const l1 = (cats[0] || "Benar").trim();
+          const l2 = (cats[1] || "Salah").trim();
+          const kMap = parseCategoryMapClient(q.kunci);
+          const letters = ["A", "B", "C", "D"];
+
+          optsEditorHtml = `
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              ${letters.map(l => {
+                const fieldName = "opsi_" + l.toLowerCase();
+                const val = q[fieldName] || "";
+                const cur = kMap[l] || "";
+                return `
+                  <div class="preview-opt-item ${cur ? "is-key" : ""}" style="justify-content:space-between;">
+                    <span style="font-weight:800; font-size:12px; color:#334155; width:20px;">${l}.</span>
+                    <input type="text" class="preview-opt-input" value="${esc(val)}" placeholder="Pernyataan ${l}..." oninput="updateDraftField(${idx}, '${fieldName}', this.value)" />
+                    <div class="cat-toggle-pair">
+                      <button type="button" class="cat-toggle-btn ${cur === l1 ? "selected-1" : ""}" onclick="updateDraftCatRow(${idx}, '${l}', '${esc(l1)}')">${esc(l1)}</button>
+                      <button type="button" class="cat-toggle-btn ${cur === l2 ? "selected-2" : ""}" onclick="updateDraftCatRow(${idx}, '${l}', '${esc(l2)}')">${esc(l2)}</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
             </div>
           `;
-        };
+        } else {
+          const mcmaList = parseLetterListClient(q.kunci);
+          const renderOptInput = (letter, fieldName, val) => {
+            const isKey = tipe === "MCMA"
+              ? mcmaList.includes(letter)
+              : String(q.kunci || "").toUpperCase() === letter;
+            const clickFn = tipe === "MCMA"
+              ? `toggleDraftMcmaKey(${idx}, '${letter}')`
+              : `updateDraftKey(${idx}, '${letter}')`;
+            return `
+              <div class="preview-opt-item ${isKey ? "is-key" : ""}">
+                <button type="button" class="key-pill-radio" onclick="${clickFn}">${tipe === "MCMA" && isKey ? "✓" : letter}</button>
+                <input type="text" class="preview-opt-input" value="${esc(val)}" placeholder="Isi pilihan ${letter}..." oninput="updateDraftField(${idx}, '${fieldName}', this.value)" />
+              </div>
+            `;
+          };
+          optsEditorHtml = `
+            <div class="preview-opts-grid">
+              ${renderOptInput("A", "opsi_a", q.opsi_a)}
+              ${renderOptInput("B", "opsi_b", q.opsi_b)}
+              ${renderOptInput("C", "opsi_c", q.opsi_c)}
+              ${renderOptInput("D", "opsi_d", q.opsi_d)}
+            </div>
+          `;
+        }
 
         return `
           <div class="preview-q-card ${isInvalid ? "invalid" : ""}">
             <div class="preview-q-header">
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="background:#1e3a8a; color:#fff; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:7px;">
-                  Akan masuk No. ${targetNo} (${esc(kode)})
+                  No. ${targetNo} (${esc(kode)}) • ${esc(tipe)}
                 </span>
+                ${grupTag}
                 ${statusTag}
               </div>
               <button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="deleteDraftQuestion(${idx})">
@@ -5500,15 +6578,10 @@ Kunci: B</pre>
               </button>
             </div>
 
+            ${stimPreview}
             <textarea class="preview-q-textarea" placeholder="Teks pertanyaan..." oninput="updateDraftField(${idx}, 'pertanyaan', this.value)">${esc(q.pertanyaan)}</textarea>
             ${imgBlock}
-
-            <div class="preview-opts-grid">
-              ${renderOptInput("A", "opsi_a", q.opsi_a)}
-              ${renderOptInput("B", "opsi_b", q.opsi_b)}
-              ${renderOptInput("C", "opsi_c", q.opsi_c)}
-              ${renderOptInput("D", "opsi_d", q.opsi_d)}
-            </div>
+            ${optsEditorHtml}
           </div>
         `;
       }).join("");
@@ -5516,6 +6589,7 @@ Kunci: B</pre>
       const summaryEl = document.getElementById("draftValidationSummary");
       const reminderEl = document.getElementById("saveTargetReminder");
       const btnSave = document.getElementById("btnSaveDraftToSheet");
+      const mapelLabel = info ? info.label : mapel;
 
       if (invalidCount > 0) {
         summaryEl.innerHTML = `<span style="color:#dc2626; font-weight:700;">Ada ${invalidCount} soal yang belum lengkap (cek bingkai merah di bawah).</span>`;
@@ -5523,7 +6597,7 @@ Kunci: B</pre>
         btnSave.disabled = true;
       } else {
         summaryEl.innerHTML = `<span style="color:#16a34a; font-weight:600;">Semua ${draftQuestions.length} soal sudah valid dan siap disimpan.</span>`;
-        reminderEl.innerHTML = `Tujuan: Tab <strong>${esc(mapel || "-")}</strong> • Paket <strong>${esc(kode)}</strong> (No. ${baseNo + 1} s.d. ${baseNo + draftQuestions.length})`;
+        reminderEl.innerHTML = `Tujuan: Mapel <strong>${esc(mapelLabel || "-")}</strong> • Paket <strong>${esc(kode)}</strong> (No. ${baseNo + 1} s.d. ${baseNo + draftQuestions.length})`;
         btnSave.disabled = !mapel || !kode;
       }
     }
@@ -5531,7 +6605,6 @@ Kunci: B</pre>
     function updateDraftField(idx, field, val) {
       if (!draftQuestions[idx]) return;
       draftQuestions[idx][field] = val;
-      // Update validation status lightly without losing input focus
       const card = document.querySelectorAll("#draftCardsContainer .preview-q-card")[idx];
       if (card) {
         const errs = validateSingleDraft(draftQuestions[idx]);
@@ -5550,11 +6623,12 @@ Kunci: B</pre>
 
       const btnSave = document.getElementById("btnSaveDraftToSheet");
       const reminderEl = document.getElementById("saveTargetReminder");
+      const mapelLabel = info ? info.label : mapel;
       if (invalidCount > 0) {
         reminderEl.innerHTML = `<span style="color:#dc2626; font-weight:600;">Masih ada ${invalidCount} soal yang perlu dilengkapi.</span>`;
         btnSave.disabled = true;
       } else {
-        reminderEl.innerHTML = `Tujuan: Tab <strong>${esc(mapel || "-")}</strong> • Paket <strong>${esc(kode)}</strong> (No. ${baseNo + 1} s.d. ${baseNo + draftQuestions.length})`;
+        reminderEl.innerHTML = `Tujuan: Mapel <strong>${esc(mapelLabel || "-")}</strong> • Paket <strong>${esc(kode)}</strong> (No. ${baseNo + 1} s.d. ${baseNo + draftQuestions.length})`;
         btnSave.disabled = !mapel || !kode;
       }
     }
@@ -5562,6 +6636,27 @@ Kunci: B</pre>
     function updateDraftKey(idx, letter) {
       if (!draftQuestions[idx]) return;
       draftQuestions[idx].kunci = letter;
+      renderDraftCards();
+    }
+
+    function toggleDraftMcmaKey(idx, letter) {
+      if (!draftQuestions[idx]) return;
+      const list = parseLetterListClient(draftQuestions[idx].kunci);
+      const pos = list.indexOf(letter);
+      if (pos !== -1) list.splice(pos, 1);
+      else list.push(letter);
+      draftQuestions[idx].kunci = ["A", "B", "C", "D"].filter(l => list.includes(l)).join(", ");
+      renderDraftCards();
+    }
+
+    function updateDraftCatRow(idx, rowLetter, chosenLabel) {
+      if (!draftQuestions[idx]) return;
+      const map = parseCategoryMapClient(draftQuestions[idx].kunci);
+      map[rowLetter] = chosenLabel;
+      draftQuestions[idx].kunci = ["A", "B", "C", "D"]
+        .filter(k => map[k])
+        .map(k => `${k}=${map[k]}`)
+        .join(", ");
       renderDraftCards();
     }
 
@@ -5574,7 +6669,7 @@ Kunci: B</pre>
         if (!file) return;
         const reader = new FileReader();
         reader.onload = async e => {
-          draftQuestions[idx].gambar_soal = await compressDataUrlImage(e.target.result, 1000, 0.84);
+          draftQuestions[idx].gambar_soal = await compressDataUrlImage(e.target.result, 1280, 0.85);
           renderDraftCards();
         };
         reader.readAsDataURL(file);
@@ -5605,7 +6700,7 @@ Kunci: B</pre>
       const kodePaket = (document.getElementById("impKodePaket").value || "").trim();
 
       if (!mapel) {
-        alert("Pilih atau buat tab Mata Pelajaran terlebih dahulu.");
+        alert("Pilih atau buat Mata Pelajaran terlebih dahulu.");
         return;
       }
       if (!kodePaket) {
@@ -5617,7 +6712,6 @@ Kunci: B</pre>
       const btn = document.getElementById("btnSaveDraftToSheet");
       btn.disabled = true;
 
-      // Kirim bertahap per 8 soal agar aman jika banyak gambar di-upload ke Drive
       const CHUNK_SIZE = 8;
       let totalInserted = 0;
       let totalImages = 0;
@@ -5655,16 +6749,17 @@ Kunci: B</pre>
           teacherData = Object.assign({ password: teacherData.password }, latestRes);
         }
 
+        const savedMapelLabel = (latestRes && latestRes.importSummary && latestRes.importSummary.mapel_label) || mapel;
         draftQuestions = [];
         document.getElementById("impRawText").value = "";
-        document.getElementById("docxStatusText").textContent = "Mendukung ekstraksi teks soal, pilihan ganda A–D, kunci jawaban, dan gambar otomatis.";
+        document.getElementById("docxStatusText").textContent = "Otomatis membaca soal, opsi A–D, kunci jawaban, serta mengompres & mengunggah gambar ke Google Drive.";
         renderTeacherUI();
         populateImportMapelSelect(mapel);
         renderDraftCards();
 
         const imgNote = totalImages > 0 ? ` (${totalImages} gambar otomatis di-upload ke Google Drive)` : "";
         showTToast(
-          `Berhasil menyimpan ${totalInserted} soal ke tab "${mapel}" paket "${kodePaket}" (No. ${firstNo} s.d. ${lastNo})${imgNote}.`
+          `Berhasil menyimpan ${totalInserted} soal ke mapel "${savedMapelLabel}" paket "${kodePaket}" (No. ${firstNo} s.d. ${lastNo})${imgNote}.`
         );
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
@@ -5690,12 +6785,8 @@ Kunci: B</pre>
       return kb + " KB";
     }
 
-    /**
-     * Kompresi adaptif agar ukuran setiap gambar berada di kisaran 200-300 KB (maks 280 KB)
-     * sehingga hemat kuota Google Drive namun teks/diagram soal tetap tajam terbaca.
-     */
     function compressDataUrlImage(dataUrl, maxWidth, initialQuality) {
-      const TARGET_MAX_BYTES = 280 * 1024; // 280 KB (aman di bawah 300 KB)
+      const TARGET_MAX_BYTES = 280 * 1024;
       return new Promise(resolve => {
         const img = new Image();
         img.onload = () => {
@@ -5749,6 +6840,34 @@ Kunci: B</pre>
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    /**
+     * Mengacak urutan soal per siswa sambil menjaga keutuhan Soal Grup (ID_Grup).
+     */
+    function shuffleQuestionBlocks(questions) {
+      const blocks = [];
+      const groupBlockMap = {};
+
+      questions.forEach(q => {
+        const gid = String(q.id_grup || "").trim();
+        if (gid) {
+          if (!groupBlockMap[gid]) {
+            groupBlockMap[gid] = [];
+            blocks.push(groupBlockMap[gid]);
+          }
+          groupBlockMap[gid].push(q);
+        } else {
+          blocks.push([q]);
+        }
+      });
+
+      const shuffledBlocks = shuffleArray(blocks);
+      const flattened = [];
+      shuffledBlocks.forEach(blk => {
+        blk.forEach(item => flattened.push(item));
+      });
+      return flattened;
     }
 
     function formatNowIndonesian() {
