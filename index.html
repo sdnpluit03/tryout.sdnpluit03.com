@@ -2858,6 +2858,180 @@
       white-space: pre-line;
     }
 
+
+    /* ========================================================================
+       V8 ENHANCEMENTS: CLEAR STUDENT INSTRUCTION BOX & TEACHER PREVIEW/EDIT DB
+       ======================================================================== */
+    .student-instruction-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f0f6ff;
+      border-left: 4px solid #0d6efd;
+      border-top: 1px solid #dbeafe;
+      border-right: 1px solid #dbeafe;
+      border-bottom: 1px solid #dbeafe;
+      border-radius: 0 9px 9px 0;
+      padding: 9px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
+
+    .student-instruction-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0d6efd;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Student-View Preview Modal (Simulasi Tampilan Siswa bagi Guru) */
+    .sim-preview-modal {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.32);
+      animation: fadeInScale 0.2s ease;
+    }
+
+    .sim-preview-topbar {
+      background: linear-gradient(135deg, #2d629b 0%, #3a73ad 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-preview-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+      background: #f8fafc;
+    }
+
+    .sim-preview-sheet {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 22px 26px;
+      min-height: 320px;
+    }
+
+    .sim-preview-footer {
+      padding: 12px 20px;
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Saved Database Questions Cards */
+    .db-q-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      transition: 0.18s;
+    }
+
+    .db-q-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .db-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .db-q-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .db-q-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #0f172a;
+      white-space: pre-line;
+      margin-bottom: 10px;
+    }
+
+    .db-opts-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .db-opts-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .db-opt-pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+    }
+
+    .db-opt-pill.correct {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    /* Edit Database Question Modal */
+    .edit-db-modal {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.32);
+      animation: fadeInScale 0.2s ease;
+    }
+
+    .edit-db-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
     .violation-card {
       background: #fff;
       border-radius: 16px;
@@ -3146,9 +3320,12 @@
             </div>
           </div>
 
-          <!-- Kolom Kanan (Badge Jenis Soal, Pertanyaan & Area Jawaban Dinamis) -->
+          <!-- Kolom Kanan (Petunjuk Cara Menjawab, Pertanyaan & Area Jawaban Dinamis) -->
           <div id="exAnswerPane" class="answer-pane">
-            <div id="exTypeHeaderStrip" class="q-type-header-strip"></div>
+            <div id="exInstructionBox" class="student-instruction-box">
+              <span class="student-instruction-icon">i</span>
+              <span id="exInstructionText">Pilihlah satu jawaban yang paling tepat.</span>
+            </div>
             <div id="exQuestionText" class="q-body-text"></div>
             <div id="exOptionsList" class="anbk-options"></div>
           </div>
@@ -3665,7 +3842,7 @@
                 <line x1="12" y1="8" x2="12" y2="16"></line>
                 <line x1="8" y1="12" x2="16" y2="12"></line>
               </svg>
-              Buat Soal Visual (Otomatis &amp; Anti-Salah)
+              Buat Soal Baru (Visual)
             </button>
             <button type="button" id="subBtnBulk" class="submode-btn" onclick="switchImportSubmode('bulk')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -3673,7 +3850,16 @@
                 <polyline points="17 8 12 3 7 8"></polyline>
                 <line x1="12" y1="3" x2="12" y2="15"></line>
               </svg>
-              Import dari File Word (.docx) / Paste Teks
+              Import Word (.docx) / Paste
+            </button>
+            <button type="button" id="subBtnSaved" class="submode-btn" onclick="switchImportSubmode('saved')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+              Lihat &amp; Edit Soal Tersimpan
+              <span id="badgeSavedDbCount" class="t-tab-badge">0</span>
             </button>
           </div>
 
@@ -3740,6 +3926,10 @@
             <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
               <button id="btnAddSubQuestionInGroup" type="button" class="btn-mini-link hidden" style="padding:10px 15px; font-size:12.5px; border-color:#93c5fd; color:#1d4ed8;" onclick="addSubQuestionCard()">
                 + Tambah Pertanyaan Lagi untuk Wacana Ini
+              </button>
+
+              <button type="button" class="btn-mini-link" style="padding:10px 15px; font-size:12.5px; border-color:#0d6efd; color:#0d6efd; background:#eff6ff;" onclick="previewBuilderAsStudent()">
+                👁 Lihat Tampilan Siswa
               </button>
 
               <button type="button" class="t-btn-primary" onclick="commitBuilderToDraft()">
@@ -3822,6 +4012,32 @@ Kunci: A, C
               </button>
             </div>
           </div>
+
+          <!-- ================================================================
+               SUBMODE C: LIHAT & EDIT SOAL TERSIMPAN DI DATABASE (SPREADSHEET)
+               ================================================================ -->
+          <div id="impSavedBox" class="hidden">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; background:#f8fafc; padding:12px 14px; border-radius:12px; border:1px solid #e2e8f0;">
+              <div style="font-size:12.5px; color:#334155;">
+                Menampilkan soal yang sudah tersimpan di <strong id="savedDbHeaderLabel">Mapel &amp; Paket terpilih</strong>. Klik <strong>Edit</strong> untuk merevisi teks, gambar, atau kunci jawaban.
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#475569; cursor:pointer;">
+                  <input id="chkSavedAllPackages" type="checkbox" onchange="loadSavedQuestionsFromDb()" style="accent-color:#0d6efd;" />
+                  Tampilkan semua paket di mapel ini
+                </label>
+                <button id="btnReloadSavedDb" type="button" class="btn-token-refresh" onclick="loadSavedQuestionsFromDb()">
+                  ↻ Muat Ulang
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-bottom:12px;">
+              <input id="savedDbSearch" type="text" class="t-input" placeholder="Cari kata kunci pertanyaan atau nomor soal..." oninput="renderSavedQuestionsList()" />
+            </div>
+
+            <div id="savedDbListContainer"></div>
+          </div>
         </div>
 
         <!-- Kartu 3: Daftar Pratinjau & Editor Sebelum Simpan ke Spreadsheet -->
@@ -3892,6 +4108,82 @@ Kunci: A, C
       </div>
     </div>
   </section>
+
+  <!-- MODAL SIMULASI TAMPILAN SISWA (PREVIEW UNTUK GURU) -->
+  <div id="studentViewModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStudentViewModal()">
+    <div class="sim-preview-modal">
+      <div class="sim-preview-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="background:rgba(255,255,255,0.2); padding:4px 10px; border-radius:8px; font-size:11.5px; font-weight:700;">
+            PRATINJAU LAYAR SISWA
+          </span>
+          <span id="simPreviewTitle" style="font-size:14px; font-weight:700;">Soal No. 1</span>
+        </div>
+        <button type="button" class="modal-close-x" style="color:#ffffff; font-size:22px;" onclick="closeStudentViewModal()">×</button>
+      </div>
+
+      <div class="sim-preview-body">
+        <div class="sim-preview-sheet">
+          <div id="simSplitGrid" class="question-split-grid single-col">
+            <div id="simStimulusPane" class="stimulus-pane hidden">
+              <div id="simStimulusText" class="stimulus-text-box hidden"></div>
+              <div id="simStimulusImgWrap" class="hidden">
+                <img id="simStimulusImg" src="" alt="Stimulus" onclick="openZoomImage(this.src)" />
+                <div style="font-size:11px; color:#6b7280; margin-top:6px;">Klik gambar untuk memperbesar</div>
+              </div>
+            </div>
+
+            <div id="simAnswerPane" class="answer-pane">
+              <div id="simInstructionBox" class="student-instruction-box">
+                <span class="student-instruction-icon">i</span>
+                <span id="simInstructionText">Pilihlah satu jawaban yang paling tepat.</span>
+              </div>
+              <div id="simQuestionText" class="q-body-text"></div>
+              <div id="simOptionsList" class="anbk-options"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-preview-footer">
+        <div style="font-size:12px; color:#475569;">
+          Ini adalah tampilan persis yang akan muncul di layar ujian siswa (tanpa label kategori soal).
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button id="btnSimPrev" type="button" class="btn-mini-link" style="padding:7px 14px;" onclick="stepStudentViewModal(-1)">◀ Sebelumnya</button>
+          <button id="btnSimNext" type="button" class="btn-mini-link" style="padding:7px 14px;" onclick="stepStudentViewModal(1)">Berikutnya ▶</button>
+          <button type="button" class="t-btn-primary" style="padding:7px 16px;" onclick="closeStudentViewModal()">Tutup Pratinjau</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT SOAL TERSIMPAN (DATABASE) -->
+  <div id="editSavedModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditSavedModal()">
+    <div class="edit-db-modal">
+      <div class="sim-preview-topbar">
+        <div>
+          <div id="editDbModalTitle" style="font-size:15px; font-weight:700;">Edit Soal Tersimpan</div>
+          <div id="editDbModalSub" style="font-size:11.5px; opacity:0.9;">Perubahan langsung memperbarui data di Spreadsheet</div>
+        </div>
+        <button type="button" class="modal-close-x" style="color:#ffffff; font-size:22px;" onclick="closeEditSavedModal()">×</button>
+      </div>
+
+      <div id="editDbModalBody" class="edit-db-body"></div>
+
+      <div class="sim-preview-footer">
+        <button type="button" class="btn-mini-link" style="padding:8px 14px; border-color:#0d6efd; color:#0d6efd;" onclick="previewEditedDbQuestionAsStudent()">
+          👁 Lihat Tampilan Siswa
+        </button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="btn-mini-link" style="padding:8px 14px;" onclick="closeEditSavedModal()">Batal</button>
+          <button id="btnSaveEditedDb" type="button" class="t-btn-success" style="padding:8px 18px;" onclick="saveEditedDbQuestion()">
+            Simpan Perubahan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL DAFTAR SOAL -->
   <div id="daftarSoalModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDaftarSoalModal()">
@@ -4461,24 +4753,12 @@ Kunci: A, C
         stimImg.removeAttribute("src");
       }
 
-      // Render Badge Jenis Soal & Info Grup
+      // Render Petunjuk Cara Menjawab yang Jelas untuk Siswa (tanpa label tipe/kategori internal)
       const tipe = (q.tipe_soal || "PG").toUpperCase();
-      const stripEl = document.getElementById("exTypeHeaderStrip");
-      let stripHtml = "";
-      if (q.id_grup) {
-        stripHtml += `<span class="q-type-pill grup">Stimulus Bersama (${esc(q.id_grup)})</span>`;
+      const instrTextEl = document.getElementById("exInstructionText");
+      if (instrTextEl) {
+        instrTextEl.innerHTML = getStudentInstructionHtml(q);
       }
-      if (tipe === "MCMA") {
-        stripHtml += `<span class="q-type-pill">PG Kompleks • Pilih lebih dari satu jawaban benar</span>`;
-      } else if (tipe === "KATEGORI") {
-        const cats = (q.label_kategori || "Benar|Salah").split("|");
-        const c1 = (cats[0] || "Benar").trim();
-        const c2 = (cats[1] || "Salah").trim();
-        stripHtml += `<span class="q-type-pill">PG Kompleks Kategori • Pilih ${esc(c1)} atau ${esc(c2)} pada setiap baris</span>`;
-      } else {
-        stripHtml += `<span class="q-type-pill">Pilihan Ganda • Pilih satu jawaban yang paling tepat</span>`;
-      }
-      stripEl.innerHTML = stripHtml;
 
       document.getElementById("exQuestionText").innerHTML = renderMathHtml(q.pertanyaan);
 
@@ -6143,6 +6423,9 @@ Kunci: A, C
       }
 
       renderDraftCards();
+      if (currentImportSubmode === "saved" && teacherData.password) {
+        loadSavedQuestionsFromDb();
+      }
     }
 
     function toggleNewSubjectDrawer(forceState) {
@@ -6191,11 +6474,19 @@ Kunci: A, C
       }
     }
 
+    let currentImportSubmode = "visual";
     function switchImportSubmode(mode) {
+      currentImportSubmode = mode;
       document.getElementById("impVisualBox").classList.toggle("hidden", mode !== "visual");
       document.getElementById("impBulkBox").classList.toggle("hidden", mode !== "bulk");
+      document.getElementById("impSavedBox").classList.toggle("hidden", mode !== "saved");
       document.getElementById("subBtnVisual").classList.toggle("active", mode === "visual");
       document.getElementById("subBtnBulk").classList.toggle("active", mode === "bulk");
+      document.getElementById("subBtnSaved").classList.toggle("active", mode === "saved");
+
+      if (mode === "saved") {
+        loadSavedQuestionsFromDb();
+      }
     }
 
     function toggleFormatGuide() {
@@ -6717,9 +7008,14 @@ Kunci: A, C
                 ${grupTag}
                 ${statusTag}
               </div>
-              <button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="deleteDraftQuestion(${idx})">
-                Hapus Soal
-              </button>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" class="btn-mini-link" style="color:#0d6efd; border-color:#93c5fd;" onclick="previewDraftAsStudent(${idx})">
+                  👁 Tampilan Siswa
+                </button>
+                <button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="deleteDraftQuestion(${idx})">
+                  Hapus
+                </button>
+              </div>
             </div>
 
             ${stimPreview}
@@ -7043,6 +7339,697 @@ Kunci: A, C
       if (!src) return;
       document.getElementById("zoomImgTarget").src = src;
       document.getElementById("zoomModal").classList.remove("hidden");
+    }
+
+    /* ========================================================================
+       PETUNJUK MENJAWAB SISWA (BERSIH TANPA LABEL KATEGORI/TIPE SOAL)
+       ======================================================================== */
+    function getStudentInstructionHtml(q) {
+      const tipe = (q.tipe_soal || "PG").toUpperCase();
+      if (tipe === "MCMA") {
+        return "Pilihlah <strong>lebih dari satu</strong> jawaban yang benar dengan memberi tanda centang pada kotak yang tersedia.";
+      }
+      if (tipe === "KATEGORI") {
+        const cats = (q.label_kategori || "Benar|Salah").split("|");
+        const c1 = (cats[0] || "Benar").trim();
+        const c2 = (cats[1] || "Salah").trim();
+        return `Tentukan <strong>${esc(c1)}</strong> atau <strong>${esc(c2)}</strong> untuk setiap pernyataan pada tabel di bawah ini.`;
+      }
+      return "Pilihlah <strong>satu</strong> jawaban yang paling tepat.";
+    }
+
+    /* ========================================================================
+       MODAL PRATINJAU TAMPILAN SISWA UNTUK GURU
+       ======================================================================== */
+    let simPreviewList = [];
+    let simPreviewIdx = 0;
+
+    function openStudentViewModal(itemsArray, startIndex) {
+      if (!Array.isArray(itemsArray) || itemsArray.length === 0) return;
+      simPreviewList = itemsArray;
+      simPreviewIdx = Math.max(0, Math.min(itemsArray.length - 1, startIndex || 0));
+      renderStudentViewModal();
+      document.getElementById("studentViewModal").classList.remove("hidden");
+    }
+
+    function closeStudentViewModal() {
+      document.getElementById("studentViewModal").classList.add("hidden");
+    }
+
+    function stepStudentViewModal(delta) {
+      const next = simPreviewIdx + delta;
+      if (next < 0 || next >= simPreviewList.length) return;
+      simPreviewIdx = next;
+      renderStudentViewModal();
+    }
+
+    function renderStudentViewModal() {
+      const item = simPreviewList[simPreviewIdx];
+      if (!item) return;
+
+      document.getElementById("simPreviewTitle").textContent =
+        `Pratinjau Layar Siswa — Soal ${simPreviewIdx + 1} dari ${simPreviewList.length}`;
+
+      const btnPrev = document.getElementById("btnSimPrev");
+      const btnNext = document.getElementById("btnSimNext");
+      btnPrev.classList.toggle("hidden", simPreviewList.length <= 1);
+      btnNext.classList.toggle("hidden", simPreviewList.length <= 1);
+      btnPrev.disabled = simPreviewIdx === 0;
+      btnNext.disabled = simPreviewIdx === simPreviewList.length - 1;
+
+      const splitGrid = document.getElementById("simSplitGrid");
+      const stimPane = document.getElementById("simStimulusPane");
+      const stimTextEl = document.getElementById("simStimulusText");
+      const stimImgWrap = document.getElementById("simStimulusImgWrap");
+      const stimImg = document.getElementById("simStimulusImg");
+      const ansPane = document.getElementById("simAnswerPane");
+
+      const hasStimText = Boolean(item.teks_stimulus && item.teks_stimulus.trim());
+      const hasStimImg = Boolean(item.gambar_soal && item.gambar_soal.trim());
+
+      if (hasStimText || hasStimImg) {
+        splitGrid.classList.remove("single-col");
+        stimPane.classList.remove("hidden");
+        ansPane.classList.add("with-divider");
+
+        if (hasStimText) {
+          stimTextEl.innerHTML = renderMathHtml(item.teks_stimulus);
+          stimTextEl.classList.remove("hidden");
+        } else {
+          stimTextEl.classList.add("hidden");
+        }
+
+        if (hasStimImg) {
+          stimImgWrap.classList.remove("hidden");
+          stimImg.src = item.gambar_soal;
+          stimImg.onerror = () => applyDriveImgFallback(stimImg);
+        } else {
+          stimImgWrap.classList.add("hidden");
+        }
+      } else {
+        splitGrid.classList.add("single-col");
+        stimPane.classList.add("hidden");
+        ansPane.classList.remove("with-divider");
+      }
+
+      document.getElementById("simInstructionText").innerHTML = getStudentInstructionHtml(item);
+      document.getElementById("simQuestionText").innerHTML = renderMathHtml(item.pertanyaan || "(Teks pertanyaan belum diisi)");
+
+      const tipe = (item.tipe_soal || "PG").toUpperCase();
+      const opts = [
+        { k: "A", text: item.opsi_a || "", img: item.gambar_a || "" },
+        { k: "B", text: item.opsi_b || "", img: item.gambar_b || "" },
+        { k: "C", text: item.opsi_c || "", img: item.gambar_c || "" },
+        { k: "D", text: item.opsi_d || "", img: item.gambar_d || "" }
+      ];
+      const listEl = document.getElementById("simOptionsList");
+
+      if (tipe === "MCMA") {
+        listEl.innerHTML = opts.map(o => {
+          if (!o.text && !o.img) return "";
+          const imgTag = o.img ? `<img src="${esc(o.img)}" class="anbk-opt-img" onerror="applyDriveImgFallback(this)" />` : "";
+          return `
+            <div class="anbk-option-row" onclick="this.classList.toggle('selected'); this.querySelector('.anbk-checkbox').textContent = this.classList.contains('selected') ? '✓' : '';">
+              <div class="anbk-checkbox"></div>
+              <div class="anbk-opt-label">
+                <div>${renderMathHtml(o.text)}</div>
+                ${imgTag}
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else if (tipe === "KATEGORI") {
+        const cats = (item.label_kategori || "Benar|Salah").split("|");
+        const l1 = (cats[0] || "Benar").trim();
+        const l2 = (cats[1] || "Salah").trim();
+        const rowsHtml = opts.map(o => {
+          if (!o.text && !o.img) return "";
+          const imgTag = o.img ? `<img src="${esc(o.img)}" class="anbk-opt-img" onerror="applyDriveImgFallback(this)" />` : "";
+          return `
+            <tr>
+              <td>
+                <div>${renderMathHtml(o.text)}</div>
+                ${imgTag}
+              </td>
+              <td class="cat-choice-cell" onclick="const tr=this.parentElement; tr.querySelectorAll('.cat-choice-cell').forEach(c=>c.classList.remove('chosen')); this.classList.add('chosen');">
+                <span class="cat-radio-circle"></span>
+              </td>
+              <td class="cat-choice-cell" onclick="const tr=this.parentElement; tr.querySelectorAll('.cat-choice-cell').forEach(c=>c.classList.remove('chosen')); this.classList.add('chosen');">
+                <span class="cat-radio-circle"></span>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        listEl.innerHTML = `
+          <div class="anbk-cat-table-wrap">
+            <table class="anbk-cat-table">
+              <thead>
+                <tr>
+                  <th>Pernyataan</th>
+                  <th>${esc(l1)}</th>
+                  <th>${esc(l2)}</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = opts.map(o => {
+          if (!o.text && !o.img) return "";
+          const imgTag = o.img ? `<img src="${esc(o.img)}" class="anbk-opt-img" onerror="applyDriveImgFallback(this)" />` : "";
+          return `
+            <div class="anbk-option-row" onclick="const p=this.parentElement; p.querySelectorAll('.anbk-option-row').forEach(r=>r.classList.remove('selected')); this.classList.add('selected');">
+              <div class="anbk-radio"></div>
+              <div class="anbk-opt-label">
+                <div>${renderMathHtml(o.text)}</div>
+                ${imgTag}
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function previewBuilderAsStudent() {
+      const isGroup = builderStructure === "GRUP";
+      const sharedText = isGroup ? (document.getElementById("grpStimulusText").value || "").trim() : "";
+      const sharedImg = isGroup ? builderGroupStimulusImg : "";
+
+      const items = builderSubQuestions.map(sq => ({
+        pertanyaan: sq.pertanyaan,
+        gambar_soal: isGroup ? sharedImg : sq.gambar_soal,
+        opsi_a: sq.opsi_a,
+        opsi_b: sq.opsi_b,
+        opsi_c: sq.opsi_c,
+        opsi_d: sq.opsi_d,
+        gambar_a: sq.gambar_a,
+        gambar_b: sq.gambar_b,
+        gambar_c: sq.gambar_c,
+        gambar_d: sq.gambar_d,
+        tipe_soal: sq.tipe_soal,
+        label_kategori: `${sq.cat_label1 || "Benar"}|${sq.cat_label2 || "Salah"}`,
+        teks_stimulus: sharedText
+      }));
+      openStudentViewModal(items, 0);
+    }
+
+    function previewDraftAsStudent(idx) {
+      openStudentViewModal(draftQuestions, idx);
+    }
+
+    /* ========================================================================
+       LIHAT & EDIT SOAL TERSIMPAN DI DATABASE (SPREADSHEET)
+       ======================================================================== */
+    let savedDbQuestions = [];
+    let editingDbItem = null;
+
+    async function loadSavedQuestionsFromDb() {
+      const mapel = document.getElementById("impSelMapel").value;
+      const kodePaket = (document.getElementById("impKodePaket").value || "").trim();
+      const showAllPkg = document.getElementById("chkSavedAllPackages").checked;
+      const container = document.getElementById("savedDbListContainer");
+      const headerLbl = document.getElementById("savedDbHeaderLabel");
+
+      if (!mapel) {
+        container.innerHTML = `<div style="padding:16px; text-align:center; color:#64748b;">Pilih mata pelajaran terlebih dahulu.</div>`;
+        return;
+      }
+
+      const info = (teacherData.catalog || {})[mapel];
+      const mapelLabel = info ? info.label : mapel;
+      headerLbl.textContent = showAllPkg
+        ? `${mapelLabel} (Semua Paket)`
+        : `${mapelLabel} — Paket ${kodePaket || "Semua"}`;
+
+      const btn = document.getElementById("btnReloadSavedDb");
+      if (btn) { btn.disabled = true; btn.textContent = "Memuat..."; }
+      container.innerHTML = `<div style="padding:20px; text-align:center; color:#64748b;">Mengambil soal tersimpan dari server...</div>`;
+
+      try {
+        const res = await apiPost({
+          action: "teacher_get_questions",
+          password: teacherData.password,
+          mapel: mapel,
+          kode_paket: showAllPkg ? "" : kodePaket
+        });
+
+        if (!res.ok) {
+          container.innerHTML = `<div class="alert-box alert-err">${esc(res.error || "Gagal memuat soal.")}</div>`;
+          return;
+        }
+
+        savedDbQuestions = res.questions || [];
+        const badge = document.getElementById("badgeSavedDbCount");
+        if (badge) badge.textContent = savedDbQuestions.length;
+        renderSavedQuestionsList();
+      } catch (err) {
+        container.innerHTML = `<div class="alert-box alert-err">Gagal terhubung: ${esc(err.message)}</div>`;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "↻ Muat Ulang"; }
+      }
+    }
+
+    function renderSavedQuestionsList() {
+      const container = document.getElementById("savedDbListContainer");
+      const query = (document.getElementById("savedDbSearch").value || "").trim().toLowerCase();
+
+      const filtered = savedDbQuestions.filter(q => {
+        if (!query) return true;
+        return String(q.no).includes(query) ||
+               (q.pertanyaan || "").toLowerCase().includes(query) ||
+               (q.kode_paket || "").toLowerCase().includes(query) ||
+               (q.teks_stimulus || "").toLowerCase().includes(query);
+      });
+
+      if (savedDbQuestions.length === 0) {
+        container.innerHTML = `<div style="padding:22px; text-align:center; color:#64748b; background:#f8fafc; border-radius:12px;">Belum ada soal tersimpan pada pilihan ini.</div>`;
+        return;
+      }
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="padding:18px; text-align:center; color:#64748b;">Tidak ada soal yang cocok dengan kata pencarian.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q, fIdx) => {
+        const realIdx = savedDbQuestions.indexOf(q);
+        const tipe = (q.tipe_soal || "PG").toUpperCase();
+        const grupBadge = q.id_grup ? `<span class="st-badge alert">${esc(q.id_grup)}</span>` : "";
+        const imgBadge = q.gambar_soal ? `<span class="st-badge done">Ada Gambar</span>` : "";
+
+        const stimMini = q.teks_stimulus
+          ? `<div style="font-size:11.5px; color:#1e3a8a; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:6px 10px; margin-bottom:8px;">
+               <strong>Stimulus:</strong> ${esc(q.teks_stimulus.slice(0, 120))}${q.teks_stimulus.length > 120 ? "..." : ""}
+             </div>`
+          : "";
+
+        const imgThumb = q.gambar_soal
+          ? `<div style="margin-bottom:8px;">
+               <img src="${esc(q.gambar_soal)}" alt="Gambar No ${q.no}" style="max-height:95px; border-radius:6px; border:1px solid #cbd5e1; cursor:zoom-in;" onclick="openZoomImage(this.src)" onerror="applyDriveImgFallback(this)" />
+             </div>`
+          : "";
+
+        const opts = ["A", "B", "C", "D"].map(k => {
+          const txt = q["opsi_" + k.toLowerCase()] || "";
+          if (!txt) return "";
+          let isCorrect = false;
+          if (tipe === "MCMA") {
+            isCorrect = parseLetterListClient(q.kunci).includes(k);
+          } else if (tipe === "KATEGORI") {
+            const kMap = parseCategoryMapClient(q.kunci);
+            isCorrect = Boolean(kMap[k]);
+            const catVal = kMap[k] ? ` &rarr; <strong>${esc(kMap[k])}</strong>` : "";
+            return `<div class="db-opt-pill correct"><strong>${k}.</strong> ${renderMathHtml(txt)}${catVal}</div>`;
+          } else {
+            isCorrect = String(q.kunci || "").toUpperCase() === k;
+          }
+          return `<div class="db-opt-pill ${isCorrect ? "correct" : ""}"><strong>${k}.</strong> ${renderMathHtml(txt)}</div>`;
+        }).join("");
+
+        return `
+          <div class="db-q-card">
+            <div class="db-q-header">
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <span style="background:#1e3a8a; color:#fff; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:7px;">
+                  ${esc(q.kode_paket)} • No. ${q.no}
+                </span>
+                <span class="st-badge working">${esc(tipe)}</span>
+                ${grupBadge}
+                ${imgBadge}
+              </div>
+
+              <div class="db-q-actions">
+                <button type="button" class="btn-mini-link" style="color:#0d6efd; border-color:#93c5fd;" onclick="openStudentViewModal(savedDbQuestions, ${realIdx})">
+                  👁 Tampilan Siswa
+                </button>
+                <button type="button" class="btn-mini-link" style="color:#15803d; border-color:#86efac; background:#f0fdf4;" onclick="openEditSavedModal(${realIdx})">
+                  ✎ Edit Soal
+                </button>
+                <button type="button" class="btn-mini-link" style="color:#dc2626; border-color:#fecaca;" onclick="deleteSavedDbQuestion(${realIdx})">
+                  Hapus
+                </button>
+              </div>
+            </div>
+
+            ${stimMini}
+            <div class="db-q-body">${renderMathHtml(q.pertanyaan)}</div>
+            ${imgThumb}
+            <div class="db-opts-summary">${opts}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openEditSavedModal(idx) {
+      const orig = savedDbQuestions[idx];
+      if (!orig) return;
+
+      const cats = (orig.label_kategori || "Benar|Salah").split("|");
+      const l1 = (cats[0] || "Benar").trim();
+      const l2 = (cats[1] || "Salah").trim();
+      const presetList = ["Benar|Salah", "Sesuai|Tidak Sesuai", "Setuju|Tidak Setuju", "Ya|Tidak"];
+      const matchedPreset = presetList.includes(`${l1}|${l2}`) ? `${l1}|${l2}` : "CUSTOM";
+
+      editingDbItem = {
+        row_number: orig.row_number,
+        kode_paket: orig.kode_paket,
+        no: orig.no,
+        pertanyaan: orig.pertanyaan || "",
+        gambar_soal: orig.gambar_soal || "",
+        opsi_a: orig.opsi_a || "",
+        opsi_b: orig.opsi_b || "",
+        opsi_c: orig.opsi_c || "",
+        opsi_d: orig.opsi_d || "",
+        gambar_a: orig.gambar_a || "",
+        gambar_b: orig.gambar_b || "",
+        gambar_c: orig.gambar_c || "",
+        gambar_d: orig.gambar_d || "",
+        tipe_soal: normalizeTipeClient(orig.tipe_soal),
+        kunci_pg: normalizeTipeClient(orig.tipe_soal) === "PG" ? String(orig.kunci || "").toUpperCase() : "",
+        kunci_mcma: normalizeTipeClient(orig.tipe_soal) === "MCMA" ? parseLetterListClient(orig.kunci) : [],
+        cat_preset: matchedPreset,
+        cat_label1: l1,
+        cat_label2: l2,
+        kunci_cat: normalizeTipeClient(orig.tipe_soal) === "KATEGORI" ? parseCategoryMapClient(orig.kunci) : { A: "", B: "", C: "", D: "" },
+        bobot: orig.bobot || 1,
+        id_grup: orig.id_grup || "",
+        teks_stimulus: orig.teks_stimulus || ""
+      };
+
+      document.getElementById("editDbModalTitle").textContent = `Edit Soal ${orig.kode_paket} — Nomor ${orig.no}`;
+      renderEditSavedModalBody();
+      document.getElementById("editSavedModal").classList.remove("hidden");
+    }
+
+    function normalizeTipeClient(t) {
+      const u = String(t || "").toUpperCase();
+      if (u === "MCMA") return "MCMA";
+      if (u === "KATEGORI") return "KATEGORI";
+      return "PG";
+    }
+
+    function closeEditSavedModal() {
+      document.getElementById("editSavedModal").classList.add("hidden");
+      editingDbItem = null;
+    }
+
+    function renderEditSavedModalBody() {
+      const item = editingDbItem;
+      if (!item) return;
+      const body = document.getElementById("editDbModalBody");
+      const letters = ["A", "B", "C", "D"];
+
+      const groupStimHtml = item.id_grup
+        ? `<div class="class-checklist-shell" style="background:#fffbeb; border-color:#fde68a; margin-bottom:14px;">
+             <label class="t-field-label" style="color:#92400e;">Teks Stimulus Bersama (${esc(item.id_grup)}) — Otomatis sinkron ke seluruh soal dalam grup ini</label>
+             <textarea class="preview-q-textarea" style="min-height:95px;" oninput="editingDbItem.teks_stimulus = this.value">${esc(item.teks_stimulus)}</textarea>
+           </div>`
+        : "";
+
+      const imgSectionHtml = item.gambar_soal
+        ? `<div class="preview-img-strip">
+             <img src="${esc(item.gambar_soal)}" alt="Gambar Soal" onerror="applyDriveImgFallback(this)" />
+             <div style="display:flex; flex-direction:column; gap:6px;">
+               <span style="font-size:11.5px; color:#334155; font-weight:600;">Gambar terpasang (${formatDataUrlKb(item.gambar_soal)})</span>
+               <div style="display:flex; gap:6px;">
+                 <button type="button" class="btn-mini-link" onclick="pickEditDbImage('gambar_soal')">Ganti Gambar</button>
+                 <button type="button" class="btn-mini-link" style="color:#dc2626;" onclick="editingDbItem.gambar_soal=''; renderEditSavedModalBody();">Hapus Gambar</button>
+               </div>
+             </div>
+           </div>`
+        : `<div style="margin-bottom:12px;">
+             <button type="button" class="btn-mini-link" onclick="pickEditDbImage('gambar_soal')">+ Tambah Gambar Soal (Auto-Upload Drive)</button>
+           </div>`;
+
+      let optsHtml = "";
+      if (item.tipe_soal === "PG") {
+        optsHtml = `
+          <div class="preview-opts-grid">
+            ${letters.map(l => {
+              const fText = "opsi_" + l.toLowerCase();
+              const isKey = item.kunci_pg === l;
+              return `
+                <div class="preview-opt-item ${isKey ? "is-key" : ""}">
+                  <button type="button" class="key-pill-radio" onclick="editingDbItem.kunci_pg='${l}'; renderEditSavedModalBody();">${l}</button>
+                  <input type="text" class="preview-opt-input" value="${esc(item[fText])}" placeholder="Pilihan ${l}..." oninput="editingDbItem['${fText}']=this.value" />
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else if (item.tipe_soal === "MCMA") {
+        optsHtml = `
+          <div class="preview-opts-grid">
+            ${letters.map(l => {
+              const fText = "opsi_" + l.toLowerCase();
+              const isKey = item.kunci_mcma.includes(l);
+              return `
+                <div class="preview-opt-item ${isKey ? "is-key" : ""}">
+                  <button type="button" class="key-pill-radio" onclick="toggleEditDbMcma('${l}')">${isKey ? "✓" : l}</button>
+                  <input type="text" class="preview-opt-input" value="${esc(item[fText])}" placeholder="Opsi ${l}..." oninput="editingDbItem['${fText}']=this.value" />
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const l1 = item.cat_label1 || "Benar";
+        const l2 = item.cat_label2 || "Salah";
+        optsHtml = `
+          <div style="margin-bottom:8px;">
+            <label class="t-field-label">Pasangan Label Kategori</label>
+            <select class="t-select" style="padding:8px 11px;" onchange="changeEditDbCatPreset(this.value)">
+              <option value="Benar|Salah" ${item.cat_preset === "Benar|Salah" ? "selected" : ""}>Benar | Salah</option>
+              <option value="Sesuai|Tidak Sesuai" ${item.cat_preset === "Sesuai|Tidak Sesuai" ? "selected" : ""}>Sesuai | Tidak Sesuai</option>
+              <option value="Setuju|Tidak Setuju" ${item.cat_preset === "Setuju|Tidak Setuju" ? "selected" : ""}>Setuju | Tidak Setuju</option>
+              <option value="Ya|Tidak" ${item.cat_preset === "Ya|Tidak" ? "selected" : ""}>Ya | Tidak</option>
+              <option value="CUSTOM" ${item.cat_preset === "CUSTOM" ? "selected" : ""}>Custom (${esc(l1)} | ${esc(l2)})</option>
+            </select>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            ${letters.map(l => {
+              const fText = "opsi_" + l.toLowerCase();
+              const chosen = item.kunci_cat[l] || "";
+              return `
+                <div class="preview-opt-item ${chosen ? "is-key" : ""}" style="justify-content:space-between;">
+                  <span style="font-weight:800; font-size:12px; width:20px;">${l}.</span>
+                  <input type="text" class="preview-opt-input" value="${esc(item[fText])}" placeholder="Pernyataan ${l}..." oninput="editingDbItem['${fText}']=this.value" />
+                  <div class="cat-toggle-pair">
+                    <button type="button" class="cat-toggle-btn ${chosen === l1 ? "selected-1" : ""}" onclick="editingDbItem.kunci_cat['${l}']='${esc(l1)}'; renderEditSavedModalBody();">${esc(l1)}</button>
+                    <button type="button" class="cat-toggle-btn ${chosen === l2 ? "selected-2" : ""}" onclick="editingDbItem.kunci_cat['${l}']='${esc(l2)}'; renderEditSavedModalBody();">${esc(l2)}</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div>
+            <label class="t-field-label">Bentuk Jawaban</label>
+            <select class="t-select" onchange="editingDbItem.tipe_soal=this.value; renderEditSavedModalBody();">
+              <option value="PG" ${item.tipe_soal === "PG" ? "selected" : ""}>Pilihan Ganda (PG)</option>
+              <option value="MCMA" ${item.tipe_soal === "MCMA" ? "selected" : ""}>PG Kompleks (MCMA)</option>
+              <option value="KATEGORI" ${item.tipe_soal === "KATEGORI" ? "selected" : ""}>PG Kompleks Kategori</option>
+            </select>
+          </div>
+          <div>
+            <label class="t-field-label">Bobot Soal</label>
+            <input type="number" class="t-input" value="${item.bobot}" min="1" max="100" onchange="editingDbItem.bobot=Math.max(1, Number(this.value)||1)" />
+          </div>
+        </div>
+
+        ${groupStimHtml}
+
+        <div style="margin-bottom:10px;">
+          <label class="t-field-label">Teks Pertanyaan</label>
+          <textarea class="preview-q-textarea" oninput="editingDbItem.pertanyaan=this.value; document.getElementById('editDbMathPrev').innerHTML=renderMathHtml(this.value);">${esc(item.pertanyaan)}</textarea>
+          <div class="math-live-preview">
+            <span style="font-size:10.5px; font-weight:700; color:#1d4ed8;">Pratinjau Tampilan Matematika: </span>
+            <span id="editDbMathPrev">${renderMathHtml(item.pertanyaan)}</span>
+          </div>
+        </div>
+
+        ${imgSectionHtml}
+        ${optsHtml}
+      `;
+    }
+
+    function toggleEditDbMcma(letter) {
+      if (!editingDbItem) return;
+      const pos = editingDbItem.kunci_mcma.indexOf(letter);
+      if (pos !== -1) editingDbItem.kunci_mcma.splice(pos, 1);
+      else editingDbItem.kunci_mcma.push(letter);
+      editingDbItem.kunci_mcma = ["A", "B", "C", "D"].filter(l => editingDbItem.kunci_mcma.includes(l));
+      renderEditSavedModalBody();
+    }
+
+    function changeEditDbCatPreset(val) {
+      if (!editingDbItem) return;
+      editingDbItem.cat_preset = val;
+      if (val !== "CUSTOM") {
+        const parts = val.split("|");
+        editingDbItem.cat_label1 = parts[0] || "Benar";
+        editingDbItem.cat_label2 = parts[1] || "Salah";
+        editingDbItem.kunci_cat = { A: "", B: "", C: "", D: "" };
+      }
+      renderEditSavedModalBody();
+    }
+
+    function pickEditDbImage(fieldName) {
+      const picker = document.createElement("input");
+      picker.type = "file";
+      picker.accept = "image/*";
+      picker.onchange = () => {
+        const file = picker.files && picker.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async e => {
+          editingDbItem[fieldName] = await compressDataUrlImage(e.target.result, 1280, 0.85);
+          renderEditSavedModalBody();
+        };
+        reader.readAsDataURL(file);
+      };
+      picker.click();
+    }
+
+    function previewEditedDbQuestionAsStudent() {
+      if (!editingDbItem) return;
+      openStudentViewModal([{
+        pertanyaan: editingDbItem.pertanyaan,
+        gambar_soal: editingDbItem.gambar_soal,
+        opsi_a: editingDbItem.opsi_a,
+        opsi_b: editingDbItem.opsi_b,
+        opsi_c: editingDbItem.opsi_c,
+        opsi_d: editingDbItem.opsi_d,
+        gambar_a: editingDbItem.gambar_a,
+        gambar_b: editingDbItem.gambar_b,
+        gambar_c: editingDbItem.gambar_c,
+        gambar_d: editingDbItem.gambar_d,
+        tipe_soal: editingDbItem.tipe_soal,
+        label_kategori: `${editingDbItem.cat_label1 || "Benar"}|${editingDbItem.cat_label2 || "Salah"}`,
+        teks_stimulus: editingDbItem.teks_stimulus
+      }], 0);
+    }
+
+    async function saveEditedDbQuestion() {
+      if (!editingDbItem) return;
+      const mapel = document.getElementById("impSelMapel").value;
+      const item = editingDbItem;
+
+      let finalKunci = "";
+      let finalCatLabel = "";
+
+      if (item.tipe_soal === "PG") {
+        const filled = ["A", "B", "C", "D"].filter(k => item["opsi_" + k.toLowerCase()].trim() !== "");
+        if (filled.length < 2 || !item.kunci_pg || !filled.includes(item.kunci_pg)) {
+          alert("Pastikan minimal 2 pilihan terisi dan kunci jawaban sudah dipilih.");
+          return;
+        }
+        finalKunci = item.kunci_pg;
+      } else if (item.tipe_soal === "MCMA") {
+        if (item.kunci_mcma.length === 0) {
+          alert("Centang minimal 1 kunci jawaban MCMA.");
+          return;
+        }
+        finalKunci = item.kunci_mcma.join(", ");
+      } else {
+        const l1 = (item.cat_label1 || "Benar").trim();
+        const l2 = (item.cat_label2 || "Salah").trim();
+        finalCatLabel = `${l1}|${l2}`;
+        const filled = ["A", "B", "C", "D"].filter(k => item["opsi_" + k.toLowerCase()].trim() !== "");
+        if (filled.length < 1) {
+          alert("Isi minimal 1 pernyataan.");
+          return;
+        }
+        for (const k of filled) {
+          if (!item.kunci_cat[k]) {
+            alert(`Pilih kunci (${l1} atau ${l2}) untuk Pernyataan ${k}.`);
+            return;
+          }
+        }
+        finalKunci = filled.map(k => `${k}=${item.kunci_cat[k]}`).join(", ");
+      }
+
+      const btn = document.getElementById("btnSaveEditedDb");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      try {
+        const res = await apiPost({
+          action: "teacher_update_question",
+          password: teacherData.password,
+          mapel: mapel,
+          row_number: item.row_number,
+          question: {
+            kode_paket: item.kode_paket,
+            no: item.no,
+            pertanyaan: item.pertanyaan,
+            gambar_soal: item.gambar_soal,
+            opsi_a: item.opsi_a,
+            opsi_b: item.opsi_b,
+            opsi_c: item.opsi_c,
+            opsi_d: item.opsi_d,
+            kunci: finalKunci,
+            bobot: item.bobot,
+            gambar_a: item.gambar_a,
+            gambar_b: item.gambar_b,
+            gambar_c: item.gambar_c,
+            gambar_d: item.gambar_d,
+            tipe_soal: item.tipe_soal,
+            label_kategori: finalCatLabel,
+            id_grup: item.id_grup,
+            teks_stimulus: item.teks_stimulus
+          }
+        });
+
+        if (!res.ok) {
+          alert(res.error || "Gagal menyimpan perubahan soal.");
+          return;
+        }
+
+        teacherData = Object.assign({ password: teacherData.password }, res);
+        closeEditSavedModal();
+        renderTeacherUI();
+        populateImportMapelSelect(mapel);
+        await loadSavedQuestionsFromDb();
+        showTToast(`Soal ${item.kode_paket} No. ${item.no} berhasil diperbarui.`);
+      } catch (err) {
+        alert("Gagal menyimpan perubahan: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Perubahan";
+      }
+    }
+
+    async function deleteSavedDbQuestion(idx) {
+      const q = savedDbQuestions[idx];
+      if (!q) return;
+      if (!confirm(`Yakin ingin menghapus Soal ${q.kode_paket} No. ${q.no} dari database?\nNomor soal berikutnya akan otomatis dirapikan.`)) return;
+
+      const mapel = document.getElementById("impSelMapel").value;
+      try {
+        const res = await apiPost({
+          action: "teacher_delete_question",
+          password: teacherData.password,
+          mapel: mapel,
+          row_number: q.row_number
+        });
+        if (!res.ok) {
+          alert(res.error || "Gagal menghapus soal.");
+          return;
+        }
+        teacherData = Object.assign({ password: teacherData.password }, res);
+        renderTeacherUI();
+        populateImportMapelSelect(mapel);
+        await loadSavedQuestionsFromDb();
+        showTToast(`Soal ${q.kode_paket} No. ${q.no} berhasil dihapus.`);
+      } catch (err) {
+        alert("Gangguan saat menghapus soal: " + err.message);
+      }
     }
 
     function hasMathNotation(str) {
