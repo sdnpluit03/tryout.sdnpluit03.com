@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <style>
     :root {
       --anbk-blue: #366da6;
@@ -1608,9 +1607,14 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 960px) {
       .t-tabs-bar {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+    }
+    @media (max-width: 640px) {
+      .t-tabs-bar {
+        grid-template-columns: repeat(2, 1fr) !important;
       }
     }
 
@@ -3557,8 +3561,8 @@
 
       <div id="tToast" class="alert-box alert-ok hidden"></div>
 
-      <!-- 4 Segmented Navigation Tabs -->
-      <div class="t-tabs-bar" role="tablist">
+      <!-- 5 Segmented Navigation Tabs (Terpisah Rapi per Tugas Guru) -->
+      <div class="t-tabs-bar" style="grid-template-columns: repeat(5, 1fr);" role="tablist">
         <button type="button" id="tabBtnLive" class="t-tab-btn active" onclick="switchTeacherTab('live')">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="2"></circle>
@@ -3575,7 +3579,7 @@
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
-          Buka &amp; Kelola Sesi
+          Buka Sesi
           <span id="badgeActiveSessions" class="t-tab-badge">0</span>
         </button>
 
@@ -3586,8 +3590,18 @@
             <line x1="12" y1="18" x2="12" y2="12"></line>
             <line x1="9" y1="15" x2="15" y2="15"></line>
           </svg>
-          Input Bank Soal
+          Buat Soal
           <span id="badgeDraftQuestions" class="t-tab-badge">0</span>
+        </button>
+
+        <button type="button" id="tabBtnSavedBank" class="t-tab-btn" onclick="switchTeacherTab('saved_bank')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          Bank Soal &amp; PDF
+          <span id="badgeSavedDbCount" class="t-tab-badge">0</span>
         </button>
 
         <button type="button" id="tabBtnResults" class="t-tab-btn" onclick="switchTeacherTab('results')">
@@ -3949,24 +3963,16 @@
                 <line x1="12" y1="8" x2="12" y2="16"></line>
                 <line x1="8" y1="12" x2="16" y2="12"></line>
               </svg>
-              Buat Soal Baru (Visual)
+              Input Langsung di Web (Visual)
             </button>
             <button type="button" id="subBtnBulk" class="submode-btn" onclick="switchImportSubmode('bulk')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
               </svg>
-              Import Word (.docx) / Paste
-            </button>
-            <button type="button" id="subBtnSaved" class="submode-btn" onclick="switchImportSubmode('saved')">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-              </svg>
-              Lihat &amp; Edit Soal Tersimpan
-              <span id="badgeSavedDbCount" class="t-tab-badge">0</span>
+              Import dari Google Docs / Paste Teks
             </button>
           </div>
 
@@ -4046,62 +4052,43 @@
           </div>
 
           <!-- ================================================================
-               SUBMODE B: IMPORT WORD (.DOCX) / PASTE MASSAL
+               SUBMODE B: IMPORT GOOGLE DOCS / PASTE TEKS MASSAL (100% GOOGLE)
                ================================================================ -->
           <div id="impBulkBox" class="hidden">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <button type="button" class="btn-export-docx" onclick="downloadBlankPusmendikTemplateDocx()">
-                ⬇ Unduh Template Word (.docx)
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <button id="btnCreateGdocTemplate" type="button" class="btn-export-docx" onclick="createBlankGoogleDocTemplate()">
+                📄 Buka Template Master Google Docs (Salin ke Drive Anda)
               </button>
               <button type="button" class="btn-mini-link" onclick="toggleFormatGuide()">
-                Lihat Format Import Word / Paste
+                Lihat Panduan Format Google Docs
               </button>
             </div>
 
+            <div id="gdocTemplateResultBanner" class="alert-box alert-ok hidden" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
+
             <div id="impFormatGuide" class="format-guide-box hidden">
-              <strong>Format Penulisan di Word (.docx) atau Teks Paste:</strong>
+              <strong>Cara Menyusun Soal di Google Docs:</strong>
               <ul style="margin: 6px 0 0 18px; line-height: 1.65;">
-                <li><strong>PG Sederhana:</strong> Nomor soal <code>1.</code>, opsi <code>A.</code>–<code>D.</code>, lalu <code>Kunci: B</code></li>
-                <li><strong>PG Kompleks MCMA (&gt;1 jawaban):</strong> Tulis beberapa huruf di kunci $
-ightarrow$ <code>Kunci: A, C</code></li>
-                <li><strong>PG Kompleks Kategori:</strong> Tambahkan <code>Kategori: Benar | Salah</code> dan <code>Kunci: A=Benar, B=Salah, C=Benar</code></li>
-                <li><strong>Soal Grup (Wacana Bersama):</strong> Apit teks bacaan dengan <code>[STIMULUS]</code> ... <code>[/STIMULUS]</code> sebelum nomor-nomor soalnya, dan tutup dengan <code>[/GRUP]</code> setelah soal terakhir grup tersebut.</li>
+                <li>Klik tombol <strong>Buat Template di Google Docs</strong> di atas untuk otomatis membuat contoh dokumen master di Google Drive Anda (bisa diduplikasi untuk guru-guru).</li>
+                <li>Gunakan tabel metadata di atas setiap soal (<code>No Soal</code>, <code>Bentuk Soal</code>: <em>Pilihan Ganda</em> / <em>PGK MCMA</em> / <em>PGK Kategori</em>, <code>Grup</code> opsional, dan <code>Kunci</code>).</li>
+                <li>Untuk soal kategori, buat tabel pernyataan <code>A.</code>, <code>B.</code>, <code>C.</code> dengan kolom <code>Benar</code> &amp; <code>Salah</code> (atau <code>Sesuai</code> &amp; <code>Tidak Sesuai</code>), lalu isi baris <code>Kunci</code> dengan <code>Benar, Salah, Benar</code>.</li>
+                <li>Jika di dalam Google Docs disisipkan gambar, sistem otomatis mengekstrak gambarnya dan menyimpannya ke folder Google Drive <strong>Link_Gambar_Simulasi_TKA</strong>.</li>
               </ul>
-              <pre>[STIMULUS]
-Bacalah teks berikut! Hutan mangrove di pesisir utara Jakarta mencegah abrasi laut...
-[/STIMULUS]
-
-1. Ide pokok paragraf di atas adalah ...
-A. Jenis ikan di pesisir Jakarta
-B. Fungsi hutan mangrove mencegah abrasi
-C. Cara menanam pohon bakau
-D. Kerusakan pantai utara
-Kunci: B
-
-2. Manakah pernyataan yang sesuai dengan bacaan? (Pilih lebih dari satu)
-A. Mangrove menjadi benteng alami gelombang pasang
-B. Hutan mangrove merusak habitat ikan
-C. Akar bakau menjadi tempat berlindung ikan
-D. Abrasi hanya terjadi di pegunungan
-Kunci: A, C
-[/GRUP]</pre>
             </div>
 
-            <div id="docxDropzone" class="docx-dropzone" onclick="document.getElementById('inpDocxFile').click()">
-              <input id="inpDocxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" onchange="handleDocxFileSelected(this.files[0])" />
-              <div style="width:44px; height:44px; border-radius:12px; background:#dbeafe; color:#1d4ed8; display:grid; place-items:center; margin:0 auto 10px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <polyline points="16 13 12 9 8 13"></polyline>
-                  <line x1="12" y1="9" x2="12" y2="17"></line>
-                </svg>
+            <!-- Kotak Import Link Google Docs -->
+            <div style="background:linear-gradient(180deg, #f8fbff 0%, #eff6ff 100%); border:1.5px solid #93c5fd; border-radius:14px; padding:16px 18px; margin-bottom:16px;">
+              <label class="t-field-label" for="inpGoogleDocUrl" style="color:#1e3a8a; font-size:13px;">
+                Tempel Link Google Docs (URL Dokumen Soal):
+              </label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                <input id="inpGoogleDocUrl" type="url" class="t-input" style="flex:1; min-width:240px;" placeholder="https://docs.google.com/document/d/..." onkeydown="if(event.key==='Enter') importFromGoogleDocUrl()" />
+                <button id="btnImportGoogleDoc" type="button" class="t-btn-primary" onclick="importFromGoogleDocUrl()">
+                  Tarik Soal dari Google Docs
+                </button>
               </div>
-              <div style="font-size:14px; font-weight:700; color:#1d4ed8; margin-bottom:4px;">
-                Klik untuk Pilih File Microsoft Word (.docx) atau Tarik File ke Sini
-              </div>
-              <div id="docxStatusText" style="font-size:12px; color:#64748b;">
-                Otomatis membaca PG, MCMA, Kategori, Stimulus Grup, serta mengompres &amp; mengunggah gambar ke Google Drive.
+              <div id="gdocImportStatus" style="font-size:12px; color:#475569; margin-top:8px;">
+                Pastikan akses dokumen Google Docs sudah diatur ke <strong>Siapa saja yang memiliki link dapat melihat (Viewer)</strong> atau berada di akun Google Drive yang sama.
               </div>
             </div>
 
@@ -4110,12 +4097,12 @@ Kunci: A, C
                 <label class="t-field-label" style="margin:0;">Atau Tempel (Paste) Teks Soal Langsung di Sini:</label>
                 <button type="button" class="btn-mini-link" onclick="fillSampleBulkText()">Isi Contoh 3 Jenis Soal</button>
               </div>
-              <textarea id="impRawText" class="raw-soal-textarea" placeholder="Tempel soal dari Word / Notepad di sini..."></textarea>
+              <textarea id="impRawText" class="raw-soal-textarea" placeholder="Tempel teks soal dari Google Docs di sini..."></textarea>
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="t-btn-primary" onclick="parseBulkTextToDraft()">
-                Proses &amp; Pratinjau Soal
+                Proses &amp; Pratinjau Teks Paste
               </button>
               <button type="button" class="btn-mini-link" style="padding:9px 14px;" onclick="document.getElementById('impRawText').value=''">
                 Bersihkan Teks
@@ -4123,45 +4110,7 @@ Kunci: A, C
             </div>
           </div>
 
-          <!-- ================================================================
-               SUBMODE C: LIHAT & EDIT SOAL TERSIMPAN DI DATABASE (SPREADSHEET)
-               ================================================================ -->
-          <div id="impSavedBox" class="hidden">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:14px; background:#f8fafc; padding:12px 14px; border-radius:12px; border:1px solid #e2e8f0;">
-              <div style="font-size:12.5px; color:#334155;">
-                Menampilkan soal yang sudah tersimpan di <strong id="savedDbHeaderLabel">Mapel &amp; Paket terpilih</strong>. Klik <strong>Edit</strong> untuk merevisi teks, gambar, atau kunci jawaban.
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; color:#475569; cursor:pointer;">
-                  <input id="chkSavedAllPackages" type="checkbox" onchange="loadSavedQuestionsFromDb()" style="accent-color:#0d6efd;" />
-                  Tampilkan semua paket di mapel ini
-                </label>
-                <button id="btnReloadSavedDb" type="button" class="btn-token-refresh" onclick="loadSavedQuestionsFromDb()">
-                  ↻ Muat Ulang
-                </button>
-              </div>
-            </div>
 
-            <div class="export-toolbar-card">
-              <div style="font-size:12px; color:#1e3a8a; font-weight:600;">
-                Export Soal Tersimpan ke Microsoft Word (.docx):
-              </div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn-export-docx green" onclick="exportSavedQuestionsToDocx('EXAM_SHEET')">
-                  📄 Export Ujian Kertas (Siswa + Kunci Akhir)
-                </button>
-                <button type="button" class="btn-export-docx" onclick="exportSavedQuestionsToDocx('PUSMENDIK_TEMPLATE')">
-                  📋 Export Format Tabel (Siap Import Ulang)
-                </button>
-              </div>
-            </div>
-
-            <div style="margin-bottom:12px;">
-              <input id="savedDbSearch" type="text" class="t-input" placeholder="Cari kata kunci pertanyaan atau nomor soal..." oninput="renderSavedQuestionsList()" />
-            </div>
-
-            <div id="savedDbListContainer"></div>
-          </div>
         </div>
 
         <!-- Kartu 3: Daftar Pratinjau & Editor Sebelum Simpan ke Spreadsheet -->
@@ -4189,6 +4138,65 @@ Kunci: A, C
               Simpan ke Bank Soal
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           TAB 4 (TERPISAH): KELOLA BANK SOAL TERSIMPAN & EXPORT PDF
+           ==================================================================== -->
+      <div id="tTabSavedBank" class="hidden anim-in">
+        <div class="t-card">
+          <div class="t-section-head">
+            <div class="t-section-title-group">
+              <div class="t-step-pill">≡</div>
+              <div>
+                <div class="t-section-title">Bank Soal Tersimpan &amp; Cetak PDF</div>
+                <div class="t-section-sub">Pilih mata pelajaran &amp; paket untuk melihat, mengedit, menghapus, atau mengunduh naskah PDF</div>
+              </div>
+            </div>
+            <button id="btnReloadSavedDb" type="button" class="btn-token-refresh" onclick="loadSavedQuestionsFromDb()">
+              ↻ Muat Ulang Soal
+            </button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div>
+              <label class="t-field-label" for="savedSelMapel">Mata Pelajaran</label>
+              <select id="savedSelMapel" class="t-select" onchange="onSavedBankMapelChange()"></select>
+            </div>
+            <div>
+              <label class="t-field-label" for="savedSelPaket">Paket Soal</label>
+              <select id="savedSelPaket" class="t-select" onchange="loadSavedQuestionsFromDb()"></select>
+            </div>
+          </div>
+
+          <!-- Bar Export PDF Rapi ke Subfolder Export_PDF_Simulasi_TKA -->
+          <div class="export-toolbar-card">
+            <div>
+              <div style="font-size:12.5px; color:#1e3a8a; font-weight:700;">
+                Export Naskah Soal ke PDF (Siap Cetak Ujian Kertas)
+              </div>
+              <div style="font-size:11px; color:#475569; margin-top:2px;">
+                File PDF otomatis tersimpan rapi di subfolder <strong>Export_PDF_Simulasi_TKA</strong>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button id="btnExportPdfWithKey" type="button" class="btn-export-docx green" onclick="exportSavedQuestionsToPdf(true)">
+                📄 Export PDF (Soal + Kunci Jawaban)
+              </button>
+              <button id="btnExportPdfNoKey" type="button" class="btn-export-docx" onclick="exportSavedQuestionsToPdf(false)">
+                📄 Export PDF (Lembar Siswa Tanpa Kunci)
+              </button>
+            </div>
+          </div>
+
+          <div id="gdocExportResultBanner" class="alert-box alert-ok hidden" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;"></div>
+
+          <div style="margin-bottom:12px;">
+            <input id="savedDbSearch" type="text" class="t-input" placeholder="Cari nomor soal atau kata kunci pertanyaan..." oninput="renderSavedQuestionsList()" />
+          </div>
+
+          <div id="savedDbListContainer"></div>
         </div>
       </div>
 
@@ -5408,12 +5416,15 @@ Kunci: A, C
         live: ["tTabLive", "tabBtnLive"],
         sessions: ["tTabSessions", "tabBtnSessions"],
         bank: ["tTabBank", "tabBtnBank"],
+        saved_bank: ["tTabSavedBank", "tabBtnSavedBank"],
         results: ["tTabResults", "tabBtnResults"]
       };
       Object.keys(map).forEach(k => {
         const [panelId, btnId] = map[k];
-        document.getElementById(panelId).classList.toggle("hidden", k !== tabName);
-        document.getElementById(btnId).classList.toggle("active", k === tabName);
+        const pEl = document.getElementById(panelId);
+        const bEl = document.getElementById(btnId);
+        if (pEl) pEl.classList.toggle("hidden", k !== tabName);
+        if (bEl) bEl.classList.toggle("active", k === tabName);
       });
 
       if (tabName === "live") {
@@ -5421,6 +5432,11 @@ Kunci: A, C
         startLivePolling();
       } else {
         stopLivePolling();
+      }
+
+      if (tabName === "saved_bank") {
+        populateSavedBankFilters();
+        loadSavedQuestionsFromDb();
       }
     }
 
@@ -6606,14 +6622,8 @@ Kunci: A, C
       currentImportSubmode = mode;
       document.getElementById("impVisualBox").classList.toggle("hidden", mode !== "visual");
       document.getElementById("impBulkBox").classList.toggle("hidden", mode !== "bulk");
-      document.getElementById("impSavedBox").classList.toggle("hidden", mode !== "saved");
       document.getElementById("subBtnVisual").classList.toggle("active", mode === "visual");
       document.getElementById("subBtnBulk").classList.toggle("active", mode === "bulk");
-      document.getElementById("subBtnSaved").classList.toggle("active", mode === "saved");
-
-      if (mode === "saved") {
-        loadSavedQuestionsFromDb();
-      }
     }
 
     function toggleFormatGuide() {
@@ -6647,242 +6657,87 @@ Kunci: A, C
         "Kunci: A=Benar, B=Salah, C=Benar";
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const dz = document.getElementById("docxDropzone");
-      if (!dz) return;
-      dz.addEventListener("dragover", e => {
-        e.preventDefault();
-        dz.classList.add("dragover");
-      });
-      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
-      dz.addEventListener("drop", e => {
-        e.preventDefault();
-        dz.classList.remove("dragover");
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleDocxFileSelected(e.dataTransfer.files[0]);
-        }
-      });
-    });
+    async function importFromGoogleDocUrl() {
+      const urlInput = document.getElementById("inpGoogleDocUrl");
+      const docUrl = (urlInput.value || "").trim();
+      const statusEl = document.getElementById("gdocImportStatus");
+      const btn = document.getElementById("btnImportGoogleDoc");
 
-    async function handleDocxFileSelected(file) {
-      if (!file) return;
-      if (!file.name.toLowerCase().endsWith(".docx")) {
-        alert("Mohon pilih file Microsoft Word berformat .docx");
-        return;
-      }
-      if (typeof mammoth === "undefined") {
-        alert("Library pembaca Word sedang dimuat, silakan coba beberapa detik lagi.");
+      if (!docUrl) {
+        alert("Tempelkan link Google Docs terlebih dahulu.");
+        urlInput.focus();
         return;
       }
 
-      const statusEl = document.getElementById("docxStatusText");
-      statusEl.innerHTML = `<strong style="color:#0d6efd;">Membaca dokumen "${esc(file.name)}" &amp; mengekstrak gambar...</strong>`;
+      btn.disabled = true;
+      btn.textContent = "Membaca Google Docs...";
+      statusEl.innerHTML = `<strong style="color:#0d6efd;">Sedang membaca struktur tabel, teks, dan gambar dari Google Docs...</strong>`;
 
       try {
-        const arrayBuffer = await file.arrayBuffer();
-        docxExtractedImages = {};
-        docxImgCounter = 0;
+        const res = await apiPost({
+          action: "teacher_import_google_doc",
+          password: teacherData.password,
+          doc_url: docUrl
+        });
 
-        const options = {
-          convertImage: mammoth.images.imgElement(async function(image) {
-            const base64Raw = await image.read("base64");
-            const contentType = image.contentType || "image/png";
-            const rawDataUrl = `data:${contentType};base64,${base64Raw}`;
-            const compressedDataUrl = await compressDataUrlImage(rawDataUrl, 1280, 0.85);
-            docxImgCounter++;
-            const token = `[[IMG_${docxImgCounter}]]`;
-            docxExtractedImages[token] = compressedDataUrl;
-            return { src: token };
-          })
-        };
-
-        const result = await mammoth.convertToHtml({ arrayBuffer: arrayBuffer }, options);
-        const structuredLines = convertDocxHtmlToStructuredText(result.value);
-        document.getElementById("impRawText").value = structuredLines;
-
-        const parsed = parseQuestionsFromStructuredText(structuredLines, docxExtractedImages);
-        if (parsed.length === 0) {
-          statusEl.innerHTML = `<span style="color:#dc2626;">File terbaca, namun pola nomor soal belum terdeteksi. Cek teks di kotak bawah lalu sesuaikan formatnya.</span>`;
+        if (!res.ok) {
+          statusEl.innerHTML = `<span style="color:#dc2626; font-weight:600;">${esc(res.error || "Gagal membaca Google Docs.")}</span>`;
           return;
         }
 
-        draftQuestions = draftQuestions.concat(parsed);
+        const items = res.questions || [];
+        if (items.length === 0) {
+          statusEl.innerHTML = `<span style="color:#dc2626;">Dokumen "${esc(res.doc_title || "")}" terbaca, tetapi belum ditemukan nomor soal atau tabel metadata "No Soal".</span>`;
+          return;
+        }
+
+        draftQuestions = draftQuestions.concat(items);
         renderDraftCards();
-        statusEl.innerHTML = `<span style="color:#16a34a; font-weight:700;">Berhasil membaca ${parsed.length} soal dan ${docxImgCounter} gambar dari "${esc(file.name)}".</span>`;
+
+        const imgNote = res.extracted_images > 0 ? ` dan ${res.extracted_images} gambar` : "";
+        statusEl.innerHTML = `<span style="color:#16a34a; font-weight:700;">Berhasil menarik ${items.length} soal${imgNote} dari "${esc(res.doc_title || "Google Docs")}". Silakan cek &amp; koreksi di pratinjau bawah.</span>`;
         document.getElementById("impPreviewSection").scrollIntoView({ behavior: "smooth", block: "start" });
       } catch (err) {
-        statusEl.innerHTML = `<span style="color:#dc2626;">Gagal membaca file .docx: ${esc(err.message)}</span>`;
+        statusEl.innerHTML = `<span style="color:#dc2626;">Gangguan koneksi: ${esc(err.message)}</span>`;
       } finally {
-        document.getElementById("inpDocxFile").value = "";
+        btn.disabled = false;
+        btn.textContent = "Tarik Soal dari Google Docs";
       }
     }
 
-    function extractCleanCellContent(cellEl) {
-      const clone = cellEl.cloneNode(true);
-      clone.querySelectorAll("img").forEach(img => {
-        const src = img.getAttribute("src") || "";
-        const sp = document.createElement("span");
-        sp.textContent = " " + src + " ";
-        img.replaceWith(sp);
-      });
-      // Hapus simbol bulatan radio kosong ala Pusmendik (○, ◯, ◌)
-      let txt = (clone.textContent || "")
-        .replace(/[○◯◌]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      return txt;
-    }
+    async function createBlankGoogleDocTemplate() {
+      const btn = document.getElementById("btnCreateGdocTemplate");
+      const banner = document.getElementById("gdocTemplateResultBanner");
+      btn.disabled = true;
+      btn.textContent = "Membuat Google Docs...";
+      banner.classList.add("hidden");
 
-    function convertDocxHtmlToStructuredText(htmlStr) {
-      const container = document.createElement("div");
-      container.innerHTML = htmlStr;
-
-      container.querySelectorAll("img").forEach(img => {
-        const token = img.getAttribute("src") || "";
-        const span = document.createElement("span");
-        span.textContent = "\n" + token + "\n";
-        img.replaceWith(span);
-      });
-
-      container.querySelectorAll("p, li").forEach(el => {
-        const txt = (el.textContent || "").trim();
-        if (/^[A-Da-d][\.\)]\s*/.test(txt)) {
-          const strongs = el.querySelectorAll("strong, b");
-          let boldLen = 0;
-          strongs.forEach(s => { boldLen += (s.textContent || "").trim().length; });
-          if (boldLen > 0 && boldLen >= txt.length * 0.65) {
-            el.insertAdjacentText("beforeend", " [[BOLD_OPT]]");
-          }
-        }
-      });
-
-      let autoQNum = 0;
-      container.querySelectorAll(":scope > ol").forEach(ol => {
-        const topLis = Array.from(ol.children).filter(c => c.tagName === "LI");
-        topLis.forEach(li => {
-          autoQNum++;
-          const nestedOl = li.querySelector("ol");
-          let nestedLines = "";
-          if (nestedOl) {
-            const subLis = Array.from(nestedOl.children).filter(c => c.tagName === "LI");
-            const letters = ["A", "B", "C", "D"];
-            nestedLines = "\n" + subLis.map((sli, idx) => {
-              const l = letters[idx] || "A";
-              return `${l}. ${(sli.textContent || "").trim()}`;
-            }).join("\n");
-            nestedOl.remove();
-          }
-          const qText = (li.textContent || "").trim();
-          const prefix = /^\d+[\.\)]/.test(qText) ? "" : `${autoQNum}. `;
-          const p = document.createElement("p");
-          p.textContent = prefix + qText + nestedLines;
-          ol.parentNode.insertBefore(p, ol);
+      try {
+        const res = await apiPost({
+          action: "teacher_create_template_doc",
+          password: teacherData.password
         });
-        ol.remove();
-      });
-
-      // Ubah setiap <table> menjadi baris terstruktur yang dipahami parser secara akurat
-      container.querySelectorAll("table").forEach(tbl => {
-        const trs = Array.from(tbl.querySelectorAll("tr"));
-        if (trs.length === 0) { tbl.remove(); return; }
-
-        const firstRowCells = Array.from(trs[0].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
-        const label0 = (firstRowCells[0] || "").toLowerCase();
-
-        // Kasus A: Tabel Metadata Soal (No Soal / Bentuk Soal / Grup / Kunci)
-        if (/^(no\.?\s*soal|nomor\s*soal)$/i.test(label0)) {
-          let noVal = firstRowCells[1] || "1";
-          let bentukVal = "";
-          let grupVal = "";
-          let kunciVal = "";
-          let catLabelVal = "";
-
-          for (let r = 1; r < trs.length; r++) {
-            const cells = Array.from(trs[r].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
-            const kName = (cells[0] || "").toLowerCase();
-            const kVal = cells.slice(1).join(" ").trim();
-            if (!kName) continue;
-
-            if (/bentuk\s*soal|tipe\s*soal|jenis\s*soal/i.test(kName)) {
-              bentukVal = kVal;
-            } else if (/^grup$|^id\s*grup$|^stimulus\s*grup$/i.test(kName)) {
-              grupVal = kVal;
-            } else if (/^kunci$|^kunci\s*jawaban$|^jawaban$/i.test(kName)) {
-              kunciVal = kVal;
-            } else if (/^label\s*kategori$|^kategori$/i.test(kName)) {
-              catLabelVal = kVal;
-            }
-          }
-
-          const outLines = [];
-          if (grupVal && /^ya$|^grup/i.test(grupVal)) {
-            outLines.push(`[[META_GRUP:${grupVal}]]`);
-          }
-          outLines.push(`${noVal}. `);
-          if (bentukVal) outLines.push(`[[META_BENTUK:${bentukVal}]]`);
-          if (catLabelVal) outLines.push(`Kategori: ${catLabelVal}`);
-          if (kunciVal) outLines.push(`[[META_KUNCI:${kunciVal}]]`);
-
-          const div = document.createElement("div");
-          div.textContent = "\n" + outLines.join("\n") + "\n";
-          tbl.replaceWith(div);
+        if (!res.ok) {
+          alert(res.error || "Gagal membuat template Google Docs.");
           return;
         }
-
-        // Kasus B: Tabel Pernyataan Kategori (misal # | Pernyataan | Benar | Salah)
-        const headerCells = Array.from(trs[0].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
-        const hasCatHeader = headerCells.length >= 3 &&
-          /benar|sesuai|setuju|ya/i.test(headerCells[headerCells.length - 2] || "") &&
-          /salah|tidak/i.test(headerCells[headerCells.length - 1] || "");
-
-        if (hasCatHeader) {
-          const col1 = headerCells[headerCells.length - 2];
-          const col2 = headerCells[headerCells.length - 1];
-          const outLines = [`[[META_CAT_PAIR:${col1}|${col2}]]`];
-          const letters = ["A", "B", "C", "D"];
-
-          for (let r = 1; r < trs.length; r++) {
-            const cells = Array.from(trs[r].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
-            if (cells.length < 2) continue;
-            let rowLetter = letters[r - 1] || "A";
-            let stmtText = "";
-            if (/^[A-Da-d][\.\)]?$/.test(cells[0] || "")) {
-              rowLetter = cells[0].replace(/[\.\)]/g, "").toUpperCase();
-              stmtText = cells[1] || "";
-            } else {
-              stmtText = cells[0] || "";
-            }
-            if (stmtText) {
-              outLines.push(`${rowLetter}. ${stmtText}`);
-            }
-          }
-
-          const div = document.createElement("div");
-          div.textContent = "\n" + outLines.join("\n") + "\n";
-          tbl.replaceWith(div);
-          return;
-        }
-
-        // Kasus C: Tabel Data / Informasi umum -> dijadikan baris teks
-        const genericRows = trs.map(tr =>
-          Array.from(tr.querySelectorAll("td, th")).map(c => extractCleanCellContent(c)).filter(Boolean).join(" | ")
-        ).filter(Boolean);
-        const div = document.createElement("div");
-        div.textContent = "\n" + genericRows.join("\n") + "\n";
-        tbl.replaceWith(div);
-      });
-
-      const lines = [];
-      container.querySelectorAll("p, li, div").forEach(block => {
-        if (block.querySelector("p, li, div")) return;
-        const rawText = (block.textContent || "").replace(/\r/g, "");
-        rawText.split("\n").forEach(ln => {
-          const clean = ln.trim();
-          if (clean) lines.push(clean);
-        });
-      });
-
-      return lines.join("\n");
+        banner.innerHTML = `
+          <div>
+            <strong>Template Master Siap:</strong> ${esc(res.doc_title)}
+            <div style="font-size:11px; color:#15803d; margin-top:2px;">Klik <strong>File → Make a copy</strong> di Google Docs untuk menyalin ke Drive masing-masing guru.</div>
+          </div>
+          <a href="${esc(res.doc_url)}" target="_blank" rel="noopener" class="btn-token-refresh" style="text-decoration:none;">
+            Buka Template Master ↗
+          </a>
+        `;
+        banner.classList.remove("hidden");
+        window.open(res.doc_url, "_blank", "noopener");
+      } catch (err) {
+        alert("Gagal membuat Google Docs: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "📄 Buat Template di Google Docs";
+      }
     }
 
     function parseBulkTextToDraft() {
@@ -6891,7 +6746,7 @@ Kunci: A, C
         alert("Tempelkan teks soal atau upload file .docx terlebih dahulu.");
         return;
       }
-      const parsed = parseQuestionsFromStructuredText(raw, docxExtractedImages);
+      const parsed = parseQuestionsFromStructuredText(raw, {});
       if (parsed.length === 0) {
         alert("Format soal tidak dikenali. Pastikan tiap soal diawali nomor (contoh: 1. Pertanyaan...) dan pilihan A. B. C. D.");
         return;
@@ -7505,8 +7360,7 @@ Kunci: A, C
         const savedMapelLabel = (latestRes && latestRes.importSummary && latestRes.importSummary.mapel_label) || mapel;
         draftQuestions = [];
         document.getElementById("impRawText").value = "";
-        document.getElementById("docxStatusText").textContent = "Otomatis membaca soal, opsi A–D, kunci jawaban, serta mengompres & mengunggah gambar ke Google Drive.";
-        renderTeacherUI();
+                renderTeacherUI();
         populateImportMapelSelect(mapel);
         renderDraftCards();
 
@@ -7948,23 +7802,56 @@ Kunci: A, C
     let savedDbQuestions = [];
     let editingDbItem = null;
 
+    function populateSavedBankFilters() {
+      const selMapel = document.getElementById("savedSelMapel");
+      if (!selMapel) return;
+      const prevMapel = selMapel.value;
+      const mapelKeys = Object.keys(teacherData.catalog || {});
+      if (mapelKeys.length === 0) {
+        selMapel.innerHTML = `<option value="">Belum ada Mata Pelajaran</option>`;
+        document.getElementById("savedSelPaket").innerHTML = `<option value="">-</option>`;
+        return;
+      }
+      selMapel.innerHTML = mapelKeys.map(m => {
+        const item = teacherData.catalog[m];
+        return `<option value="${esc(m)}">${esc(item.label)}</option>`;
+      }).join("");
+      if (prevMapel && teacherData.catalog[prevMapel]) {
+        selMapel.value = prevMapel;
+      }
+      onSavedBankMapelChange(true);
+    }
+
+    function onSavedBankMapelChange(skipLoad) {
+      const mapel = document.getElementById("savedSelMapel").value;
+      const selPaket = document.getElementById("savedSelPaket");
+      const prevPaket = selPaket.value;
+      const info = (teacherData.catalog || {})[mapel];
+      if (!info || !info.paketList || info.paketList.length === 0) {
+        selPaket.innerHTML = `<option value="">Semua Paket (0 soal)</option>`;
+        if (!skipLoad) loadSavedQuestionsFromDb();
+        return;
+      }
+      const totalAll = info.paketList.reduce((acc, k) => acc + ((info.countByPaket || {})[k] || 0), 0);
+      selPaket.innerHTML = `<option value="">Semua Paket (${totalAll} soal)</option>` +
+        info.paketList.map(k => `<option value="${esc(k)}">${esc(k)} (${(info.countByPaket || {})[k] || 0} soal)</option>`).join("");
+      if (prevPaket && info.paketList.includes(prevPaket)) {
+        selPaket.value = prevPaket;
+      }
+      if (!skipLoad) loadSavedQuestionsFromDb();
+    }
+
     async function loadSavedQuestionsFromDb() {
-      const mapel = document.getElementById("impSelMapel").value;
-      const kodePaket = (document.getElementById("impKodePaket").value || "").trim();
-      const showAllPkg = document.getElementById("chkSavedAllPackages").checked;
+      const selMapel = document.getElementById("savedSelMapel");
+      if (!selMapel || !selMapel.value) populateSavedBankFilters();
+      const mapel = document.getElementById("savedSelMapel").value;
+      const kodePaket = document.getElementById("savedSelPaket").value;
       const container = document.getElementById("savedDbListContainer");
-      const headerLbl = document.getElementById("savedDbHeaderLabel");
 
       if (!mapel) {
         container.innerHTML = `<div style="padding:16px; text-align:center; color:#64748b;">Pilih mata pelajaran terlebih dahulu.</div>`;
         return;
       }
-
-      const info = (teacherData.catalog || {})[mapel];
-      const mapelLabel = info ? info.label : mapel;
-      headerLbl.textContent = showAllPkg
-        ? `${mapelLabel} (Semua Paket)`
-        : `${mapelLabel} — Paket ${kodePaket || "Semua"}`;
 
       const btn = document.getElementById("btnReloadSavedDb");
       if (btn) { btn.disabled = true; btn.textContent = "Memuat..."; }
@@ -7975,7 +7862,7 @@ Kunci: A, C
           action: "teacher_get_questions",
           password: teacherData.password,
           mapel: mapel,
-          kode_paket: showAllPkg ? "" : kodePaket
+          kode_paket: kodePaket
         });
 
         if (!res.ok) {
@@ -8320,7 +8207,7 @@ Kunci: A, C
 
     async function saveEditedDbQuestion() {
       if (!editingDbItem) return;
-      const mapel = document.getElementById("impSelMapel").value;
+      const mapel = document.getElementById("savedSelMapel").value;
       const item = editingDbItem;
 
       let finalKunci = "";
@@ -8413,7 +8300,7 @@ Kunci: A, C
       if (!q) return;
       if (!confirm(`Yakin ingin menghapus Soal ${q.kode_paket} No. ${q.no} dari database?\nNomor soal berikutnya akan otomatis dirapikan.`)) return;
 
-      const mapel = document.getElementById("impSelMapel").value;
+      const mapel = document.getElementById("savedSelMapel").value;
       try {
         const res = await apiPost({
           action: "teacher_delete_question",
@@ -8516,388 +8403,67 @@ Kunci: A, C
     }
 
     /* ========================================================================
-       EXPORT & DOWNLOAD .DOCX (UJIAN KERTAS & TEMPLATE TABEL PUSMENDIK)
+       EXPORT SOAL TERSIMPAN KE PDF (SUBFOLDER EXPORT_PDF_SIMULASI_TKA)
        ======================================================================== */
-    function crc32TableInit() {
-      const tbl = new Uint32Array(256);
-      for (let i = 0; i < 256; i++) {
-        let c = i;
-        for (let k = 0; k < 8; k++) {
-          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-        }
-        tbl[i] = c >>> 0;
-      }
-      return tbl;
-    }
-    const CRC32_TABLE = crc32TableInit();
-
-    function crc32Bytes(u8) {
-      let crc = 0xFFFFFFFF;
-      for (let i = 0; i < u8.length; i++) {
-        crc = CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
-      }
-      return (crc ^ 0xFFFFFFFF) >>> 0;
-    }
-
-    function buildZipBlobFromEntries(entries) {
-      // entries: [{ name: string, data: Uint8Array }]
-      const enc = new TextEncoder();
-      const localChunks = [];
-      const centralChunks = [];
-      let offset = 0;
-
-      entries.forEach(ent => {
-        const nameBytes = enc.encode(ent.name);
-        const dataBytes = ent.data instanceof Uint8Array ? ent.data : enc.encode(String(ent.data || ""));
-        const crc = crc32Bytes(dataBytes);
-        const size = dataBytes.length;
-
-        // Local file header (30 bytes + name)
-        const lh = new Uint8Array(30 + nameBytes.length);
-        const lv = new DataView(lh.buffer);
-        lv.setUint32(0, 0x04034b50, true);
-        lv.setUint16(4, 20, true);      // version needed
-        lv.setUint16(6, 0x0800, true);  // UTF-8 flag
-        lv.setUint16(8, 0, true);       // store (0)
-        lv.setUint16(10, 0, true);
-        lv.setUint16(12, 0, true);
-        lv.setUint32(14, crc, true);
-        lv.setUint32(18, size, true);
-        lv.setUint32(22, size, true);
-        lv.setUint16(26, nameBytes.length, true);
-        lv.setUint16(28, 0, true);
-        lh.set(nameBytes, 30);
-
-        localChunks.push(lh, dataBytes);
-
-        // Central directory header (46 bytes + name)
-        const ch = new Uint8Array(46 + nameBytes.length);
-        const cv = new DataView(ch.buffer);
-        cv.setUint32(0, 0x02014b50, true);
-        cv.setUint16(4, 20, true);
-        cv.setUint16(6, 20, true);
-        cv.setUint16(8, 0x0800, true);
-        cv.setUint16(10, 0, true);
-        cv.setUint16(12, 0, true);
-        cv.setUint16(14, 0, true);
-        cv.setUint32(16, crc, true);
-        cv.setUint32(20, size, true);
-        cv.setUint32(24, size, true);
-        cv.setUint16(28, nameBytes.length, true);
-        cv.setUint16(30, 0, true);
-        cv.setUint16(32, 0, true);
-        cv.setUint16(34, 0, true);
-        cv.setUint16(36, 0, true);
-        cv.setUint32(38, 0, true);
-        cv.setUint32(42, offset, true);
-        ch.set(nameBytes, 46);
-
-        centralChunks.push(ch);
-        offset += lh.length + dataBytes.length;
-      });
-
-      let centralSize = 0;
-      centralChunks.forEach(c => { centralSize += c.length; });
-
-      const eocd = new Uint8Array(22);
-      const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(4, 0, true);
-      ev.setUint16(6, 0, true);
-      ev.setUint16(8, entries.length, true);
-      ev.setUint16(10, entries.length, true);
-      ev.setUint32(12, centralSize, true);
-      ev.setUint32(16, offset, true);
-      ev.setUint16(20, 0, true);
-
-      return new Blob(localChunks.concat(centralChunks, [eocd]), {
-        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-      });
-    }
-
-    function xmlEsc(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&apos;");
-    }
-
-    function docxPara(text, opts) {
-      const o = opts || {};
-      const lines = String(text || "").split(/\r?\n/);
-      const runsXml = lines.map((ln, idx) => {
-        const br = idx > 0 ? "<w:br/>" : "";
-        const bTag = o.bold ? "<w:b/>" : "";
-        const iTag = o.italic ? "<w:i/>" : "";
-        const colorTag = o.color ? `<w:color w:val="${o.color}"/>` : "";
-        const szTag = o.sizeHalfPt ? `<w:sz w:val="${o.sizeHalfPt}"/><w:szCs w:val="${o.sizeHalfPt}"/>` : "";
-        const rPr = `<w:rPr>${bTag}${iTag}${colorTag}${szTag}</w:rPr>`;
-        return `<w:r>${rPr}${br}<w:t xml:space="preserve">${xmlEsc(ln)}</w:t></w:r>`;
-      }).join("");
-
-      const pBdr = o.boxBorder
-        ? `<w:pBdr><w:top w:val="single" w:sz="6" w:space="6" w:color="93C5FD"/><w:bottom w:val="single" w:sz="6" w:space="6" w:color="93C5FD"/><w:left w:val="single" w:sz="18" w:space="8" w:color="2563EB"/><w:right w:val="single" w:sz="6" w:space="6" w:color="93C5FD"/></w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/>`
-        : "";
-      const spacing = o.spacingAfter !== undefined ? `<w:spacing w:after="${o.spacingAfter}"/>` : `<w:spacing w:after="100"/>`;
-      return `<w:p><w:pPr>${spacing}${pBdr}</w:pPr>${runsXml}</w:p>`;
-    }
-
-    function docxTableRow(cells, opts) {
-      const o = opts || {};
-      const tds = cells.map((c, idx) => {
-        const txt = typeof c === "string" ? c : (c.text || "");
-        const bold = (typeof c === "object" && c.bold !== undefined) ? c.bold : !!o.bold;
-        const fill = (typeof c === "object" && c.fill) ? c.fill : (o.fill || "");
-        const widthDxa = (typeof c === "object" && c.widthDxa) ? c.widthDxa : (o.widths && o.widths[idx] ? o.widths[idx] : 0);
-        const align = (typeof c === "object" && c.align) ? c.align : (o.aligns && o.aligns[idx] ? o.aligns[idx] : "left");
-
-        const tcW = widthDxa ? `<w:tcW w:w="${widthDxa}" w:type="dxa"/>` : "";
-        const shd = fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : "";
-        const rPr = `<w:rPr>${bold ? "<w:b/>" : ""}<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>`;
-        const pPr = `<w:pPr><w:spacing w:after="40"/><w:jc w:val="${align}"/></w:pPr>`;
-        return `<w:tc><w:tcPr>${tcW}${shd}</w:tcPr>${pPr}<w:r>${rPr}<w:t xml:space="preserve">${xmlEsc(txt)}</w:t></w:r></w:tc>`;
-      }).join("");
-
-      return `<w:tr>${tds}</w:tr>`;
-    }
-
-    function docxTable(rowsXml, colWidthsDxa) {
-      const widths = Array.isArray(colWidthsDxa) && colWidthsDxa.length > 0 ? colWidthsDxa : [2400, 6600];
-      const gridCols = widths.map(w => `<w:gridCol w:w="${w}"/>`).join("");
-      const tblPr = `<w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:left w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:right w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/></w:tblBorders></w:tblPr>`;
-      return `<w:tbl>${tblPr}<w:tblGrid>${gridCols}</w:tblGrid>${rowsXml}</w:tbl>${docxPara("", { spacingAfter: 120 })}`;
-    }
-
-    function generateDocxBlobFromBodyXml(bodyInnerXml) {
-      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
-</Types>`;
-
-      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
-</Relationships>`;
-
-      const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`;
-
-      const safeBody = bodyInnerXml && bodyInnerXml.trim()
-        ? bodyInnerXml
-        : `<w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>`;
-
-      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
-  <w:body>
-    ${safeBody}
-    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000"/><w:cols w:space="720"/><w:docGrid w:linePitch="360"/></w:sectPr>
-  </w:body>
-</w:document>`;
-
-      const enc = new TextEncoder();
-      return buildZipBlobFromEntries([
-        { name: "[Content_Types].xml", data: enc.encode(contentTypes) },
-        { name: "_rels/.rels", data: enc.encode(rootRels) },
-        { name: "word/document.xml", data: enc.encode(documentXml) },
-        { name: "word/_rels/document.xml.rels", data: enc.encode(docRels) }
-      ]);
-    }
-
-    function triggerBlobDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function exportSavedQuestionsToDocx(mode) {
+    async function exportSavedQuestionsToPdf(includeKey) {
       if (!savedDbQuestions || savedDbQuestions.length === 0) {
-        alert("Tidak ada soal tersimpan untuk di-export. Muat soal terlebih dahulu.");
+        alert("Tidak ada soal tersimpan untuk di-export.");
         return;
       }
 
-      const mapel = document.getElementById("impSelMapel").value || "Mapel";
-      const info = (teacherData.catalog || {})[mapel];
-      const mapelLabel = info ? info.label : mapel;
-      const kodePaket = (document.getElementById("impKodePaket").value || "").trim() || "PAKET";
+      const mapel = document.getElementById("savedSelMapel").value;
+      const kodePaket = document.getElementById("savedSelPaket").value;
+      const showAllPkg = !kodePaket;
+      const btnWithKey = document.getElementById("btnExportPdfWithKey");
+      const btnNoKey = document.getElementById("btnExportPdfNoKey");
+      const banner = document.getElementById("gdocExportResultBanner");
 
-      let bodyXml = "";
-      let fileSuffix = "Ujian_Kertas";
+      btnWithKey.disabled = true;
+      btnNoKey.disabled = true;
+      banner.classList.add("hidden");
 
-      if (mode === "PUSMENDIK_TEMPLATE") {
-        fileSuffix = "Format_Tabel_Pusmendik";
-        bodyXml += docxPara(`BANK SOAL — ${mapelLabel.toUpperCase()} (${kodePaket})`, { bold: true, sizeHalfPt: 28, color: "1E3A8A" });
-        bodyXml += docxPara("Format tabel metadata di atas setiap soal siap diedit di Word lalu di-import kembali ke web.", { italic: true, sizeHalfPt: 20, color: "64748B" });
+      const activeBtn = includeKey ? btnWithKey : btnNoKey;
+      const origLabel = activeBtn.textContent;
+      activeBtn.textContent = "Membuat PDF...";
 
-        let lastRenderedGroup = "";
-        savedDbQuestions.forEach(q => {
-          const tipe = (q.tipe_soal || "PG").toUpperCase();
-          const bentukLabel = tipe === "KATEGORI" ? "PGK Kategori" : (tipe === "MCMA" ? "PGK MCMA" : "Pilihan Ganda");
-
-          let kunciDisplay = q.kunci || "";
-          if (tipe === "KATEGORI") {
-            const kMap = parseCategoryMapClient(q.kunci);
-            const orderedVals = ["A", "B", "C", "D"]
-              .filter(L => (q["opsi_" + L.toLowerCase()] || "").trim() !== "" || kMap[L])
-              .map(L => kMap[L])
-              .filter(Boolean);
-            if (orderedVals.length > 0) kunciDisplay = orderedVals.join(", ");
-          }
-
-          const metaRows =
-            docxTableRow([{ text: "No Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: String(q.no), widthDxa: 6600 }]) +
-            docxTableRow([{ text: "Bentuk Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: bentukLabel, widthDxa: 6600 }]) +
-            (q.id_grup ? docxTableRow([{ text: "Grup", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: q.id_grup, widthDxa: 6600 }]) : "") +
-            docxTableRow([{ text: "Kunci", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: kunciDisplay, bold: true, widthDxa: 6600 }]);
-
-          bodyXml += docxTable(metaRows, [2400, 6600]);
-
-          if (q.id_grup && q.id_grup !== lastRenderedGroup && q.teks_stimulus) {
-            lastRenderedGroup = q.id_grup;
-            bodyXml += docxPara(q.teks_stimulus, { boxBorder: true });
-          }
-
-          bodyXml += docxPara(q.pertanyaan || "", { bold: false });
-
-          if (tipe === "KATEGORI") {
-            const cats = (q.label_kategori || "Benar|Salah").split("|");
-            const c1 = (cats[0] || "Benar").trim();
-            const c2 = (cats[1] || "Salah").trim();
-            let stmtRows = docxTableRow([
-              { text: "#", bold: true, fill: "E2E8F0", widthDxa: 700, align: "center" },
-              { text: "Pernyataan", bold: true, fill: "E2E8F0", widthDxa: 5900 },
-              { text: c1, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" },
-              { text: c2, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" }
-            ]);
-            ["A", "B", "C", "D"].forEach(L => {
-              const stText = (q["opsi_" + L.toLowerCase()] || "").trim();
-              if (!stText) return;
-              stmtRows += docxTableRow([
-                { text: L + ".", widthDxa: 700, align: "center" },
-                { text: stText, widthDxa: 5900 },
-                { text: "○", widthDxa: 1200, align: "center" },
-                { text: "○", widthDxa: 1200, align: "center" }
-              ]);
-            });
-            bodyXml += docxTable(stmtRows, [700, 5900, 1200, 1200]);
-          } else {
-            ["A", "B", "C", "D"].forEach(L => {
-              const oText = (q["opsi_" + L.toLowerCase()] || "").trim();
-              if (oText) {
-                bodyXml += docxPara(`${L}. ${oText}`, { spacingAfter: 50 });
-              }
-            });
-            bodyXml += docxPara("", { spacingAfter: 120 });
-          }
-        });
-      } else {
-        // EXAM_SHEET: Lembar Soal Cetak Kertas + Kunci di bagian akhir
-        fileSuffix = "Lembar_Ujian_Kertas";
-        bodyXml += docxPara(`SDN PLUIT 03 — LEMBAR SOAL ${mapelLabel.toUpperCase()} (${kodePaket})`, { bold: true, sizeHalfPt: 28, color: "1E3A8A" });
-        bodyXml += docxPara("Nama Peserta: ___________________________   Kelas: ___________", { sizeHalfPt: 22 });
-
-        let lastGrup = "";
-        savedDbQuestions.forEach((q, idx) => {
-          const tipe = (q.tipe_soal || "PG").toUpperCase();
-          if (q.id_grup && q.id_grup !== lastGrup && q.teks_stimulus) {
-            lastGrup = q.id_grup;
-            bodyXml += docxPara("Wacana / Informasi:\n" + q.teks_stimulus, { boxBorder: true });
-          }
-
-          bodyXml += docxPara(`${idx + 1}. ${q.pertanyaan || ""}`, { bold: true, spacingAfter: 60 });
-
-          if (tipe === "KATEGORI") {
-            const cats = (q.label_kategori || "Benar|Salah").split("|");
-            const c1 = (cats[0] || "Benar").trim();
-            const c2 = (cats[1] || "Salah").trim();
-            let catTbl = docxTableRow([
-              { text: "#", bold: true, fill: "E2E8F0", widthDxa: 700, align: "center" },
-              { text: "Pernyataan", bold: true, fill: "E2E8F0", widthDxa: 5900 },
-              { text: c1, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" },
-              { text: c2, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" }
-            ]);
-            ["A", "B", "C", "D"].forEach(L => {
-              const stText = (q["opsi_" + L.toLowerCase()] || "").trim();
-              if (!stText) return;
-              catTbl += docxTableRow([
-                { text: L + ".", widthDxa: 700, align: "center" },
-                { text: stText, widthDxa: 5900 },
-                { text: "○", widthDxa: 1200, align: "center" },
-                { text: "○", widthDxa: 1200, align: "center" }
-              ]);
-            });
-            bodyXml += docxTable(catTbl, [700, 5900, 1200, 1200]);
-          } else {
-            if (tipe === "MCMA") {
-              bodyXml += docxPara("(Pilih lebih dari satu jawaban yang benar)", { italic: true, sizeHalfPt: 20, color: "475569", spacingAfter: 40 });
-            }
-            ["A", "B", "C", "D"].forEach(L => {
-              const oText = (q["opsi_" + L.toLowerCase()] || "").trim();
-              if (oText) {
-                bodyXml += docxPara(`    ${L}. ${oText}`, { spacingAfter: 50 });
-              }
-            });
-            bodyXml += docxPara("", { spacingAfter: 100 });
-          }
+      try {
+        const res = await apiPost({
+          action: "teacher_export_google_doc",
+          password: teacherData.password,
+          mapel: mapel,
+          kode_paket: kodePaket,
+          all_packages: showAllPkg,
+          include_key: !!includeKey
         });
 
-        // Lampiran Kunci Jawaban di bagian bawah
-        bodyXml += docxPara("KUNCI JAWABAN (PEGANGAN GURU)", { bold: true, sizeHalfPt: 26, color: "15803D" });
-        let keyRows = docxTableRow([
-          { text: "No", bold: true, fill: "DCFCE7", widthDxa: 1200, align: "center" },
-          { text: "Kunci Jawaban", bold: true, fill: "DCFCE7", widthDxa: 7800 }
-        ]);
-        savedDbQuestions.forEach((q, idx) => {
-          keyRows += docxTableRow([
-            { text: String(idx + 1), widthDxa: 1200, align: "center" },
-            { text: q.kunci || "-", widthDxa: 7800 }
-          ]);
-        });
-        bodyXml += docxTable(keyRows, [1200, 7800]);
+        if (!res.ok) {
+          alert(res.error || "Gagal membuat PDF.");
+          return;
+        }
+
+        banner.innerHTML = `
+          <div>
+            <strong>PDF Siap (${res.count} soal):</strong> ${esc(res.file_name)}
+            <div style="font-size:11px; color:#15803d; margin-top:2px;">Tersimpan di subfolder Drive: ${esc(res.subfolder_name || "Export_PDF_Simulasi_TKA")}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <a href="${esc(res.download_url)}" target="_blank" rel="noopener" class="btn-token-refresh" style="background:#15803d; text-decoration:none;">
+              ⬇ Unduh PDF
+            </a>
+            <a href="${esc(res.pdf_url)}" target="_blank" rel="noopener" class="btn-token-refresh" style="text-decoration:none;">
+              Lihat PDF ↗
+            </a>
+          </div>
+        `;
+        banner.classList.remove("hidden");
+        window.open(res.pdf_url, "_blank", "noopener");
+      } catch (err) {
+        alert("Gagal export PDF: " + err.message);
+      } finally {
+        btnWithKey.disabled = false;
+        btnNoKey.disabled = false;
+        activeBtn.textContent = origLabel;
       }
-
-      const blob = generateDocxBlobFromBodyXml(bodyXml);
-      const safeName = `${sanitizeClientFile(mapelLabel)}_${sanitizeClientFile(kodePaket)}_${fileSuffix}.docx`;
-      triggerBlobDownload(blob, safeName);
-    }
-
-    function downloadBlankPusmendikTemplateDocx() {
-      const bodyXml =
-        docxPara("TEMPLATE SOAL TKA (FORMAT TABEL PUSMENDIK) — SDN PLUIT 03", { bold: true, sizeHalfPt: 28, color: "1E3A8A" }) +
-        docxPara("Isi tabel metadata & pernyataan di bawah ini lalu upload ke menu Import Word (.docx).", { italic: true, sizeHalfPt: 20, color: "64748B" }) +
-        docxTable(
-          docxTableRow([{ text: "No Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: "1", widthDxa: 6600 }]) +
-          docxTableRow([{ text: "Bentuk Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: "PGK Kategori", widthDxa: 6600 }]) +
-          docxTableRow([{ text: "Kunci", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: "Benar, Salah, Benar", bold: true, widthDxa: 6600 }]),
-          [2400, 6600]
-        ) +
-        docxPara("Tentukan Benar atau Salah untuk setiap pernyataan berikut!", { bold: true, spacingAfter: 60 }) +
-        docxTable(
-          docxTableRow([
-            { text: "#", bold: true, fill: "E2E8F0", widthDxa: 700, align: "center" },
-            { text: "Pernyataan", bold: true, fill: "E2E8F0", widthDxa: 5900 },
-            { text: "Benar", bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" },
-            { text: "Salah", bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" }
-          ]) +
-          docxTableRow([{ text: "A.", widthDxa: 700, align: "center" }, { text: "Pernyataan pertama di sini.", widthDxa: 5900 }, { text: "○", widthDxa: 1200, align: "center" }, { text: "○", widthDxa: 1200, align: "center" }]) +
-          docxTableRow([{ text: "B.", widthDxa: 700, align: "center" }, { text: "Pernyataan kedua di sini.", widthDxa: 5900 }, { text: "○", widthDxa: 1200, align: "center" }, { text: "○", widthDxa: 1200, align: "center" }]) +
-          docxTableRow([{ text: "C.", widthDxa: 700, align: "center" }, { text: "Pernyataan ketiga di sini.", widthDxa: 5900 }, { text: "○", widthDxa: 1200, align: "center" }, { text: "○", widthDxa: 1200, align: "center" }]),
-          [700, 5900, 1200, 1200]
-        );
-
-      triggerBlobDownload(generateDocxBlobFromBodyXml(bodyXml), "Template_Soal_TKA_Pusmendik.docx");
-    }
-
-    function sanitizeClientFile(s) {
-      return String(s || "File").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_|_$/g, "") || "File";
     }
 
     function esc(str) {
