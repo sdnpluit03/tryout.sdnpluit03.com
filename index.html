@@ -2640,6 +2640,20 @@
     }
 
     /* Teacher Mode Penilaian Cards & Visual Builder Controls */
+
+    .mode-acak-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .mode-acak-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .mode-nilai-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -3030,6 +3044,52 @@
       padding: 20px 24px;
       overflow-y: auto;
       flex: 1;
+    }
+
+
+    /* ========================================================================
+       V9-REV1: EXPORT DOCX (CETAK KERTAS & TEMPLATE METADATA) + TABLE PARSER
+       ======================================================================== */
+    .export-toolbar-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-export-docx {
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      color: #1d4ed8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .btn-export-docx:hover:not(:disabled) {
+      background: #dbeafe;
+    }
+
+    .btn-export-docx.green {
+      border-color: #15803d;
+      color: #15803d;
+    }
+
+    .btn-export-docx.green:hover:not(:disabled) {
+      background: #dcfce7;
     }
 
     .violation-card {
@@ -3711,6 +3771,52 @@
             </div>
           </div>
 
+          <!-- Pilihan Mode Pengacakan Soal & Opsi -->
+          <div style="margin-bottom:16px;">
+            <label class="t-field-label">Mode Pengacakan Soal Sebelum Deploy Sesi</label>
+            <div class="mode-acak-grid">
+              <div id="cardAcakKategoriSoal" class="mode-choice-card active" onclick="selectSessionShuffleMode('KATEGORI_SOAL')">
+                <div class="mode-choice-title">
+                  <span>1. Acak per Kategori (Disarankan SD)</span>
+                  <span class="st-badge done">Fokus Bertahap</span>
+                </div>
+                <div class="mode-choice-desc">
+                  Urutan kelompok jenis soal tetap berurutan (PG dulu, lalu MCMA, lalu Kategori), dan soal di dalam tiap kategori diacak tanpa menyeberang kategori. Posisi A–B–C–D tetap.
+                </div>
+              </div>
+
+              <div id="cardAcakKategoriOpsi" class="mode-choice-card" onclick="selectSessionShuffleMode('KATEGORI_DAN_OPSI')">
+                <div class="mode-choice-title">
+                  <span>2. Acak per Kategori + Acak Opsi A–D</span>
+                  <span class="st-badge working">Anti-Contek</span>
+                </div>
+                <div class="mode-choice-desc">
+                  Tidak menyeberang kategori (tetap bertahap per jenis soal), tetapi posisi pilihan jawaban A–B–C–D pada soal PG &amp; MCMA juga diacak per siswa (kunci otomatis disesuaikan).
+                </div>
+              </div>
+
+              <div id="cardAcakSemuaSoal" class="mode-choice-card" onclick="selectSessionShuffleMode('SEMUA_SOAL')">
+                <div class="mode-choice-title">
+                  <span>3. Acak Keseluruhan Soal</span>
+                  <span class="st-badge idle">Acak Penuh</span>
+                </div>
+                <div class="mode-choice-desc">
+                  Seluruh blok soal diacak campur lintas kategori (soal grup tetap utuh satu blok). Posisi A–B–C–D tetap.
+                </div>
+              </div>
+
+              <div id="cardTanpaAcak" class="mode-choice-card" onclick="selectSessionShuffleMode('TANPA_ACAK')">
+                <div class="mode-choice-title">
+                  <span>4. Urutan Asli (Tanpa Acak)</span>
+                  <span class="st-badge idle">Sesuai Bank Soal</span>
+                </div>
+                <div class="mode-choice-desc">
+                  Soal dan opsi tampil persis sesuai urutan nomor di bank soal (cocok jika guru membahas soal bersama-sama di kelas).
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- Pilihan Mode Penilaian Soal Kompleks (MCMA & Kategori) -->
           <div style="margin-bottom:18px;">
             <label class="t-field-label">Mode Penilaian Soal Kompleks (MCMA &amp; Kategori Benar/Salah)</label>
@@ -3765,6 +3871,7 @@
                   <th>Paket</th>
                   <th>Durasi</th>
                   <th>Token</th>
+                  <th>Mode Acak</th>
                   <th>Mode Nilai</th>
                   <th>Status</th>
                   <th>Aksi</th>
@@ -3942,7 +4049,10 @@
                SUBMODE B: IMPORT WORD (.DOCX) / PASTE MASSAL
                ================================================================ -->
           <div id="impBulkBox" class="hidden">
-            <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <button type="button" class="btn-export-docx" onclick="downloadBlankPusmendikTemplateDocx()">
+                ⬇ Unduh Template Word (.docx)
+              </button>
               <button type="button" class="btn-mini-link" onclick="toggleFormatGuide()">
                 Lihat Format Import Word / Paste
               </button>
@@ -4028,6 +4138,20 @@ Kunci: A, C
                 </label>
                 <button id="btnReloadSavedDb" type="button" class="btn-token-refresh" onclick="loadSavedQuestionsFromDb()">
                   ↻ Muat Ulang
+                </button>
+              </div>
+            </div>
+
+            <div class="export-toolbar-card">
+              <div style="font-size:12px; color:#1e3a8a; font-weight:600;">
+                Export Soal Tersimpan ke Microsoft Word (.docx):
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-export-docx green" onclick="exportSavedQuestionsToDocx('EXAM_SHEET')">
+                  📄 Export Ujian Kertas (Siswa + Kunci Akhir)
+                </button>
+                <button type="button" class="btn-export-docx" onclick="exportSavedQuestionsToDocx('PUSMENDIK_TEMPLATE')">
+                  📋 Export Format Tabel (Siap Import Ulang)
                 </button>
               </div>
             </div>
@@ -4577,11 +4701,12 @@ Kunci: A, C
           return;
         }
 
-        const shuffledQuestions = shuffleQuestionBlocks(res.questions);
+        const activeShuffleMode = (res.session && res.session.mode_acak) || "KATEGORI_SOAL";
+        const preparedQuestions = applySessionQuestionShuffle(res.questions, activeShuffleMode);
 
         examState = {
           session: res.session,
-          questions: shuffledQuestions,
+          questions: preparedQuestions,
           answers: {},
           doubts: {},
           currentIndex: 0,
@@ -5525,7 +5650,8 @@ Kunci: A, C
           kode_paket: kodePaket,
           durasi_menit: durasi,
           pin,
-          mode_nilai: modeNilai
+          mode_nilai: modeNilai,
+          mode_acak: selectedSessionShuffleMode
         });
         if (!res.ok) {
           alert(res.error || "Gagal membuat sesi.");
@@ -5602,7 +5728,7 @@ Kunci: A, C
 
       const tbody = document.getElementById("tBodySesi");
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#6b7280;">Belum ada sesi ujian.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#6b7280;">Belum ada sesi ujian.</td></tr>`;
         return;
       }
       tbody.innerHTML = list.map(s => {
@@ -5621,6 +5747,7 @@ Kunci: A, C
             <td>${esc(s.kode_paket)}</td>
             <td>${s.durasi_menit} mnt</td>
             <td><strong>${esc(s.pin)}</strong></td>
+            <td><span class="st-badge idle">${esc(formatShuffleLabelShort(s.mode_acak))}</span></td>
             <td>${modeBadge}</td>
             <td>${active ? '<span style="color:#166534;font-weight:700;">AKTIF</span>' : '<span style="color:#6b7280;">SELESAI</span>'}</td>
             <td>${btn}</td>
@@ -5683,11 +5810,11 @@ Kunci: A, C
 
       const tbody = document.getElementById("tBodyLive");
       if (allLive.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#6b7280; padding:20px;">Belum ada sesi ujian yang berstatus AKTIF. Silakan buka sesi terlebih dahulu di tab <strong>Buka &amp; Kelola Sesi</strong>.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#6b7280; padding:20px;">Belum ada sesi ujian yang berstatus AKTIF. Silakan buka sesi terlebih dahulu di tab <strong>Buka &amp; Kelola Sesi</strong>.</td></tr>`;
         return;
       }
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#6b7280; padding:18px;">Tidak ada peserta yang sesuai dengan filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:#6b7280; padding:18px;">Tidak ada peserta yang sesuai dengan filter.</td></tr>`;
         return;
       }
 
@@ -6590,6 +6717,22 @@ Kunci: A, C
       }
     }
 
+    function extractCleanCellContent(cellEl) {
+      const clone = cellEl.cloneNode(true);
+      clone.querySelectorAll("img").forEach(img => {
+        const src = img.getAttribute("src") || "";
+        const sp = document.createElement("span");
+        sp.textContent = " " + src + " ";
+        img.replaceWith(sp);
+      });
+      // Hapus simbol bulatan radio kosong ala Pusmendik (○, ◯, ◌)
+      let txt = (clone.textContent || "")
+        .replace(/[○◯◌]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      return txt;
+    }
+
     function convertDocxHtmlToStructuredText(htmlStr) {
       const container = document.createElement("div");
       container.innerHTML = htmlStr;
@@ -6638,13 +6781,100 @@ Kunci: A, C
         ol.remove();
       });
 
-      const lines = [];
-      container.querySelectorAll("p, li, tr").forEach(block => {
-        if (block.tagName === "TR") {
-          const cells = Array.from(block.querySelectorAll("td, th")).map(c => (c.textContent || "").trim()).filter(Boolean);
-          if (cells.length > 0) lines.push(cells.join(" | "));
+      // Ubah setiap <table> menjadi baris terstruktur yang dipahami parser secara akurat
+      container.querySelectorAll("table").forEach(tbl => {
+        const trs = Array.from(tbl.querySelectorAll("tr"));
+        if (trs.length === 0) { tbl.remove(); return; }
+
+        const firstRowCells = Array.from(trs[0].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
+        const label0 = (firstRowCells[0] || "").toLowerCase();
+
+        // Kasus A: Tabel Metadata Soal (No Soal / Bentuk Soal / Grup / Kunci)
+        if (/^(no\.?\s*soal|nomor\s*soal)$/i.test(label0)) {
+          let noVal = firstRowCells[1] || "1";
+          let bentukVal = "";
+          let grupVal = "";
+          let kunciVal = "";
+          let catLabelVal = "";
+
+          for (let r = 1; r < trs.length; r++) {
+            const cells = Array.from(trs[r].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
+            const kName = (cells[0] || "").toLowerCase();
+            const kVal = cells.slice(1).join(" ").trim();
+            if (!kName) continue;
+
+            if (/bentuk\s*soal|tipe\s*soal|jenis\s*soal/i.test(kName)) {
+              bentukVal = kVal;
+            } else if (/^grup$|^id\s*grup$|^stimulus\s*grup$/i.test(kName)) {
+              grupVal = kVal;
+            } else if (/^kunci$|^kunci\s*jawaban$|^jawaban$/i.test(kName)) {
+              kunciVal = kVal;
+            } else if (/^label\s*kategori$|^kategori$/i.test(kName)) {
+              catLabelVal = kVal;
+            }
+          }
+
+          const outLines = [];
+          if (grupVal && /^ya$|^grup/i.test(grupVal)) {
+            outLines.push(`[[META_GRUP:${grupVal}]]`);
+          }
+          outLines.push(`${noVal}. `);
+          if (bentukVal) outLines.push(`[[META_BENTUK:${bentukVal}]]`);
+          if (catLabelVal) outLines.push(`Kategori: ${catLabelVal}`);
+          if (kunciVal) outLines.push(`[[META_KUNCI:${kunciVal}]]`);
+
+          const div = document.createElement("div");
+          div.textContent = "\n" + outLines.join("\n") + "\n";
+          tbl.replaceWith(div);
           return;
         }
+
+        // Kasus B: Tabel Pernyataan Kategori (misal # | Pernyataan | Benar | Salah)
+        const headerCells = Array.from(trs[0].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
+        const hasCatHeader = headerCells.length >= 3 &&
+          /benar|sesuai|setuju|ya/i.test(headerCells[headerCells.length - 2] || "") &&
+          /salah|tidak/i.test(headerCells[headerCells.length - 1] || "");
+
+        if (hasCatHeader) {
+          const col1 = headerCells[headerCells.length - 2];
+          const col2 = headerCells[headerCells.length - 1];
+          const outLines = [`[[META_CAT_PAIR:${col1}|${col2}]]`];
+          const letters = ["A", "B", "C", "D"];
+
+          for (let r = 1; r < trs.length; r++) {
+            const cells = Array.from(trs[r].querySelectorAll("td, th")).map(c => extractCleanCellContent(c));
+            if (cells.length < 2) continue;
+            let rowLetter = letters[r - 1] || "A";
+            let stmtText = "";
+            if (/^[A-Da-d][\.\)]?$/.test(cells[0] || "")) {
+              rowLetter = cells[0].replace(/[\.\)]/g, "").toUpperCase();
+              stmtText = cells[1] || "";
+            } else {
+              stmtText = cells[0] || "";
+            }
+            if (stmtText) {
+              outLines.push(`${rowLetter}. ${stmtText}`);
+            }
+          }
+
+          const div = document.createElement("div");
+          div.textContent = "\n" + outLines.join("\n") + "\n";
+          tbl.replaceWith(div);
+          return;
+        }
+
+        // Kasus C: Tabel Data / Informasi umum -> dijadikan baris teks
+        const genericRows = trs.map(tr =>
+          Array.from(tr.querySelectorAll("td, th")).map(c => extractCleanCellContent(c)).filter(Boolean).join(" | ")
+        ).filter(Boolean);
+        const div = document.createElement("div");
+        div.textContent = "\n" + genericRows.join("\n") + "\n";
+        tbl.replaceWith(div);
+      });
+
+      const lines = [];
+      container.querySelectorAll("p, li, div").forEach(block => {
+        if (block.querySelector("p, li, div")) return;
         const rawText = (block.textContent || "").replace(/\r/g, "");
         rawText.split("\n").forEach(ln => {
           const clean = ln.trim();
@@ -6679,6 +6909,7 @@ Kunci: A, C
 
       let inStimulusBlock = false;
       let activeGroupId = "";
+      let activeGroupLabel = "";
       let activeStimulusText = "";
       let activeStimulusImg = "";
 
@@ -6694,14 +6925,50 @@ Kunci: A, C
           curr.kunci = curr.boldHints.join(", ");
         }
 
-        // Auto-detect Tipe_Soal from Kunci format
-        if (curr.kunci.includes("=")) {
-          curr.tipe_soal = "KATEGORI";
-          if (!curr.label_kategori) curr.label_kategori = "Benar|Salah";
-        } else if (parseLetterListClient(curr.kunci).length > 1) {
-          curr.tipe_soal = "MCMA";
-        } else {
-          curr.tipe_soal = "PG";
+        // Jika datang dari [[META_BENTUK:...]]
+        if (curr.metaBentuk) {
+          const b = curr.metaBentuk.toUpperCase();
+          if (b.includes("KATEGORI")) curr.tipe_soal = "KATEGORI";
+          else if (b.includes("MCMA") || b.includes("KOMPLEKS")) curr.tipe_soal = "MCMA";
+          else curr.tipe_soal = "PG";
+        }
+
+        if (curr.metaCatPair && !curr.label_kategori) {
+          curr.label_kategori = curr.metaCatPair.replace(/\s*\|\s*/g, "|").trim();
+        }
+
+        // Jika kunci berupa daftar label berurutan (misal "Benar, Benar, Salah" pada KATEGORI)
+        if (curr.kunci && !curr.kunci.includes("=")) {
+          const trimmedK = curr.kunci.trim();
+          const hasCommaWords = /,/.test(trimmedK) && parseLetterListClient(trimmedK).length === 0;
+          if (curr.tipe_soal === "KATEGORI" || hasCommaWords) {
+            const catLabels = trimmedK.split(/[,;]+/).map(x => x.trim()).filter(Boolean);
+            const filledStmtLetters = ["A", "B", "C", "D"].filter(L => curr["opsi_" + L.toLowerCase()] !== "");
+            const targetLetters = filledStmtLetters.length > 0 ? filledStmtLetters : ["A", "B", "C", "D"];
+            if (catLabels.length > 0) {
+              curr.tipe_soal = "KATEGORI";
+              if (!curr.label_kategori) {
+                const uniq = Array.from(new Set(catLabels));
+                curr.label_kategori = uniq.length >= 2 ? `${uniq[0]}|${uniq[1]}` : "Benar|Salah";
+              }
+              const mapped = [];
+              targetLetters.forEach((L, idx) => {
+                if (catLabels[idx]) mapped.push(`${L}=${catLabels[idx]}`);
+              });
+              curr.kunci = mapped.join(", ");
+            }
+          }
+        }
+
+        if (!curr.metaBentuk) {
+          if (curr.kunci.includes("=")) {
+            curr.tipe_soal = "KATEGORI";
+            if (!curr.label_kategori) curr.label_kategori = "Benar|Salah";
+          } else if (parseLetterListClient(curr.kunci).length > 1) {
+            curr.tipe_soal = "MCMA";
+          } else {
+            curr.tipe_soal = "PG";
+          }
         }
 
         if (curr.pertanyaan || curr.gambar_soal) {
@@ -6801,6 +7068,49 @@ Kunci: A, C
           return;
         }
 
+        const metaGrupMatch = line.match(/^\[\[META_GRUP:(.+?)\]\]$/i);
+        if (metaGrupMatch) {
+          finalizeCurrent();
+          const gLabel = metaGrupMatch[1].trim();
+          if (!activeGroupId || activeGroupLabel !== gLabel) {
+            draftGroupCounter++;
+            activeGroupId = "DRAFT_GRUP_" + draftGroupCounter;
+            activeGroupLabel = gLabel;
+          }
+          return;
+        }
+
+        const metaBentukMatch = line.match(/^\[\[META_BENTUK:(.+?)\]\]$/i);
+        if (metaBentukMatch && curr) {
+          curr.metaBentuk = metaBentukMatch[1].trim();
+          return;
+        }
+
+        const metaCatPairMatch = line.match(/^\[\[META_CAT_PAIR:(.+?)\]\]$/i);
+        if (metaCatPairMatch && curr) {
+          curr.metaCatPair = metaCatPairMatch[1].trim();
+          curr.tipe_soal = "KATEGORI";
+          return;
+        }
+
+        const metaKunciMatch = line.match(/^\[\[META_KUNCI:(.+?)\]\]$/i);
+        if (metaKunciMatch && curr) {
+          const rawK = metaKunciMatch[1].trim();
+          if (rawK.includes("=")) {
+            const pairs = [];
+            rawK.split(/[,;]+/).forEach(p => {
+              const pm = p.trim().match(/^([A-Da-d])\s*[:=]\s*(.+)$/);
+              if (pm) pairs.push(`${pm[1].toUpperCase()}=${pm[2].trim()}`);
+            });
+            curr.kunci = pairs.join(", ");
+          } else if (parseLetterListClient(rawK).length > 0 && !/,/.test(rawK)) {
+            curr.kunci = parseLetterListClient(rawK).join(", ");
+          } else {
+            curr.kunci = rawK;
+          }
+          return;
+        }
+
         const qStartMatch = line.match(/^(\d{1,3})\s*[\.\)]\s*(.*)$/);
         if (qStartMatch) {
           finalizeCurrent();
@@ -6821,6 +7131,8 @@ Kunci: A, C
             label_kategori: "",
             id_grup: activeGroupId,
             teks_stimulus: activeGroupId ? activeStimulusText : "",
+            metaBentuk: "",
+            metaCatPair: "",
             boldHints: []
           };
           activeField = "pertanyaan";
@@ -7274,6 +7586,123 @@ Kunci: A, C
     /* ========================================================================
        UTILITAS
        ======================================================================== */
+    let selectedSessionShuffleMode = "KATEGORI_SOAL";
+
+    function selectSessionShuffleMode(mode) {
+      const allowed = ["KATEGORI_SOAL", "KATEGORI_DAN_OPSI", "SEMUA_SOAL", "TANPA_ACAK"];
+      selectedSessionShuffleMode = allowed.includes(mode) ? mode : "KATEGORI_SOAL";
+      document.getElementById("cardAcakKategoriSoal").classList.toggle("active", selectedSessionShuffleMode === "KATEGORI_SOAL");
+      document.getElementById("cardAcakKategoriOpsi").classList.toggle("active", selectedSessionShuffleMode === "KATEGORI_DAN_OPSI");
+      document.getElementById("cardAcakSemuaSoal").classList.toggle("active", selectedSessionShuffleMode === "SEMUA_SOAL");
+      document.getElementById("cardTanpaAcak").classList.toggle("active", selectedSessionShuffleMode === "TANPA_ACAK");
+    }
+
+    function formatShuffleLabelShort(mode) {
+      const m = String(mode || "KATEGORI_SOAL").toUpperCase();
+      if (m === "KATEGORI_DAN_OPSI") return "Per Kategori + Opsi";
+      if (m === "SEMUA_SOAL") return "Acak Semua";
+      if (m === "TANPA_ACAK") return "Urutan Asli";
+      return "Per Kategori";
+    }
+
+    /**
+     * Mengelompokkan soal menjadi blok (soal grup tetap menyatu dalam 1 blok),
+     * lalu mengacak sesuai mode_acak sesi:
+     * - KATEGORI_SOAL     : urutan kategori (PG -> MCMA -> KATEGORI) terjaga; blok di dalam tiap kategori diacak; opsi tetap.
+     * - KATEGORI_DAN_OPSI : sama seperti KATEGORI_SOAL + posisi pilihan A-B-C-D pada PG & MCMA diacak.
+     * - SEMUA_SOAL        : seluruh blok diacak lintas kategori; opsi tetap.
+     * - TANPA_ACAK        : urutan asli sesuai bank soal.
+     */
+    function applySessionQuestionShuffle(questions, modeAcak) {
+      const mode = String(modeAcak || "KATEGORI_SOAL").toUpperCase();
+      const rawList = Array.isArray(questions) ? questions.slice() : [];
+      if (rawList.length === 0) return [];
+
+      // Bangun blok (soal dengan id_grup yang sama tetap berurutan)
+      const blocks = [];
+      const groupMap = {};
+      rawList.forEach(q => {
+        const gid = String(q.id_grup || "").trim();
+        if (gid) {
+          if (!groupMap[gid]) {
+            groupMap[gid] = {
+              type: (q.tipe_soal || "PG").toUpperCase(),
+              items: []
+            };
+            blocks.push(groupMap[gid]);
+          }
+          groupMap[gid].items.push(q);
+        } else {
+          blocks.push({
+            type: (q.tipe_soal || "PG").toUpperCase(),
+            items: [q]
+          });
+        }
+      });
+
+      let orderedBlocks = [];
+      if (mode === "TANPA_ACAK") {
+        orderedBlocks = blocks;
+      } else if (mode === "SEMUA_SOAL") {
+        orderedBlocks = shuffleArray(blocks);
+      } else {
+        // KATEGORI_SOAL atau KATEGORI_DAN_OPSI: kelompokkan per tipe (PG dulu, lalu MCMA, lalu KATEGORI)
+        const orderRank = { PG: 1, MCMA: 2, KATEGORI: 3 };
+        const byType = {};
+        blocks.forEach(blk => {
+          const t = orderRank[blk.type] ? blk.type : "PG";
+          if (!byType[t]) byType[t] = [];
+          byType[t].push(blk);
+        });
+
+        const sortedTypes = Object.keys(byType).sort((a, b) => (orderRank[a] || 9) - (orderRank[b] || 9));
+        sortedTypes.forEach(t => {
+          const shuffledInType = shuffleArray(byType[t]);
+          shuffledInType.forEach(blk => orderedBlocks.push(blk));
+        });
+      }
+
+      const shouldShuffleOptions = mode === "KATEGORI_DAN_OPSI";
+      const flattened = [];
+
+      orderedBlocks.forEach(blk => {
+        blk.items.forEach(item => {
+          const t = (item.tipe_soal || "PG").toUpperCase();
+          if (shouldShuffleOptions && (t === "PG" || t === "MCMA") && item.opsi) {
+            flattened.push(shuffleSingleQuestionOptionsClient(item));
+          } else {
+            flattened.push(item);
+          }
+        });
+      });
+
+      return flattened;
+    }
+
+    /**
+     * Mengacak posisi pilihan A, B, C, D untuk satu soal PG / MCMA.
+     * Menjaga opsi kosong tetap di akhir bila ada.
+     */
+    function shuffleSingleQuestionOptionsClient(q) {
+      const keys = ["A", "B", "C", "D"];
+      const populated = keys.filter(k => {
+        const o = (q.opsi && q.opsi[k]) || {};
+        return Boolean((o.text && String(o.text).trim()) || (o.img && String(o.img).trim()));
+      });
+      if (populated.length < 2) return q;
+
+      const shuffledPopulated = shuffleArray(populated);
+      const finalOrder = shuffledPopulated.concat(keys.filter(k => !populated.includes(k)));
+
+      const newOpsi = {};
+      keys.forEach((targetLetter, idx) => {
+        const srcLetter = finalOrder[idx];
+        newOpsi[targetLetter] = Object.assign({}, (q.opsi && q.opsi[srcLetter]) || { text: "", img: "" });
+      });
+
+      return Object.assign({}, q, { opsi: newOpsi });
+    }
+
     function shuffleArray(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -7283,33 +7712,7 @@ Kunci: A, C
       return copy;
     }
 
-    /**
-     * Mengacak urutan soal per siswa sambil menjaga keutuhan Soal Grup (ID_Grup).
-     */
-    function shuffleQuestionBlocks(questions) {
-      const blocks = [];
-      const groupBlockMap = {};
 
-      questions.forEach(q => {
-        const gid = String(q.id_grup || "").trim();
-        if (gid) {
-          if (!groupBlockMap[gid]) {
-            groupBlockMap[gid] = [];
-            blocks.push(groupBlockMap[gid]);
-          }
-          groupBlockMap[gid].push(q);
-        } else {
-          blocks.push([q]);
-        }
-      });
-
-      const shuffledBlocks = shuffleArray(blocks);
-      const flattened = [];
-      shuffledBlocks.forEach(blk => {
-        blk.forEach(item => flattened.push(item));
-      });
-      return flattened;
-    }
 
     function formatNowIndonesian() {
       const d = new Date();
@@ -8110,6 +8513,383 @@ Kunci: A, C
       const cursorPos = start + snippet.length;
       ta.setSelectionRange(cursorPos, cursorPos);
       onSubQQuestionInput(idx, nextVal);
+    }
+
+    /* ========================================================================
+       EXPORT & DOWNLOAD .DOCX (UJIAN KERTAS & TEMPLATE TABEL PUSMENDIK)
+       ======================================================================== */
+    function crc32TableInit() {
+      const tbl = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        tbl[i] = c >>> 0;
+      }
+      return tbl;
+    }
+    const CRC32_TABLE = crc32TableInit();
+
+    function crc32Bytes(u8) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < u8.length; i++) {
+        crc = CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildZipBlobFromEntries(entries) {
+      // entries: [{ name: string, data: Uint8Array }]
+      const enc = new TextEncoder();
+      const localChunks = [];
+      const centralChunks = [];
+      let offset = 0;
+
+      entries.forEach(ent => {
+        const nameBytes = enc.encode(ent.name);
+        const dataBytes = ent.data instanceof Uint8Array ? ent.data : enc.encode(String(ent.data || ""));
+        const crc = crc32Bytes(dataBytes);
+        const size = dataBytes.length;
+
+        // Local file header (30 bytes + name)
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);      // version needed
+        lv.setUint16(6, 0x0800, true);  // UTF-8 flag
+        lv.setUint16(8, 0, true);       // store (0)
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        lh.set(nameBytes, 30);
+
+        localChunks.push(lh, dataBytes);
+
+        // Central directory header (46 bytes + name)
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+
+        centralChunks.push(ch);
+        offset += lh.length + dataBytes.length;
+      });
+
+      let centralSize = 0;
+      centralChunks.forEach(c => { centralSize += c.length; });
+
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob(localChunks.concat(centralChunks, [eocd]), {
+        type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      });
+    }
+
+    function xmlEsc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+    }
+
+    function docxPara(text, opts) {
+      const o = opts || {};
+      const lines = String(text || "").split(/\r?\n/);
+      const runsXml = lines.map((ln, idx) => {
+        const br = idx > 0 ? "<w:br/>" : "";
+        const bTag = o.bold ? "<w:b/>" : "";
+        const iTag = o.italic ? "<w:i/>" : "";
+        const colorTag = o.color ? `<w:color w:val="${o.color}"/>` : "";
+        const szTag = o.sizeHalfPt ? `<w:sz w:val="${o.sizeHalfPt}"/><w:szCs w:val="${o.sizeHalfPt}"/>` : "";
+        const rPr = `<w:rPr>${bTag}${iTag}${colorTag}${szTag}</w:rPr>`;
+        return `<w:r>${rPr}${br}<w:t xml:space="preserve">${xmlEsc(ln)}</w:t></w:r>`;
+      }).join("");
+
+      const pBdr = o.boxBorder
+        ? `<w:pBdr><w:top w:val="single" w:sz="6" w:space="6" w:color="93C5FD"/><w:bottom w:val="single" w:sz="6" w:space="6" w:color="93C5FD"/><w:left w:val="single" w:sz="18" w:space="8" w:color="2563EB"/><w:right w:val="single" w:sz="6" w:space="6" w:color="93C5FD"/></w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="F8FAFC"/>`
+        : "";
+      const spacing = o.spacingAfter !== undefined ? `<w:spacing w:after="${o.spacingAfter}"/>` : `<w:spacing w:after="100"/>`;
+      return `<w:p><w:pPr>${spacing}${pBdr}</w:pPr>${runsXml}</w:p>`;
+    }
+
+    function docxTableRow(cells, opts) {
+      const o = opts || {};
+      const tds = cells.map((c, idx) => {
+        const txt = typeof c === "string" ? c : (c.text || "");
+        const bold = (typeof c === "object" && c.bold !== undefined) ? c.bold : !!o.bold;
+        const fill = (typeof c === "object" && c.fill) ? c.fill : (o.fill || "");
+        const widthDxa = (typeof c === "object" && c.widthDxa) ? c.widthDxa : (o.widths && o.widths[idx] ? o.widths[idx] : 0);
+        const align = (typeof c === "object" && c.align) ? c.align : (o.aligns && o.aligns[idx] ? o.aligns[idx] : "left");
+
+        const tcW = widthDxa ? `<w:tcW w:w="${widthDxa}" w:type="dxa"/>` : "";
+        const shd = fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>` : "";
+        const rPr = `<w:rPr>${bold ? "<w:b/>" : ""}<w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>`;
+        const pPr = `<w:pPr><w:spacing w:after="40"/><w:jc w:val="${align}"/></w:pPr>`;
+        return `<w:tc><w:tcPr>${tcW}${shd}</w:tcPr>${pPr}<w:r>${rPr}<w:t xml:space="preserve">${xmlEsc(txt)}</w:t></w:r></w:tc>`;
+      }).join("");
+
+      return `<w:tr>${tds}</w:tr>`;
+    }
+
+    function docxTable(rowsXml) {
+      const tblPr = `<w:tblPr><w:tblW w:w="9000" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:left w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:right w:val="single" w:sz="6" w:space="0" w:color="CBD5E1"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="E2E8F0"/></w:tblBorders></w:tblPr>`;
+      return `<w:tbl>${tblPr}${rowsXml}</w:tbl>${docxPara("", { spacingAfter: 120 })}`;
+    }
+
+    function generateDocxBlobFromBodyXml(bodyInnerXml) {
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>`;
+
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    ${bodyInnerXml}
+    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+      const enc = new TextEncoder();
+      return buildZipBlobFromEntries([
+        { name: "[Content_Types].xml", data: enc.encode(contentTypes) },
+        { name: "_rels/.rels", data: enc.encode(rootRels) },
+        { name: "word/document.xml", data: enc.encode(documentXml) },
+        { name: "word/_rels/document.xml.rels", data: enc.encode(docRels) }
+      ]);
+    }
+
+    function triggerBlobDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportSavedQuestionsToDocx(mode) {
+      if (!savedDbQuestions || savedDbQuestions.length === 0) {
+        alert("Tidak ada soal tersimpan untuk di-export. Muat soal terlebih dahulu.");
+        return;
+      }
+
+      const mapel = document.getElementById("impSelMapel").value || "Mapel";
+      const info = (teacherData.catalog || {})[mapel];
+      const mapelLabel = info ? info.label : mapel;
+      const kodePaket = (document.getElementById("impKodePaket").value || "").trim() || "PAKET";
+
+      let bodyXml = "";
+      let fileSuffix = "Ujian_Kertas";
+
+      if (mode === "PUSMENDIK_TEMPLATE") {
+        fileSuffix = "Format_Tabel_Pusmendik";
+        bodyXml += docxPara(`BANK SOAL — ${mapelLabel.toUpperCase()} (${kodePaket})`, { bold: true, sizeHalfPt: 28, color: "1E3A8A" });
+        bodyXml += docxPara("Format tabel metadata di atas setiap soal siap diedit di Word lalu di-import kembali ke web.", { italic: true, sizeHalfPt: 20, color: "64748B" });
+
+        let lastRenderedGroup = "";
+        savedDbQuestions.forEach(q => {
+          const tipe = (q.tipe_soal || "PG").toUpperCase();
+          const bentukLabel = tipe === "KATEGORI" ? "PGK Kategori" : (tipe === "MCMA" ? "PGK MCMA" : "Pilihan Ganda");
+
+          let kunciDisplay = q.kunci || "";
+          if (tipe === "KATEGORI") {
+            const kMap = parseCategoryMapClient(q.kunci);
+            const orderedVals = ["A", "B", "C", "D"]
+              .filter(L => (q["opsi_" + L.toLowerCase()] || "").trim() !== "" || kMap[L])
+              .map(L => kMap[L])
+              .filter(Boolean);
+            if (orderedVals.length > 0) kunciDisplay = orderedVals.join(", ");
+          }
+
+          const metaRows =
+            docxTableRow([{ text: "No Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: String(q.no), widthDxa: 6600 }]) +
+            docxTableRow([{ text: "Bentuk Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: bentukLabel, widthDxa: 6600 }]) +
+            (q.id_grup ? docxTableRow([{ text: "Grup", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: q.id_grup, widthDxa: 6600 }]) : "") +
+            docxTableRow([{ text: "Kunci", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: kunciDisplay, bold: true, widthDxa: 6600 }]);
+
+          bodyXml += docxTable(metaRows);
+
+          if (q.id_grup && q.id_grup !== lastRenderedGroup && q.teks_stimulus) {
+            lastRenderedGroup = q.id_grup;
+            bodyXml += docxPara(q.teks_stimulus, { boxBorder: true });
+          }
+
+          bodyXml += docxPara(q.pertanyaan || "", { bold: false });
+
+          if (tipe === "KATEGORI") {
+            const cats = (q.label_kategori || "Benar|Salah").split("|");
+            const c1 = (cats[0] || "Benar").trim();
+            const c2 = (cats[1] || "Salah").trim();
+            let stmtRows = docxTableRow([
+              { text: "#", bold: true, fill: "E2E8F0", widthDxa: 700, align: "center" },
+              { text: "Pernyataan", bold: true, fill: "E2E8F0", widthDxa: 5900 },
+              { text: c1, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" },
+              { text: c2, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" }
+            ]);
+            ["A", "B", "C", "D"].forEach(L => {
+              const stText = (q["opsi_" + L.toLowerCase()] || "").trim();
+              if (!stText) return;
+              stmtRows += docxTableRow([
+                { text: L + ".", widthDxa: 700, align: "center" },
+                { text: stText, widthDxa: 5900 },
+                { text: "○", widthDxa: 1200, align: "center" },
+                { text: "○", widthDxa: 1200, align: "center" }
+              ]);
+            });
+            bodyXml += docxTable(stmtRows);
+          } else {
+            ["A", "B", "C", "D"].forEach(L => {
+              const oText = (q["opsi_" + L.toLowerCase()] || "").trim();
+              if (oText) {
+                bodyXml += docxPara(`${L}. ${oText}`, { spacingAfter: 50 });
+              }
+            });
+            bodyXml += docxPara("", { spacingAfter: 120 });
+          }
+        });
+      } else {
+        // EXAM_SHEET: Lembar Soal Cetak Kertas + Kunci di bagian akhir
+        fileSuffix = "Lembar_Ujian_Kertas";
+        bodyXml += docxPara(`SDN PLUIT 03 — LEMBAR SOAL ${mapelLabel.toUpperCase()} (${kodePaket})`, { bold: true, sizeHalfPt: 28, color: "1E3A8A" });
+        bodyXml += docxPara("Nama Peserta: ___________________________   Kelas: ___________", { sizeHalfPt: 22 });
+
+        let lastGrup = "";
+        savedDbQuestions.forEach((q, idx) => {
+          const tipe = (q.tipe_soal || "PG").toUpperCase();
+          if (q.id_grup && q.id_grup !== lastGrup && q.teks_stimulus) {
+            lastGrup = q.id_grup;
+            bodyXml += docxPara("Wacana / Informasi:\n" + q.teks_stimulus, { boxBorder: true });
+          }
+
+          bodyXml += docxPara(`${idx + 1}. ${q.pertanyaan || ""}`, { bold: true, spacingAfter: 60 });
+
+          if (tipe === "KATEGORI") {
+            const cats = (q.label_kategori || "Benar|Salah").split("|");
+            const c1 = (cats[0] || "Benar").trim();
+            const c2 = (cats[1] || "Salah").trim();
+            let catTbl = docxTableRow([
+              { text: "#", bold: true, fill: "E2E8F0", widthDxa: 700, align: "center" },
+              { text: "Pernyataan", bold: true, fill: "E2E8F0", widthDxa: 5900 },
+              { text: c1, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" },
+              { text: c2, bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" }
+            ]);
+            ["A", "B", "C", "D"].forEach(L => {
+              const stText = (q["opsi_" + L.toLowerCase()] || "").trim();
+              if (!stText) return;
+              catTbl += docxTableRow([
+                { text: L + ".", widthDxa: 700, align: "center" },
+                { text: stText, widthDxa: 5900 },
+                { text: "○", widthDxa: 1200, align: "center" },
+                { text: "○", widthDxa: 1200, align: "center" }
+              ]);
+            });
+            bodyXml += docxTable(catTbl);
+          } else {
+            if (tipe === "MCMA") {
+              bodyXml += docxPara("(Pilih lebih dari satu jawaban yang benar)", { italic: true, sizeHalfPt: 20, color: "475569", spacingAfter: 40 });
+            }
+            ["A", "B", "C", "D"].forEach(L => {
+              const oText = (q["opsi_" + L.toLowerCase()] || "").trim();
+              if (oText) {
+                bodyXml += docxPara(`    ${L}. ${oText}`, { spacingAfter: 50 });
+              }
+            });
+            bodyXml += docxPara("", { spacingAfter: 100 });
+          }
+        });
+
+        // Lampiran Kunci Jawaban di bagian bawah
+        bodyXml += docxPara("KUNCI JAWABAN (PEGANGAN GURU)", { bold: true, sizeHalfPt: 26, color: "15803D" });
+        let keyRows = docxTableRow([
+          { text: "No", bold: true, fill: "DCFCE7", widthDxa: 1200, align: "center" },
+          { text: "Kunci Jawaban", bold: true, fill: "DCFCE7", widthDxa: 7800 }
+        ]);
+        savedDbQuestions.forEach((q, idx) => {
+          keyRows += docxTableRow([
+            { text: String(idx + 1), widthDxa: 1200, align: "center" },
+            { text: q.kunci || "-", widthDxa: 7800 }
+          ]);
+        });
+        bodyXml += docxTable(keyRows);
+      }
+
+      const blob = generateDocxBlobFromBodyXml(bodyXml);
+      const safeName = `${sanitizeClientFile(mapelLabel)}_${sanitizeClientFile(kodePaket)}_${fileSuffix}.docx`;
+      triggerBlobDownload(blob, safeName);
+    }
+
+    function downloadBlankPusmendikTemplateDocx() {
+      const bodyXml =
+        docxPara("TEMPLATE SOAL TKA (FORMAT TABEL PUSMENDIK) — SDN PLUIT 03", { bold: true, sizeHalfPt: 28, color: "1E3A8A" }) +
+        docxPara("Isi tabel metadata & pernyataan di bawah ini lalu upload ke menu Import Word (.docx).", { italic: true, sizeHalfPt: 20, color: "64748B" }) +
+        docxTable(
+          docxTableRow([{ text: "No Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: "1", widthDxa: 6600 }]) +
+          docxTableRow([{ text: "Bentuk Soal", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: "PGK Kategori", widthDxa: 6600 }]) +
+          docxTableRow([{ text: "Kunci", bold: true, fill: "F1F5F9", widthDxa: 2400 }, { text: "Benar, Salah, Benar", bold: true, widthDxa: 6600 }])
+        ) +
+        docxPara("Tentukan Benar atau Salah untuk setiap pernyataan berikut!", { bold: true, spacingAfter: 60 }) +
+        docxTable(
+          docxTableRow([
+            { text: "#", bold: true, fill: "E2E8F0", widthDxa: 700, align: "center" },
+            { text: "Pernyataan", bold: true, fill: "E2E8F0", widthDxa: 5900 },
+            { text: "Benar", bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" },
+            { text: "Salah", bold: true, fill: "E2E8F0", widthDxa: 1200, align: "center" }
+          ]) +
+          docxTableRow([{ text: "A.", widthDxa: 700, align: "center" }, { text: "Pernyataan pertama di sini.", widthDxa: 5900 }, { text: "○", widthDxa: 1200, align: "center" }, { text: "○", widthDxa: 1200, align: "center" }]) +
+          docxTableRow([{ text: "B.", widthDxa: 700, align: "center" }, { text: "Pernyataan kedua di sini.", widthDxa: 5900 }, { text: "○", widthDxa: 1200, align: "center" }, { text: "○", widthDxa: 1200, align: "center" }]) +
+          docxTableRow([{ text: "C.", widthDxa: 700, align: "center" }, { text: "Pernyataan ketiga di sini.", widthDxa: 5900 }, { text: "○", widthDxa: 1200, align: "center" }, { text: "○", widthDxa: 1200, align: "center" }])
+        );
+
+      triggerBlobDownload(generateDocxBlobFromBodyXml(bodyXml), "Template_Soal_TKA_Pusmendik.docx");
+    }
+
+    function sanitizeClientFile(s) {
+      return String(s || "File").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_|_$/g, "") || "File";
     }
 
     function esc(str) {
