@@ -3096,6 +3096,47 @@
       background: #dcfce7;
     }
 
+
+    /* ========================================================================
+       V12-REV1: KONFIGURASI RENTANG PREDIKAT CAPAIAN DI FRONTEND (TANPA EDIT BACKEND)
+       ======================================================================== */
+    .pred-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pred-badge.istimewa { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .pred-badge.baik { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+    .pred-badge.memadai { background: #dbeafe; color: #1e40af; border: 1px solid #60a5fa; }
+    .pred-badge.kurang { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+
+    .pred-config-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .pred-range-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 760px) {
+      .pred-range-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .pred-range-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
     .violation-card {
       background: #fff;
       border-radius: 16px;
@@ -3329,6 +3370,11 @@
       <button class="btn-pill-blue" style="margin-top: 14px;" onclick="launchExamFromStep4()">
         Mulai
       </button>
+      <div style="text-align:center;">
+        <button type="button" class="link-back-subtle" onclick="cancelStep4Standby()">
+          ← Ganti peserta / batal masuk
+        </button>
+      </div>
     </div>
   </section>
 
@@ -3456,6 +3502,7 @@
 
         <div class="score-summary-strip">
           <div class="score-chip nilai">Nilai Akhir: <span id="revSkor">0</span></div>
+          <div class="score-chip" style="background:#ffffff; border:1px solid #cbd5e1;">Predikat: <span id="revPredikatBadge" class="pred-badge baik">Baik</span></div>
           <div class="score-chip benar">Benar Penuh: <span id="revBenar">0</span></div>
           <div class="score-chip salah">Belum Penuh: <span id="revSalah">0</span></div>
           <div class="score-chip" style="background:#f1f5f9; color:#334155;">Mode: <span id="revModeNilai">Proporsional</span></div>
@@ -4088,7 +4135,7 @@
                 </button>
               </div>
               <div id="gdocImportStatus" style="font-size:12px; color:#475569; margin-top:8px;">
-                Pastikan akses dokumen Google Docs sudah diatur ke <strong>Siapa saja yang memiliki link dapat melihat (Viewer)</strong> atau berada di akun Google Drive yang sama.
+                Pastikan akses dokumen Google Docs diatur ke <strong>Siapa saja yang memiliki link dapat melihat (Viewer)</strong>. Format kunci kategori bisa berurutan (<code>Benar, Salah, Benar</code>) atau per baris (<code>A=Benar, B=Salah</code>).
               </div>
             </div>
 
@@ -4212,10 +4259,51 @@
               <div class="t-section-sub">Hasil ujian yang telah masuk otomatis dari peserta</div>
             </div>
           </div>
-          <button type="button" class="t-btn-success" style="padding:8px 16px; font-size:12px;" onclick="exportResultsCsv()">
-            Unduh Rekap (CSV)
-          </button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-mini-link" style="padding:8px 13px; border-color:#0d6efd; color:#0d6efd;" onclick="togglePredicateConfigBox()">
+              ⚙ Atur Rentang Predikat
+            </button>
+            <button type="button" class="t-btn-success" style="padding:8px 16px; font-size:12px;" onclick="exportResultsCsv()">
+              Unduh Rekap (CSV)
+            </button>
+          </div>
         </div>
+        <div id="predicateConfigBox" class="pred-config-box hidden">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:13px; font-weight:700; color:#0f172a;">Pengaturan Rentang Predikat Capaian (Paten untuk Semua Guru &amp; Siswa)</div>
+              <div style="font-size:11.5px; color:#64748b;">Sekali diatur di sini, otomatis berlaku sama untuk semua guru di browser manapun.</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-mini-link" onclick="resetPredicateThresholdsDefault()">Reset Default</button>
+              <button type="button" class="t-btn-primary" style="padding:6px 14px; font-size:12px;" onclick="savePredicateThresholdsFromUI()">Simpan Rentang</button>
+            </div>
+          </div>
+
+          <div class="pred-range-grid">
+            <div class="pred-range-card">
+              <div style="font-size:11.5px; font-weight:700; color:#92400e;">Istimewa (Mulai ≥)</div>
+              <input id="cfgMinIstimewa" type="number" step="0.01" min="0" max="100" class="t-input" style="margin-top:6px; padding:7px 10px;" value="95.00" />
+              <div style="font-size:10.5px; color:#64748b; margin-top:4px;">≥ batas ini → Istimewa</div>
+            </div>
+            <div class="pred-range-card">
+              <div style="font-size:11.5px; font-weight:700; color:#166534;">Baik (Mulai ≥)</div>
+              <input id="cfgMinBaik" type="number" step="0.01" min="0" max="100" class="t-input" style="margin-top:6px; padding:7px 10px;" value="76.67" />
+              <div style="font-size:10.5px; color:#64748b; margin-top:4px;">≥ batas ini sampai &lt; Istimewa</div>
+            </div>
+            <div class="pred-range-card">
+              <div style="font-size:11.5px; font-weight:700; color:#1e40af;">Memadai (Mulai ≥)</div>
+              <input id="cfgMinMemadai" type="number" step="0.01" min="0" max="100" class="t-input" style="margin-top:6px; padding:7px 10px;" value="50.00" />
+              <div style="font-size:10.5px; color:#64748b; margin-top:4px;">≥ batas ini sampai &lt; Baik</div>
+            </div>
+            <div class="pred-range-card">
+              <div style="font-size:11.5px; font-weight:700; color:#991b1b;">Kurang</div>
+              <div class="t-input" style="margin-top:6px; padding:7px 10px; background:#f1f5f9; color:#64748b;">Di bawah Memadai</div>
+              <div style="font-size:10.5px; color:#64748b; margin-top:4px;">&lt; batas Memadai</div>
+            </div>
+          </div>
+        </div>
+
         <div class="grid-2" style="margin-bottom:14px;">
           <select id="tFilterKelas" class="t-select" onchange="renderTResults()"><option value="">Semua Kelas</option></select>
           <select id="tFilterMapel" class="t-select" onchange="renderTResults()"><option value="">Semua Mapel</option></select>
@@ -4231,6 +4319,7 @@
                 <th>Paket</th>
                 <th>Benar / Salah</th>
                 <th>Skor</th>
+                <th>Predikat</th>
                 <th>Pelanggaran</th>
               </tr>
             </thead>
@@ -4412,10 +4501,13 @@
       const savedExam = localStorage.getItem(STORAGE_KEY_EXAM);
       if (savedExam) {
         try {
-          examState = JSON.parse(savedExam);
-          if (examState && examState.questions && examState.questions.length > 0) {
+          const parsedSaved = JSON.parse(savedExam);
+          if (parsedSaved && parsedSaved.session && Array.isArray(parsedSaved.questions) && parsedSaved.questions.length > 0) {
+            examState = parsedSaved;
             enterStep5Exam(false);
             return;
+          } else {
+            localStorage.removeItem(STORAGE_KEY_EXAM);
           }
         } catch (_) {
           localStorage.removeItem(STORAGE_KEY_EXAM);
@@ -4508,6 +4600,7 @@
         const data = await apiGet("init", nocache);
         if (!data.ok) throw new Error(data.error || "Gagal memuat data.");
         initData = data;
+        if (data.predicates) activePredicateThresholds = Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS, data.predicates);
 
         const allClasses = Object.keys(initData.siswaByClass || {});
         if (allClasses.length === 0) {
@@ -4752,6 +4845,16 @@
       };
       update();
       standbyClockInterval = setInterval(update, 1000);
+    }
+
+    function cancelStep4Standby() {
+      if (standbyClockInterval) {
+        clearInterval(standbyClockInterval);
+        standbyClockInterval = null;
+      }
+      examState = null;
+      localStorage.removeItem(STORAGE_KEY_EXAM);
+      loadPublicInit(true);
     }
 
     /* ========================================================================
@@ -5296,6 +5399,12 @@
 
       document.getElementById("revMapelPill").textContent = `${session.mapel_label} (${session.kode_paket})`;
       document.getElementById("revSkor").textContent = result.skor;
+      const predEl = document.getElementById("revPredikatBadge");
+      if (predEl) {
+        const pInfo = getPredicateInfo(result.skor);
+        predEl.textContent = pInfo.label;
+        predEl.className = "pred-badge " + pInfo.cssKey;
+      }
       document.getElementById("revBenar").textContent = result.benar;
       document.getElementById("revSalah").textContent = result.salah;
       const modeLbl = document.getElementById("revModeNilai");
@@ -5495,6 +5604,7 @@
         }
         sessionStorage.setItem(STORAGE_KEY_TEACHER, pass);
         teacherData = Object.assign({ password: pass }, res);
+        if (res.predicates) activePredicateThresholds = Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS, res.predicates);
         document.getElementById("tLoginCard").classList.add("hidden");
         document.getElementById("tDashboard").classList.remove("hidden");
         renderTeacherUI();
@@ -5909,6 +6019,7 @@
           <td>${esc(r.kode_paket)}</td>
           <td>${r.benar} / ${r.salah}</td>
           <td><strong style="color:#0d6efd;">${r.skor}</strong></td>
+          <td>${renderPredicateBadgeHtml(r.skor)}</td>
           <td>${r.pelanggaran > 0 ? `<span style="color:#dc2626;font-weight:700;">${r.pelanggaran}x</span>` : "0"}</td>
         </tr>
       `).join("");
@@ -5922,7 +6033,7 @@
         alert("Tidak ada data nilai untuk diunduh.");
         return;
       }
-      const header = ["Waktu_Submit", "Kelas", "NISN", "Nama_Siswa", "Mapel", "Kode_Paket", "Benar", "Salah", "Skor", "Pelanggaran"];
+      const header = ["Waktu_Submit", "Kelas", "NISN", "Nama_Siswa", "Mapel", "Kode_Paket", "Benar", "Salah", "Skor", "Predikat", "Pelanggaran"];
       const csvLines = [header.join(",")].concat(rows.map(r => [
         `"${String(r.waktu_submit).replace(/"/g, '""')}"`,
         `"${String(r.kelas).replace(/"/g, '""')}"`,
@@ -5933,6 +6044,7 @@
         r.benar,
         r.salah,
         r.skor,
+        `"${getPredicateInfo(r.skor).label}"`,
         r.pelanggaran
       ].join(",")));
 
@@ -8464,6 +8576,110 @@
         btnNoKey.disabled = false;
         activeBtn.textContent = origLabel;
       }
+    }
+
+    /* ========================================================================
+       KONFIGURASI RENTANG PREDIKAT CAPAIAN (KONTROL PENUH TANPA UBAH BACKEND)
+       ======================================================================== */
+    const DEFAULT_PREDICATE_THRESHOLDS = {
+      istimewa: 95.00,
+      baik: 76.67,
+      memadai: 50.00
+    };
+    let activePredicateThresholds = Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS);
+
+    function getPredicateThresholds() {
+      if (teacherData && teacherData.predicates) {
+        return Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS, teacherData.predicates);
+      }
+      if (initData && initData.predicates) {
+        return Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS, initData.predicates);
+      }
+      return Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS, activePredicateThresholds);
+    }
+
+    function getPredicateInfo(scoreVal) {
+      const n = Number(scoreVal) || 0;
+      const t = getPredicateThresholds();
+      if (n >= t.istimewa) return { label: "Istimewa", cssKey: "istimewa" };
+      if (n >= t.baik) return { label: "Baik", cssKey: "baik" };
+      if (n >= t.memadai) return { label: "Memadai", cssKey: "memadai" };
+      return { label: "Kurang", cssKey: "kurang" };
+    }
+
+    function renderPredicateBadgeHtml(scoreVal) {
+      const info = getPredicateInfo(scoreVal);
+      return `<span class="pred-badge ${info.cssKey}">${esc(info.label)}</span>`;
+    }
+
+    function togglePredicateConfigBox() {
+      const box = document.getElementById("predicateConfigBox");
+      if (!box) return;
+      const willOpen = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willOpen);
+      if (willOpen) {
+        const t = getPredicateThresholds();
+        document.getElementById("cfgMinIstimewa").value = t.istimewa;
+        document.getElementById("cfgMinBaik").value = t.baik;
+        document.getElementById("cfgMinMemadai").value = t.memadai;
+      }
+    }
+
+    async function savePredicateThresholdsFromUI() {
+      const ist = Number(document.getElementById("cfgMinIstimewa").value);
+      const bik = Number(document.getElementById("cfgMinBaik").value);
+      const mem = Number(document.getElementById("cfgMinMemadai").value);
+      if ([ist, bik, mem].some(v => isNaN(v) || v < 0 || v > 100)) {
+        alert("Masukkan angka rentang nilai antara 0 sampai 100.");
+        return;
+      }
+      if (!(ist >= bik && bik >= mem)) {
+        alert("Urutan batas harus menurun: batas Istimewa ≥ batas Baik ≥ batas Memadai.");
+        return;
+      }
+      try {
+        const res = await apiPost({
+          action: "teacher_save_predicates",
+          password: teacherData.password,
+          istimewa: ist,
+          baik: bik,
+          memadai: mem
+        });
+        if (!res.ok) {
+          alert(res.error || "Gagal menyimpan rentang predikat.");
+          return;
+        }
+        activePredicateThresholds = Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS, res.predicates || { istimewa: ist, baik: bik, memadai: mem });
+        teacherData.predicates = Object.assign({}, activePredicateThresholds);
+        initData.predicates = Object.assign({}, activePredicateThresholds);
+        renderTResults();
+        showTToast(`Rentang predikat paten disimpan untuk semua guru (Istimewa ≥ ${ist}, Baik ≥ ${bik}, Memadai ≥ ${mem}).`);
+      } catch (err) {
+        alert("Gagal menyimpan rentang predikat: " + err.message);
+      }
+    }
+
+    async function resetPredicateThresholdsDefault() {
+      const t = Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS);
+      document.getElementById("cfgMinIstimewa").value = t.istimewa;
+      document.getElementById("cfgMinBaik").value = t.baik;
+      document.getElementById("cfgMinMemadai").value = t.memadai;
+      try {
+        const res = await apiPost({
+          action: "teacher_save_predicates",
+          password: teacherData.password,
+          istimewa: t.istimewa,
+          baik: t.baik,
+          memadai: t.memadai
+        });
+        if (res.ok && res.predicates) {
+          activePredicateThresholds = Object.assign({}, res.predicates);
+          teacherData.predicates = Object.assign({}, res.predicates);
+          initData.predicates = Object.assign({}, res.predicates);
+        }
+      } catch (_) {}
+      renderTResults();
+      showTToast("Rentang predikat dikembalikan ke pengaturan paten awal.");
     }
 
     function esc(str) {
