@@ -3137,6 +3137,53 @@
       padding: 10px 12px;
     }
 
+
+    /* ========================================================================
+       V14: ESSENTIAL TEXT FORMATTING TOOLBAR (BOLD, ITALIC, UNDERLINE, PARAGRAPH)
+       ======================================================================== */
+    .fmt-toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .fmt-chip-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .fmt-chip-btn:hover {
+      background: #eff6ff;
+      border-color: #0d6efd;
+      color: #1d4ed8;
+    }
+    .btn-allow-continue {
+      background: #0d6efd;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-allow-continue:hover:not(:disabled) {
+      background: #0b5ed7;
+    }
+    .btn-allow-continue:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .violation-card {
       background: #fff;
       border-radius: 16px;
@@ -3774,6 +3821,7 @@
                 <th>Sisa Waktu</th>
                 <th>Update</th>
                 <th>Pelanggaran</th>
+                <th>Aksi Guru</th>
               </tr>
             </thead>
             <tbody id="tBodyLive"></tbody>
@@ -4063,7 +4111,15 @@
               </div>
 
               <div style="margin-bottom:10px;">
-                <label class="t-field-label">Teks Wacana / Bacaan / Data Soal</label>
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+                  <label class="t-field-label" style="margin:0;">Teks Wacana / Bacaan / Data Soal</label>
+                  <div class="fmt-toolbar-row" style="margin:0;">
+                    <button type="button" class="fmt-chip-btn" style="font-weight:800;" onclick="wrapGroupStimFormat('**', '**')">B</button>
+                    <button type="button" class="fmt-chip-btn" style="font-style:italic;" onclick="wrapGroupStimFormat('*', '*')">I</button>
+                    <button type="button" class="fmt-chip-btn" style="text-decoration:underline;" onclick="wrapGroupStimFormat('__', '__')">U</button>
+                    <button type="button" class="fmt-chip-btn" onclick="wrapGroupStimFormat('\n\n', '')">+ Paragraf</button>
+                  </div>
+                </div>
                 <textarea id="grpStimulusText" class="preview-q-textarea" style="min-height:115px;" placeholder="Tempel atau ketik wacana bacaan panjang, cerita fiksi, atau narasi data tabel di sini..."></textarea>
               </div>
 
@@ -5269,8 +5325,10 @@
     }
 
     function registerViolation() {
+      // Abaikan pelanggaran saat koneksi sedang terputus/menyambung ulang Wi-Fi
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
       const now = Date.now();
-      if (now - lastViolationAt < 1300) return;
+      if (now - lastViolationAt < 1800) return;
       lastViolationAt = now;
 
       examState.violations = (examState.violations || 0) + 1;
@@ -5882,6 +5940,38 @@
       }).join("");
     }
 
+
+    async function allowStudentContinue(liveIdx) {
+      const allLive = teacherData.liveParticipants || [];
+      const p = allLive[liveIdx];
+      if (!p) return;
+      if (!confirm(`Izinkan ${p.nama} (${p.kelas}) melanjutkan ujian dan mereset catatan pelanggarannya?`)) return;
+
+      try {
+        const res = await apiPost({
+          action: "teacher_allow_continue",
+          password: teacherData.password,
+          id_sesi: p.id_sesi,
+          kelas: p.kelas,
+          nisn: p.nisn,
+          nama: p.nama,
+          mapel: p.mapel,
+          kode_paket: p.kode_paket
+        });
+        if (!res.ok) {
+          alert(res.error || "Gagal mengizinkan lanjut.");
+          return;
+        }
+        teacherData.liveParticipants = res.liveParticipants || [];
+        teacherData.server_now_ms = res.server_now_ms || Date.now();
+        teacherData.server_time_str = res.server_time_str || "";
+        renderLiveMonitorTable();
+        showTToast(`Peserta ${p.nama} (${p.kelas}) diizinkan login kembali untuk melanjutkan ujian.`);
+      } catch (err) {
+        alert("Gangguan koneksi: " + err.message);
+      }
+    }
+
     function isParticipantNeedsAttention(p, serverNowMs) {
       if (p.status !== "MENGERJAKAN") return { needed: false, reason: "" };
       const total = p.total_questions || 1;
@@ -5945,6 +6035,7 @@
       }
 
       tbody.innerHTML = filtered.map(p => {
+        const realLiveIdx = allLive.indexOf(p);
         const total = p.total_questions || 0;
         const pct = total > 0 ? Math.min(100, Math.round((p.answered_count / total) * 100)) : 0;
         const attn = isParticipantNeedsAttention(p, serverNowMs);
@@ -5992,6 +6083,9 @@
             </td>
             <td style="color:#64748b; font-size:11.5px;">${esc(p.updated_str || "-")}</td>
             <td>${p.violations > 0 ? `<span style="color:#dc2626; font-weight:700;">${p.violations}x</span>` : "0"}</td>
+            <td>${(p.violations > 0 || attn.needed)
+              ? `<button type="button" class="btn-allow-continue" onclick="allowStudentContinue(${realLiveIdx})">Izinkan Lanjut</button>`
+              : `<span style="color:#94a3b8; font-size:11px;">-</span>`}</td>
           </tr>
         `;
       }).join("");
@@ -6447,6 +6541,11 @@
                   <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '√(144)')">Akar √</button>
                   <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '×')">×</button>
                   <button type="button" class="math-chip-btn" onclick="insertMathSnippet(${idx}, '÷')">÷</button>
+                  <span style="color:#cbd5e1;">|</span>
+                  <button type="button" class="fmt-chip-btn" style="font-weight:800;" title="Cetak Tebal (Bold)" onclick="wrapSubQFormat(${idx}, '**', '**')">B</button>
+                  <button type="button" class="fmt-chip-btn" style="font-style:italic;" title="Cetak Miring (Italic)" onclick="wrapSubQFormat(${idx}, '*', '*')">I</button>
+                  <button type="button" class="fmt-chip-btn" style="text-decoration:underline;" title="Garis Bawah (Underline)" onclick="wrapSubQFormat(${idx}, '__', '__')">U</button>
+                  <button type="button" class="fmt-chip-btn" title="Tambah Paragraf Baru" onclick="wrapSubQFormat(${idx}, '\n\n', '')">+ Paragraf</button>
                 </div>
               </div>
               <textarea id="subQTextarea_${idx}" class="preview-q-textarea" placeholder="Ketik pertanyaan soal di sini... (Contoh: Hasil dari 1 1/2 + 3/4 adalah ... atau Luas persegi 5^2 cm2)" oninput="onSubQQuestionInput(${idx}, this.value)">${esc(sq.pertanyaan)}</textarea>
@@ -8441,7 +8540,11 @@
              /\^\{?[0-9a-zA-Z+\-]+\}?/.test(s) ||
              /\b(?:cm|m|km|dm|mm)[23]\b/.test(s) ||
              /√/.test(s) ||
-             /\\sqrt\{/.test(s);
+             /\\sqrt\{/.test(s) ||
+             /\*\*.+?\*\*/.test(s) ||
+             /(?<!\*)\*(?!\*).+?(?<!\*)\*(?!\*)/.test(s) ||
+             /__.+?__/.test(s) ||
+             /\n\s*\n/.test(s);
     }
 
     /**
@@ -8484,6 +8587,11 @@
       s = s.replace(/√\(([^()]+)\)/g, (_, val) => `<span class="math-sqrt"><span class="math-radic">√</span><span class="math-radicand">${val}</span></span>`);
       s = s.replace(/√(\d+(?:[.,]\d+)?)/g, (_, val) => `<span class="math-sqrt"><span class="math-radic">√</span><span class="math-radicand">${val}</span></span>`);
 
+      // 8. Format teks esensial: Bold (**...**), Underline (__...__), Italic (*...*)
+      s = s.replace(/\*\*([^\n*]+?)\*\*/g, (_, bTxt) => `<strong>${bTxt}</strong>`);
+      s = s.replace(/__([^\n_]+?)__/g, (_, uTxt) => `<span style="text-decoration:underline;">${uTxt}</span>`);
+      s = s.replace(/(?<!\*)\*([^\n*]+?)\*(?!\*)/g, (_, iTxt) => `<em>${iTxt}</em>`);
+
       return s;
     }
 
@@ -8498,6 +8606,38 @@
       } else {
         wrap.classList.add("hidden");
       }
+    }
+
+
+    function wrapSubQFormat(idx, prefix, suffix) {
+      const ta = document.getElementById("subQTextarea_" + idx);
+      if (!ta || !builderSubQuestions[idx]) return;
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const current = ta.value || "";
+      const selected = current.slice(start, end);
+      const inserted = prefix + selected + suffix;
+      const nextVal = current.slice(0, start) + inserted + current.slice(end);
+      ta.value = nextVal;
+      ta.focus();
+      const newCursor = start + inserted.length;
+      ta.setSelectionRange(newCursor, newCursor);
+      onSubQQuestionInput(idx, nextVal);
+    }
+
+    function wrapGroupStimFormat(prefix, suffix) {
+      const ta = document.getElementById("grpStimulusText");
+      if (!ta) return;
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const current = ta.value || "";
+      const selected = current.slice(start, end);
+      const inserted = prefix + selected + suffix;
+      const nextVal = current.slice(0, start) + inserted + current.slice(end);
+      ta.value = nextVal;
+      ta.focus();
+      const newCursor = start + inserted.length;
+      ta.setSelectionRange(newCursor, newCursor);
     }
 
     function insertMathSnippet(idx, snippet) {
