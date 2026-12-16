@@ -8547,10 +8547,43 @@
           return;
         }
 
+        // Update item in memory immediately so UI changes right away
+        const memIdx = savedDbQuestions.findIndex(x => x.row_number === item.row_number);
+        if (memIdx !== -1) {
+          savedDbQuestions[memIdx] = Object.assign({}, savedDbQuestions[memIdx], {
+            kode_paket: item.kode_paket,
+            no: item.no,
+            pertanyaan: item.pertanyaan,
+            gambar_soal: item.gambar_soal,
+            opsi_a: item.opsi_a,
+            opsi_b: item.opsi_b,
+            opsi_c: item.opsi_c,
+            opsi_d: item.opsi_d,
+            kunci: finalKunci,
+            bobot: item.bobot,
+            gambar_a: item.gambar_a,
+            gambar_b: item.gambar_b,
+            gambar_c: item.gambar_c,
+            gambar_d: item.gambar_d,
+            tipe_soal: item.tipe_soal,
+            label_kategori: finalCatLabel,
+            id_grup: item.id_grup,
+            teks_stimulus: item.teks_stimulus
+          });
+        }
+
+        const searchEl = document.getElementById("savedDbSearch");
+        if (searchEl) searchEl.value = "";
+
         teacherData = Object.assign({ password: teacherData.password }, res);
         closeEditSavedModal();
         renderTeacherUI();
         populateImportMapelSelect(mapel);
+
+        const savedSelM = document.getElementById("savedSelMapel");
+        if (savedSelM && mapel) savedSelM.value = mapel;
+        populateSavedBankFilters();
+        renderSavedQuestionsList();
         await loadSavedQuestionsFromDb();
         showTToast(`Soal ${item.kode_paket} No. ${item.no} berhasil diperbarui.`);
       } catch (err) {
