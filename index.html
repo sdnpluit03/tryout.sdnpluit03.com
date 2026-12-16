@@ -4859,15 +4859,67 @@
         }
 
         const activeShuffleMode = (res.session && res.session.mode_acak) || "KATEGORI_SOAL";
-        const preparedQuestions = applySessionQuestionShuffle(res.questions, activeShuffleMode);
+        let preparedQuestions = applySessionQuestionShuffle(res.questions, activeShuffleMode);
+        let restoredAnswers = {};
+        let restoredDoubts = {};
+        let restoredIdx = 0;
+        let restoredDurationMs = (Number(res.session.durasi_menit) || 60) * 60 * 1000;
+
+        // 1. Cek apakah ada progres tersimpan di server (dari heartbeat sebelum putus/pelanggaran)
+        if (res.saved_progress && typeof res.saved_progress === "object") {
+          const sp = res.saved_progress;
+          if (Array.isArray(sp.order) && sp.order.length > 0) {
+            const byNo = {};
+            preparedQuestions.forEach(q => { byNo[String(q.no)] = q; });
+            const reordered = [];
+            sp.order.forEach(n => {
+              if (byNo[String(n)]) {
+                reordered.push(byNo[String(n)]);
+                delete byNo[String(n)];
+              }
+            });
+            Object.keys(byNo).forEach(k => reordered.push(byNo[k]));
+            if (reordered.length > 0) preparedQuestions = reordered;
+          }
+          if (sp.answers && typeof sp.answers === "object") restoredAnswers = sp.answers;
+          if (sp.doubts && typeof sp.doubts === "object") restoredDoubts = sp.doubts;
+          if (Number(sp.current_no) > 0) {
+            restoredIdx = Math.max(0, Math.min(preparedQuestions.length - 1, Number(sp.current_no) - 1));
+          }
+          if (Number(sp.remaining_sec) > 10) {
+            restoredDurationMs = Number(sp.remaining_sec) * 1000;
+          }
+        }
+
+        // 2. Jika ada progres lebih baru di localStorage perangkat yang sama untuk sesi & peserta ini, pakai yang paling lengkap
+        try {
+          const rawLocal = localStorage.getItem(STORAGE_KEY_EXAM);
+          if (rawLocal) {
+            const loc = JSON.parse(rawLocal);
+            const sameStudent = loc && loc.session &&
+              loc.session.id_sesi === res.session.id_sesi &&
+              loc.session.nama === res.session.nama;
+            const locAnsCount = loc && loc.answers ? Object.keys(loc.answers).length : 0;
+            const srvAnsCount = Object.keys(restoredAnswers).length;
+            if (sameStudent && locAnsCount >= srvAnsCount && Array.isArray(loc.questions) && loc.questions.length > 0) {
+              preparedQuestions = loc.questions;
+              restoredAnswers = loc.answers || restoredAnswers;
+              restoredDoubts = loc.doubts || restoredDoubts;
+              restoredIdx = typeof loc.currentIndex === "number" ? loc.currentIndex : restoredIdx;
+              if (loc.endTime && loc.endTime > Date.now()) {
+                restoredDurationMs = loc.endTime - Date.now();
+              }
+            }
+          }
+        } catch (_) {}
 
         examState = {
           session: res.session,
           questions: preparedQuestions,
-          answers: {},
-          doubts: {},
-          currentIndex: 0,
-          durationMs: (Number(res.session.durasi_menit) || 60) * 60 * 1000,
+          answers: restoredAnswers,
+          doubts: restoredDoubts,
+          currentIndex: restoredIdx,
+          durationMs: restoredDurationMs,
           endTime: null,
           violations: 0,
           pendingSubmit: false
@@ -5551,7 +5603,10 @@
           total_questions: totalQuestions,
           current_no: currentNo,
           remaining_sec: remainingSec,
-          violations: examState.violations || 0
+          violations: examState.violations || 0,
+          answers: examState.answers || {},
+          doubts: examState.doubts || {},
+          order: (examState.questions || []).map(q => q.no)
         })
       }).catch(() => {});
     }
