@@ -8580,9 +8580,16 @@
         renderTeacherUI();
         populateImportMapelSelect(mapel);
 
+        const prevSavedPaket = document.getElementById("savedSelPaket") ? document.getElementById("savedSelPaket").value : "";
         const savedSelM = document.getElementById("savedSelMapel");
         if (savedSelM && mapel) savedSelM.value = mapel;
         populateSavedBankFilters();
+        if (prevSavedPaket) {
+          const selP = document.getElementById("savedSelPaket");
+          if (selP && Array.from(selP.options).some(o => o.value === prevSavedPaket)) {
+            selP.value = prevSavedPaket;
+          }
+        }
         renderSavedQuestionsList();
         await loadSavedQuestionsFromDb();
         showTToast(`Soal ${item.kode_paket} No. ${item.no} berhasil diperbarui.`);
