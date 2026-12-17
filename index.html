@@ -4662,7 +4662,7 @@
         initData = data;
         if (data.predicates) activePredicateThresholds = Object.assign({}, DEFAULT_PREDICATE_THRESHOLDS, data.predicates);
 
-        const allClasses = Object.keys(initData.siswaByClass || {});
+        const allClasses = sortClassNamesNaturally(Object.keys(initData.siswaByClass || {}));
         if (allClasses.length === 0) {
           s1Kelas.innerHTML = `<option value="">-- Data_Siswa masih kosong --</option>`;
           return;
@@ -5619,6 +5619,25 @@
   </script>
   <script src="teacher_module.js"></script>
   <script>
+
+    function sortClassNamesNaturally(list) {
+      return (Array.isArray(list) ? list.slice() : []).sort((a, b) => {
+        const sa = String(a || "").trim().replace(/\s+/g, " ");
+        const sb = String(b || "").trim().replace(/\s+/g, " ");
+        const ma = sa.match(/^(?:kelas\s*)?(\d+)\s*([a-zA-Z]*)$/i);
+        const mb = sb.match(/^(?:kelas\s*)?(\d+)\s*([a-zA-Z]*)$/i);
+        if (ma && mb) {
+          const numA = Number(ma[1]);
+          const numB = Number(mb[1]);
+          if (numA !== numB) return numA - numB;
+          const romA = (ma[2] || "").toUpperCase();
+          const romB = (mb[2] || "").toUpperCase();
+          if (romA !== romB) return romA.localeCompare(romB, "id");
+        }
+        return sa.localeCompare(sb, "id", { numeric: true, sensitivity: "base" });
+      });
+    }
+
     function esc(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
