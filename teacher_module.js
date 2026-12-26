@@ -593,12 +593,44 @@
           <td>${esc(r.nama)}</td>
           <td>${esc(r.mapel_label)}</td>
           <td>${esc(r.kode_paket)}</td>
+          <td><span class="st-badge working">Ke-${esc(r.percobaan_ke || 1)}</span></td>
           <td>${r.benar} / ${r.salah}</td>
           <td><strong style="color:#0d6efd;">${r.skor}</strong></td>
           <td>${renderPredicateBadgeHtml(r.skor)}</td>
           <td>${r.pelanggaran > 0 ? `<span style="color:#dc2626;font-weight:700;">${r.pelanggaran}x</span>` : "0"}</td>
+          <td><button type="button" class="btn-mini-link" style="color:#0d6efd; border-color:#93c5fd;" onclick="grantStudentRetake(${allResults.indexOf(r)})">↻ Tes Ulang</button></td>
         </tr>
       `).join("");
+    }
+
+
+    async function grantStudentRetake(resultIdx) {
+      const allResults = teacherData.results || [];
+      const r = allResults[resultIdx];
+      if (!r) return;
+      const nextAtt = (Number(r.percobaan_ke) || 1) + 1;
+      if (!confirm(`Izinkan ${r.nama} (${r.kelas}) mengikuti Tes Ulang (Test ke-${nextAtt}) untuk ${r.mapel_label} (${r.kode_paket})?\nNilai percobaan sebelumnya tetap tersimpan di Hasil_Ujian.`)) return;
+      try {
+        const res = await apiPost({
+          action: "teacher_grant_retake",
+          password: teacherData.password,
+          kelas: r.kelas,
+          nisn: r.nisn,
+          nama: r.nama,
+          mapel: r.mapel,
+          kode_paket: r.kode_paket
+        });
+        if (!res.ok) {
+          alert(res.error || "Gagal memberikan izin tes ulang.");
+          return;
+        }
+        teacherData = Object.assign({ password: teacherData.password }, res);
+        renderTeacherUI();
+        const att = (res.retakeSummary && res.retakeSummary.percobaan_ke) || nextAtt;
+        showTToast(`Izin Tes Ulang (Test ke-${att}) diberikan untuk ${r.nama} (${r.kelas}).`);
+      } catch (err) {
+        alert("Gangguan koneksi: " + err.message);
+      }
     }
 
     function exportResultsCsv() {
