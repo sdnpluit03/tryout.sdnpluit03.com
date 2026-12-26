@@ -3974,6 +3974,17 @@
               Tutup Semua Sesi Aktif
             </button>
           </div>
+          <div class="filter-3-grid" style="margin-bottom:12px;">
+            <select id="sesFilterKelas" class="t-select" onchange="renderTSessions()">
+              <option value="">Semua Kelas</option>
+            </select>
+            <select id="sesFilterStatus" class="t-select" onchange="renderTSessions()">
+              <option value="">Semua Status</option>
+              <option value="AKTIF">AKTIF Saja</option>
+              <option value="SELESAI">SELESAI Saja</option>
+            </select>
+            <input id="sesSearchQuery" type="text" class="t-input" placeholder="Cari mapel, paket, token, atau ID sesi..." oninput="renderTSessions()" />
+          </div>
           <div class="t-table-wrap">
             <table>
               <thead>
@@ -4320,6 +4331,9 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-mini-link" style="padding:8px 13px; border-color:#0d6efd; color:#0d6efd; background:#eff6ff;" onclick="grantBatchRetakeByFilter()">
+              ↻ Tes Ulang (Kelas &amp; Mapel)
+            </button>
             <button type="button" class="btn-mini-link" style="padding:8px 13px; border-color:#0d6efd; color:#0d6efd;" onclick="togglePredicateConfigBox()">
               ⚙ Atur Rentang Predikat
             </button>

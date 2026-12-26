@@ -241,6 +241,13 @@
       document.getElementById("tFilterMapel").innerHTML = `<option value="">Semua Mapel</option>` +
         mapelKeys.map(m => `<option value="${esc(m)}">${esc(teacherData.catalog[m].label)}</option>`).join("");
 
+      const sesSelKelas = document.getElementById("sesFilterKelas");
+      if (sesSelKelas) {
+        const prevSesK = sesSelKelas.value;
+        sesSelKelas.innerHTML = `<option value="">Semua Kelas</option>` +
+          classes.map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+        if (classes.includes(prevSesK)) sesSelKelas.value = prevSesK;
+      }
       onTeacherMapelChange();
       populateImportMapelSelect();
       renderTSessions();
@@ -382,10 +389,24 @@
     }
 
     function renderTSessions() {
-      const list = teacherData.sessions || [];
-      const activeList = list.filter(s => s.status === "AKTIF");
-      document.getElementById("tCountSesi").textContent = list.length;
+      const rawList = teacherData.sessions || [];
+      const activeList = rawList.filter(s => s.status === "AKTIF");
       document.getElementById("badgeActiveSessions").textContent = activeList.length;
+
+      const fk = document.getElementById("sesFilterKelas") ? document.getElementById("sesFilterKelas").value : "";
+      const fs = document.getElementById("sesFilterStatus") ? document.getElementById("sesFilterStatus").value : "";
+      const fq = document.getElementById("sesSearchQuery") ? (document.getElementById("sesSearchQuery").value || "").trim().toLowerCase() : "";
+
+      const list = rawList.filter(s => {
+        if (fk && s.kelas !== fk) return false;
+        if (fs && s.status !== fs) return false;
+        if (fq) {
+          const hay = [s.id_sesi, s.kelas, s.mapel_label, s.kode_paket, s.pin].join(" ").toLowerCase();
+          if (!hay.includes(fq)) return false;
+        }
+        return true;
+      });
+      document.getElementById("tCountSesi").textContent = list.length;
 
       const btnCloseAll = document.getElementById("btnCloseAllActive");
       if (btnCloseAll) {
@@ -603,6 +624,37 @@
       `).join("");
     }
 
+
+
+    async function grantBatchRetakeByFilter() {
+      const fk = document.getElementById("tFilterKelas").value;
+      const fm = document.getElementById("tFilterMapel").value;
+      if (!fk || !fm) {
+        alert("Pilih dulu filter Kelas dan Mapel di Rekap Nilai sebelum memberi Tes Ulang massal.");
+        return;
+      }
+      const mapelLabel = (teacherData.catalog && teacherData.catalog[fm] && teacherData.catalog[fm].label) || fm;
+      if (!confirm(`Izinkan Tes Ulang massal untuk semua siswa di Kelas ${fk} — ${mapelLabel}?\nRiwayat nilai percobaan sebelumnya tetap tersimpan di Hasil_Ujian.`)) return;
+
+      try {
+        const res = await apiPost({
+          action: "teacher_grant_retake_batch",
+          password: teacherData.password,
+          kelas: fk,
+          mapel: fm
+        });
+        if (!res.ok) {
+          alert(res.error || "Gagal memberikan izin tes ulang massal.");
+          return;
+        }
+        teacherData = Object.assign({ password: teacherData.password }, res);
+        renderTeacherUI();
+        const cnt = (res.retakeBatchSummary && res.retakeBatchSummary.granted_count) || 0;
+        showTToast(`Izin Tes Ulang massal diberikan untuk ${cnt} peserta Kelas ${fk} — ${mapelLabel}.`);
+      } catch (err) {
+        alert("Gangguan koneksi: " + err.message);
+      }
+    }
 
     async function grantStudentRetake(resultIdx) {
       const allResults = teacherData.results || [];
